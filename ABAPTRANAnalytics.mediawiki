@@ -5,11 +5,11 @@ Meanings of of ABAP Transaction Parameter (TSTCP-PARAM):
 == Examples ==
 
 {|
-|  Type  || Example TCode || Example Value ||
+|  Type  || Example TCode || Example Value
 |-
-| {{{/*SM30}}} || AD3P         || {{{/*SM30 VIEWNAME=V_AD03PHP;UPDATE=X;  }}} ||
+| {{{/*SM30}}} || AD3P         || {{{/*SM30 VIEWNAME=V_AD03PHP;UPDATE=X;  }}}
 |-
-| {{{/*SM31}}} || ADS2KIP_PROF || {{{/*SM31 VIEWNAME=VADSPC_USR_PROF;UPDATE=X;}}} ||
+| {{{/*SM31}}} || ADS2KIP_PROF || {{{/*SM31 VIEWNAME=VADSPC_USR_PROF;UPDATE=X;}}}
 |-
 | {{{/*SM34}}} || ACLA  || {{{/*SM34 VCLDIR-VCLNAME=ARCH_CLASS;UPDATE=X;}}}||
 |-
