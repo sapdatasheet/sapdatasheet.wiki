@@ -124,6 +124,10 @@ FallbackResource /dispatcher.php
  * Add the phpinfo.php file to 
   * C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
 
+<blockquote><poem>
+// Show all information, defaults to INFO_ALL
+phpinfo();
+</poem></blockquote>
 
  * Open the link http://localhost/phpinfo.php
  * A detailed PHP settings are shown
