@@ -178,7 +178,7 @@ extension=php_mysqli.dll
 <h1>MySQL Test</h1>
 <p>Start</p>
 
-<php
+<php>
 
 error_reporting(E_ALL);
 ini_set('display_errors',1);
@@ -208,7 +208,7 @@ while($row = mysqli_fetch_array($result))
 
 mysqli_close($con);
 
-php>
+<php>
 
 <p>End</p>
 </body>
