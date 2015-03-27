@@ -16,7 +16,7 @@
 
 == Directory list ==
 
-{{{
+
  * \                               -- ROOT
    * \sapdatasheet.css             -- Data sheet CSS file
  * \abap                           -- ALL ABAP objects - Index
@@ -51,7 +51,7 @@
    * \site\ABOUT.html              -- Site info - About us
  * \sitemap
    * \sitemap\index.html           -- Site map files for search engine 
-}}}
+
 
 === Naming Conventions ===
 
