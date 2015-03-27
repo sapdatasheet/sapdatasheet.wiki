@@ -221,23 +221,23 @@ mysqli_close($con);
 == Relocate MySQL data Folder ==
 
 By default, the MySQL database files are located at
-{{{
+<blockquote><poem>
  C:\ProgramData\MySQL\MySQL Server 5.6\data\
-}}}
+</poem></blockquote>
 and my.ini is located at
-{{{
+<blockquote><poem>
  C:\ProgramData\MySQL\MySQL Server 5.6\my.ini
-}}}
+</poem></blockquote>
 
 We want to move this folder to D:\ drive since the hardware is faster.
 
  * Step 1. Stop the MySQL Database Service
  * Step 2. Edit the *my.ini* file, change the *datadir* variable
-{{{
+<blockquote><poem>
 # Path to the database root
 #datadir="C:/ProgramData/MySQL/MySQL Server 5.6/data\"
 datadir="E:\MySQL\data\"
-}}}
+</poem></blockquote>
  * Step 3. Copy the existing database files, from the old folder to the new one
  * Step 4. Start the MySQL Database Service
 
@@ -263,14 +263,14 @@ See
 
 == PHP Setup config.inc.php ==
 
-{{{
+<blockquote><poem>
 extension=php_mbstring.dll
 extension=php_zip.dll
-}}}
+</poem></blockquote>
 
 == phpMyAdmin php.ini ==
 
-{{{
+<blockquote><poem>
 $cfg['blowfish_secret'] = 'qwertyuiop1234567890';
 
 $cfg['Servers'][$i]['port'] = '3306';
@@ -301,11 +301,11 @@ $cfg['Servers'][$i]['navigationhiding'] = 'pma__navigationhiding';
 $cfg['Servers'][$i]['savedsearches'] = 'pma__savedsearches';
 $cfg['Servers'][$i]['central_columns'] = 'pma__central_columns';
 
-}}}
+</poem></blockquote>
 
 == Apache Setup httpd.conf ==
 
-{{{
+<blockquote><poem>
 Alias /admin/phpmyadmin C:\Programs\phpMyAdmin-4.3.9-all-languages
 
 <Directory "C:\Programs\phpMyAdmin-4.3.9-all-languages">
@@ -318,7 +318,7 @@ Alias /admin/phpmyadmin C:\Programs\phpMyAdmin-4.3.9-all-languages
     Deny from None
     Order Allow,Deny
 </Location>
-}}}
+</poem></blockquote>
 
 == Test ==
 
