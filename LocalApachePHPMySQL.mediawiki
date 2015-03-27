@@ -61,4 +61,80 @@ Allow from all
   * http://localhost/admin/server-info
   * http://localhost/admin/server-status
 
+= Step 2. PHP =
+
+== PHP Download and Install ==
+
+ * http://windows.php.net/download/
+  * php-5.3.10-Win32-VC9-x86.zip
+ * Extract this file to
+  * C:\Programs\php-5.3.10-Win32-VC9-x86
+
+== PHP Setup php.ini ==
+
+ * Setup the PATH variable for this path
+  * Set to *SYSTEM PATH*, instead of *USER PAHT*
+ * Copy the php.ini-production as php.ini
+
+ * Edit php.ini
+
+  * Example: C:\Programs\php-5.3.10-Win32-VC9-x86
+{{{
+max_execution_time = 300    ; old value: 30 seconds
+display_errors = On
+log_errors = On
+error_log = C:\Data\Business\SAPDatasheet\Runtime\php-log\php.log
+extension_dir = "C:\Programs\php-5.3.10-Win32-VC9-x86\ext"
+extension=php_mysqli.dll
+}}}
+
+
+== Apache Setup httpd.conf ==
+
+ * Add the following section to the end of httpd.conf
+
+  * Example: PHP 5.3
+{{{
+PHPIniDir "C:\Programs\php-5.3.10-Win32-VC9-x86" 
+LoadFile  "C:\Programs\php-5.3.10-Win32-VC9-x86\php5ts.dll" 
+LoadModule php5_module "C:\Programs\php-5.3.10-Win32-VC9-x86\php5apache2_2.dll" 
+AddType application/x-httpd-php .php 
+}}}
+
+  * Example: PHP 5.4
+{{{
+PHPIniDir "C:\Programs\php-5.4.26-Win32-VC9-x86" 
+LoadFile  "C:\Programs\php-5.4.26-Win32-VC9-x86\php5ts.dll" 
+LoadModule php5_module "C:\Programs\php-5.4.26-Win32-VC9-x86\php5apache2_2.dll" 
+AddType application/x-httpd-php .php 
+}}}
+
+
+ * Enhancement for Permalink
+  * Edit the httpd.conf (localhost) or .htaccess (web hosting)
+
+{{{
+FallbackResource /dispatcher.php
+}}}
+
+
+== Test ==
+
+ * Add the phpinfo.php file to 
+  * C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
+
+{{{
+<?php
+
+// Show all information, defaults to INFO_ALL
+phpinfo();
+
+?>
+}}}
+
+ * Open the link http://localhost/phpinfo.php
+ * A detailed PHP settings are shown
+
+
+
 
