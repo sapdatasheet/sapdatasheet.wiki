@@ -17,15 +17,15 @@ Meanings of of ABAP Transaction Parameter (TSTCP-PARAM):
 |-
 | /Nxxxx       ||  FBCJC6      || /NSNUM TNRO-OBJECT=CAJO_DOC3 
 |-
-| CLASS        || UDM_SPECIALIST || CLASS=CL_UDM_WL_CONTROLLERMETHOD=SHOW_WL ||
+| CLASS        || UDM_SPECIALIST || CLASS=CL_UDM_WL_CONTROLLERMETHOD=SHOW_WL
 |-
-| CLASS        || VA13         || CLASS=METHOD= ||
+| CLASS        || VA13         || CLASS=METHOD=
 |-
-| @@           || FB50L        || @@FB50 FB50_L ||
+| @@           || FB50L        || @@FB50 FB50_L
 |-
-| @            || T108         || @MC94 T108-VAR1 ||
+| @            || T108         || @MC94 T108-VAR1
 |-
-| PROGRAM      || KEHC || PROGRAM=SAPLKE_HDB_TKEHACCCLASS=LCL_MAINMETHOD=RUN ||
+| PROGRAM      || KEHC || PROGRAM=SAPLKE_HDB_TKEHACCCLASS=LCL_MAINMETHOD=RUN
 |}
 
 Notes
