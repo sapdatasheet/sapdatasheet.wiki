@@ -36,17 +36,27 @@ Note
 * Similar as EhP7, with the following differences:
 
 * DB2 Ports
-|| Type  || Subtype || Old || New ||
-|| Database Access || Database Communication Port || 5912 ||  15912 ||
-|| Communication Between Partitions || First Port || 5914 ||  15914 ||
-|| same as above                    || Last Port  || 5917 ||  15917 ||
+{|
+| Type  || Subtype || Old || New
+|-
+| Database Access || Database Communication Port || 5912 ||  15912
+|-
+| Communication Between Partitions || First Port || 5914 ||  15914
+|-
+| same as above                    || Last Port  || 5917 ||  15917
+|}
 
 * Local SLD
-||  Type  || Value || Password ||
-|| Object Server Name || sles1sapsm1 || - ||
-|| SLD Data Supplier User || SLDDSUSER   || qwerty123456 || 
-|| SLD ABAP API User      || SLDAPIUSER  || qwerty123456 ||
 
+{|
+|  Type  || Value || Password
+|-
+| Object Server Name || sles1sapsm1 || -
+|-
+| SLD Data Supplier User || SLDDSUSER   || qwerty123456 
+|-
+| SLD ABAP API User      || SLDAPIUSER  || qwerty123456
+|}
 
 = Server Settings =
 
@@ -58,23 +68,38 @@ Note
 </poem></blockquote>
 
 * Work Processes
-|| Type        || Old ||  New ||
-|| Dialog      ||  10 ||   40 ||
-|| Update (V1) ||   1 ||    5 || 
-|| Update (V2) ||   1 ||    5 ||
-|| Enqueue     ||   0 ||   -- ||
-|| Background  ||   3 ||   20 ||
-|| Spool       ||   1 ||   -- ||
+{|
+| Type        || Old ||  New 
+|-
+| Dialog      ||  10 ||   40 
+|-
+| Update (V1) ||   1 ||    5  
+|-
+| Update (V2) ||   1 ||    5 
+|-
+| Enqueue     ||   0 ||   -- 
+|-
+| Background  ||   3 ||   20 
+|-
+| Spool       ||   1 ||   -- 
+|}
 
 * Buffer size
-|| Type               || Old (KB)  ||   New     ||      New 2 ||
-|| ABAP Programs      ||   300,000 ||   750,000 ||  1,500,000 ||
-|| Nametab            ||   357,522 ||   715,044 ||         -- ||
-|| Generic key tables ||    29,297 ||        -- ||    256,000 ||
-|| Single key tables  ||    10,000 ||        -- ||         -- ||
-|| CUA Information    ||     3,000 ||        -- ||         -- ||
-|| Screens            ||     4,297 ||        -- ||         -- ||
-
+{|
+| Type               || Old (KB)  ||   New     ||      New 2 
+|-
+| ABAP Programs      ||   300,000 ||   750,000 ||  1,500,000 
+|-
+| Nametab            ||   357,522 ||   715,044 ||         -- 
+|-
+| Generic key tables ||    29,297 ||        -- ||    256,000 
+|-
+| Single key tables  ||    10,000 ||        -- ||         -- 
+|-
+| CUA Information    ||     3,000 ||        -- ||         -- 
+|-
+| Screens            ||     4,297 ||        -- ||         -- 
+|}
 
 == Web Dynpro ==
 
@@ -119,10 +144,12 @@ Note
 <blockquote><poem>
 /usr/sap/< SAP SID>/SYS /global
 </poem></blockquote>
+
 * Run command
 <blockquote><poem>
 sles11sap:as1adm 97> sldreg -configure slddest.cfg -usekeyfile
 </poem></blockquote>
+
 ** Result is
 <blockquote><poem>
 Mon Nov 17 22:23:16 2014 SLD Registration Program [7.40.0]  (Nov 23 2013) [Unicode]
@@ -162,6 +189,7 @@ Mon Nov 17 22:23:44 2014 Key file stored in file: slddest.cfg.key
 * Log on as root
 * Copy the files slddest.cfg slddest.cfg.key to sles11sap:/usr/sap/hostctrl/exe
 * Change mode to 777
+
 <blockquote><poem>
 sles11sap:/usr/sap/hostctrl/exe # chmod 777 slddest.cfg
 sles11sap:/usr/sap/hostctrl/exe # chmod 777 slddest.cfg.key
@@ -172,6 +200,7 @@ sles11sap:/usr/sap/hostctrl/exe # chmod 777 slddest.cfg.key
 <blockquote><poem>
  sles11sap:as1adm 109> saposcol -b | sldreg -connectfile slddest.cfg -stdin
 </poem></blockquote>
+
 ** The result
 <blockquote><poem>
 22:25:36 17.11.2014     LOG: Using PerfDir (DIR_PERF) = /usr/sap/tmp
