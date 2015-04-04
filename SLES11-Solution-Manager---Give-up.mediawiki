@@ -150,7 +150,7 @@ Note
 sles11sap:as1adm 97> sldreg -configure slddest.cfg -usekeyfile
 </poem></blockquote>
 
-** Result is
+* Result is
 <blockquote><poem>
 Mon Nov 17 22:23:16 2014 SLD Registration Program [7.40.0]  (Nov 23 2013) [Unicode]
 
@@ -201,7 +201,7 @@ sles11sap:/usr/sap/hostctrl/exe # chmod 777 slddest.cfg.key
  sles11sap:as1adm 109> saposcol -b | sldreg -connectfile slddest.cfg -stdin
 </poem></blockquote>
 
-** The result
+* The result
 <blockquote><poem>
 22:25:36 17.11.2014     LOG: Using PerfDir (DIR_PERF) = /usr/sap/tmp
 Mon Nov 17 22:25:36 2014 SLD Registration Program [7.40.0]  (Nov 23 2013) [Unicode]
