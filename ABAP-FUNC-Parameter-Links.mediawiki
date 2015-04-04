@@ -1,0 +1,99 @@
+ABAP Function Module parameter links
+
+
+= Logic for ABAP Function Module Parameter Links=
+
+== Importing, Exporting, Changing ==
+
+* If it contains '-', link to table field
+* Else to study
+
+== Tables ==
+
+* It is structure, link to ABAP-TABL
+
+
+== Exceptions ==
+
+* No link to DDIC objects
+
+= Table FUPARAREF =
+
+== STRUCTURE ==
+
+* Special Values
+
+<blockquote><poem>
+ ANY
+ DATA
+ TABLE
+ ANY TABLE
+</poem></blockquote>
+
+<blockquote><poem>
+ SELECT * FROM abapfunc.fupararef where STRUCTURE = 'ANY';
+ SELECT * FROM abapfunc.fupararef where STRUCTURE = 'DATA';
+ SELECT * FROM abapfunc.fupararef where STRUCTURE = 'TABLE';
+ SELECT * FROM abapfunc.fupararef where STRUCTURE = 'ANY TABLE';
+
+ 1000 row(s) returned
+</poem></blockquote>
+
+== CLASS ==
+
+* This column is always empty.
+
+<blockquote><poem>
+ SELECT * FROM abapfunc.fupararef where length(trim(CLASS)) > 0
+ 0 row(s) returned
+</poem></blockquote>
+
+
+== REF_CLASS ==
+
+* It has 2 values
+*# 'X' - The STRCUTURE column contains an class
+*# ' ' - The STRCUTURE column is not an class
+
+<blockquote><poem>
+ SELECT * FROM abapfunc.fupararef where length(trim(REF_CLASS)) > 0 and PARAMTYPE = 'T'
+ 0 row(s) returned
+</poem></blockquote>
+
+<blockquote><poem>
+ SELECT * FROM abapfunc.fupararef where length(trim(REF_CLASS)) > 0 and PARAMTYPE = 'X'
+ 0 row(s) returned
+</poem></blockquote>
+
+
+== LINE_OF ==
+
+* This column is always empty.
+
+<blockquote><poem>
+ SELECT * FROM abapfunc.fupararef where length(trim(LINE_OF)) > 0
+ 0 row(s) returned
+</poem></blockquote>
+
+== TABLE_OF ==
+
+* This column is always empty.
+
+<blockquote><poem>
+ SELECT * FROM abapfunc.fupararef where length(trim(TABLE_OF)) > 0
+ 0 row(s) returned
+</poem></blockquote>
+
+== RESFLAGn ==
+
+* These columns are always empty.
+
+<blockquote><poem>
+ SELECT * FROM abapfunc.fupararef where length(trim(RESFLAG1)) > 0;
+ SELECT * FROM abapfunc.fupararef where length(trim(RESFLAG2)) > 0;
+ SELECT * FROM abapfunc.fupararef where length(trim(RESFLAG3)) > 0;
+ SELECT * FROM abapfunc.fupararef where length(trim(RESFLAG4)) > 0;
+ SELECT * FROM abapfunc.fupararef where length(trim(RESFLAG5)) > 0;
+
+ 0 row(s) returned
+</poem></blockquote>
