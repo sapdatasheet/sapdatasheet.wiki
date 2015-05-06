@@ -1,8 +1,9 @@
+
 = MySQL =
 
 Create another administrator, for security reason. The user root is not allowed connect from remote.
 
-{{{
+<pre>
 mysql> create user 'mysqladmin'@'localhost' identified by 'some-password';
 Query OK, 0 rows affected (0.00 sec)
 
@@ -29,10 +30,10 @@ mysql> select host, user, password from mysql.user;
 | %                           | mysqladmin       | *FDE6FBDB68 |
 +-----------------------------+------------------+-------------+
 8 rows in set (0.00 sec)
-}}}
+</pre>
 
  * Restart mysql service
-{{{
+<pre>
  root@Ubuntu12:~# sudo service mysql restart
-}}}
+</pre>
 
