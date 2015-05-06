@@ -1,0 +1,38 @@
+= MySQL =
+
+Create another administrator, for security reason. The user root is not allowed connect from remote.
+
+{{{
+mysql> create user 'mysqladmin'@'localhost' identified by 'some-password';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant all privileges on *.* to 'mysqladmin'@'localhost' with grant option;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> create user 'mysqladmin'@'%' identified by 'some-password';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant all privileges on *.* to 'mysqladmin'@'%' with grant option;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select host, user, password from mysql.user;
++-----------------------------+------------------+-------------+
+| host                        | user             | password    |
++-----------------------------+------------------+-------------+
+| localhost                   | root             | *FDE6F10B68 |
+| df-new-template-1008-055739 | root             | *FDE68BDB68 |
+| 127.0.0.1                   | root             | *FDE68BDB68 |
+| ::1                         | root             | *FDE68BDB68 |
+| localhost                   | debian-sys-maint | *8989679379 |
+| localhost                   | phpmyadmin       | *21939980A8 |
+| localhost                   | mysqladmin       | *FDE68BDB68 |
+| %                           | mysqladmin       | *FDE6FBDB68 |
++-----------------------------+------------------+-------------+
+8 rows in set (0.00 sec)
+}}}
+
+ * Restart mysql service
+{{{
+ root@Ubuntu12:~# sudo service mysql restart
+}}}
+
