@@ -203,4 +203,89 @@ See
 
 * Upgrade the whole system to Ubuntu 14 instead, when available by the provider
 
+= Appendix 1. Server User Guide = 
+
+== Admin Links ==
+* [http://localhost/admin/phpinfo/]      Show Server PHP Info
+* [http://localhost/admin/phpmyadmin/]   Log on as mysqladmin / some-password
+* [http://localhost/admin/nagios3/]      Log on as nagiosadmin / some-password
+* [http://localhost/admin/munin/]
+* [http://localhost/admin/awstats/]
+* [https://localhost:888/]
+
+== How to Restart Server ==
+* Stop server on the Cloud Control Panel
+* Start server on the Cloud Control Panel
+* In Putty, start the DNS service
+<pre>
+ root@Ubuntu12:/# sudo service bind9 start
+</pre>
+* In Cloud Server Console, restart Zentyal service
+<pre>
+ root@Ubuntu12:/# sudo service zentyal restart
+ root@Ubuntu12:/# sudo /etc/init.d/networking restart
+</pre>
+* Check the services by the following commands
+<pre>
+ root@Ubuntu12:/# service --status-all
+</pre>
+* Check the following services
+** Check if the web server is running - Browser
+** Check if the admin tool is running - Browser
+** Check if Zentyal is running - Browser
+** Check if the database is running - MysQL Workbench
+
+= Appendix 2. Useful Commands = 
+
+== Keep the latest software ==
+<pre>
+ root@Ubuntu12:~#  sudo apt-get update
+ root@Ubuntu12:~#  sudo apt-get upgrade
+</pre>
+
+== Resource ==
+
+Disk Usage
+<pre>
+ root@Ubuntu12:~#  df -a      # All, include dummy file systems
+ root@Ubuntu12:~#  df -h      # Print sizes in human readable format (1K, 2G)
+ root@Ubuntu12:~#  df --help
+</pre>
+
+CPU and RAM Usage
+<pre>
+ root@Ubuntu12:~#  top
+ root@Ubuntu12:~#  vmstat
+ root@Ubuntu12:~#  vmstat 2 10
+</pre>
+
+Process RAM Size
+<pre>
+ root@Ubuntu12:~#  ps aux
+ root@Ubuntu12:~#  ps aux --sort -rss
+ root@Ubuntu12:~#  ps aux | sort -rn -k 5,6
+</pre>
+
+Memry Usage, by MB
+<pre>
+ root@Ubuntu12:~# free -m
+</pre>
+* look at the row that says "-/+ buffers/cache" in the column that says "free"
+* Sample Result
+<pre>
+             total       used       free     shared    buffers     cached
+Mem:          1995       1873        121          0         58       1227
+-/+ buffers/cache:        588       1407
+Swap:         1952          2       1950
+</pre>
+** See [http://www.linuxatemyram.com/]
+
+Swap size
+<pre>
+ root@Ubuntu12:~#  cat /proc/swaps
+ root@Ubuntu12:~#  cat /proc/sys/vm/swappiness
+</pre>
+* [http://askubuntu.com/questions/157793/why-is-swap-being-used-even-though-i-have-plenty-of-free-ram]
+
+
 
