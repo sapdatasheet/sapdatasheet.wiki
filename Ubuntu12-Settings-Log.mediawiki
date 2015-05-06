@@ -287,5 +287,116 @@ Swap size
 </pre>
 * [http://askubuntu.com/questions/157793/why-is-swap-being-used-even-though-i-have-plenty-of-free-ram]
 
+== Apache ==
+<pre>
+ root@Ubuntu12:~#  sudo service apache2 restart
+</pre>
+
+== DNS ==
+<pre>
+ root@Ubuntu12:~#  sudo service bind9 restart
+</pre>
+
+== MySQL ==
+
+<pre>
+ root@Ubuntu12:~#  mysql --version
+ root@Ubuntu12:~#  sudo service mysql stop
+ root@Ubuntu12:~#  sudo service mysql start
+</pre>
+
+== Network ==
+
+Network listing ports
+<pre>
+ root@Ubuntu12:~#  netstat -tln
+</pre>
+
+List listening ports
+</pre>
+ root@Ubuntu12:~#  netstat -a
+ root@Ubuntu12:~#  netstat -an
+</pre>
+
+Gateway
+<pre>
+ root@Ubuntu12:~#  route -n
+</pre>
+
+== Packages ==
+
+Display Installed packages
+<pre>
+ root@Ubuntu12:~#  dpkg --get-selections
+</pre>
+
+Re-install a package
+<pre>
+ root@Ubuntu12:~#  sudo apt-get install --reinstall zentyal-core
+</pre>
+
+Reconfigure the package
+<pre>
+ root@Ubuntu12:~#  sudo dpkg-reconfigure zentyal-core
+</pre>
+
+Remove a package
+<pre>
+ root@Ubuntu12:~#  sudo apt-get remove --auto-remove zentyal-objects
+ root@Ubuntu12:~#  sudo apt-get remove --auto-remove nagios3
+ root@Ubuntu12:~#  sudo apt-get --purge remove nagios3
+</pre>
+
+== Services ==
+<pre>
+ root@Ubuntu12:/# service --status-all
+</pre>
+
+== Disk Size - Top biggest Files ==
+
+List the top 20 biggest files
+<pre>
+root@Ubuntu12:/# du -a / | sort -n -r | head -n 20
+du: cannot access `/proc/45030/task/45030/fd/3': No such file or directory
+du: cannot access `/proc/45030/task/45030/fdinfo/3': No such file or directory
+du: cannot access `/proc/45030/fd/3': No such file or directory
+du: cannot access `/proc/45030/fdinfo/3': No such file or directory
+12100196        /
+10360720        /var
+6781388 /var/lib
+6136548 /var/lib/mysql
+2035288 /var/www
+2035272 /var/www/www.sapdatasheet.org
+1803176 /var/lib/mysql/abaptabl
+1522952 /var/lib/mysql/abapprog
+1362260 /var/www/www.sapdatasheet.org/sitemap
+1281344 /var/log
+1233828 /usr
+1024120 /var/lib/mysql/abapfunc
+830584  /var/log/apache2
+672772  /var/www/www.sapdatasheet.org/abap
+626692  /var/lib/mysql/abapprog/yreposrcmeta.ibd
+472700  /usr/lib
+429944  /var/lib/awstats
+421892  /var/lib/mysql/abapprog/yd021s.ibd
+419320  /lib
+395268  /var/lib/mysql/ibdata1
+</pre>
+
+* [http://www.cyberciti.biz/faq/how-do-i-find-the-largest-filesdirectories-on-a-linuxunixbsd-filesystem/]
+
+= Log Analysis =
+
+== btmp ==
+
+* My <code>/var/log/btmp</code> file is huge! What should I do?
+<pre>
+This means people are trying to brute-force your passwords (common on any public-facing server).
+It shouldn't cause any harm to clear out this file.
+One way to reduce this is to change the port for SSH from 22 to something arbitrary. 
+</pre>
+
+* [http://serverfault.com/questions/119299/my-var-log-btmp-file-is-huge-what-should-i-do]
+
 
 
