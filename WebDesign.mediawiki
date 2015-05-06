@@ -7,9 +7,7 @@
 
 = Web sites =
 
- * talentdocumenter.com
  * sapdatasheet.org
- * sapdatasheet.net
  * sapdatasheet.com
 
 = Web Directory Definition =
