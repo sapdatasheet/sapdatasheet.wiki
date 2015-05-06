@@ -89,9 +89,9 @@ This document describes how to install SUSE Linux Enterprise Server 11.
 
 * We need to register our SAP Router to SAP IT 
 * To register the configuration with SAP, follow the instructions in SAP Note
-** [https://service.sap.com/sap/support/notes/28976 | 28976] - Remote connection data sheet 
+** [https://service.sap.com/sap/support/notes/28976 28976] - Remote connection data sheet 
 * to create a message with the necessary data so that 
 * one of SAP’s external partner companies will assist.
 
 * See
-** [service.sap.com/saprouter]
+** [http://service.sap.com/saprouter]
