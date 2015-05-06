@@ -1,0 +1,32 @@
+= Used Library =
+
+* php-export-data: Export DB Query Result to XLS (Excel 2003 XML) format
+** http://github.com/elidickinson/php-export-data
+
+* php_xlsxwriter: Export DB Query Result to XLSX (Excel 2007+) format
+** https://github.com/mk-j/PHP_XLSXWriter
+
+* Export to XML
+** http://stackoverflow.com/questions/15961390/export-xml-from-mysql-with-php
+
+= Other Library =
+
+* FPDF - Free PHP API to generate PDF
+** http://fpdf.org/
+
+* HTMLDOC - Generate HTML Pages to PDF or Indexed HTML
+** http://www.htmldoc.org
+** http://www.msweet.org/projects.php?Z1
+*** http://stackoverflow.com/questions/391005/convert-html-css-to-pdf-with-php
+  this seems to work fine on basic HTML but has almost no support for CSS whatsoever so you have to do everything in HTML (I didn't realize it was still 2001 in Htmldoc-land...) so it's useless to me.
+
+* mPDF  - Actively revised PDF library
+** http://www.mpdf1.com/mpdf/index.php
+
+= Useful Links =
+
+* Library List for Writing Excel
+** [http://stackoverflow.com/questions/3930975/alternative-for-php-excel]
+
+* Library List for Generating PDF
+** [http://stackoverflow.com/questions/391005/convert-html-css-to-pdf-with-php]
