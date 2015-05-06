@@ -444,23 +444,23 @@ Log files from the system and various programs/services, especially login (/var/
 
 * <code>/var/log/httpd/</code> (or) <code>/var/log/apache2</code> – Contains the apache web server access_log and error_log
 
-* /var/log/lighttpd/ – Contains light HTTPD access_log and error_log
+* <code>/var/log/lighttpd/</code> – Contains light HTTPD access_log and error_log
 
-* /var/log/conman/ – Log files for ConMan client. conman connects remote consoles that are managed by conmand daemon.
+* <code>/var/log/conman/</code> – Log files for ConMan client. conman connects remote consoles that are managed by conmand daemon.
 
-* /var/log/mail/ – This subdirectory contains additional logs from your mail server. For example, sendmail stores the collected mail statistics in /var/log/mail/statistics file
+* <code>/var/log/mail/</code> – This subdirectory contains additional logs from your mail server. For example, sendmail stores the collected mail statistics in /var/log/mail/statistics file
 
-* /var/log/prelink/ – prelink program modifies shared libraries and linked binaries to speed up the startup process. /var/log/prelink/prelink.log contains the information about the .so file that was modified by the prelink.
+* <code>/var/log/prelink/</code> – prelink program modifies shared libraries and linked binaries to speed up the startup process. <code>/var/log/prelink/prelink.log</code> contains the information about the .so file that was modified by the prelink.
 
-* /var/log/audit/ – Contains logs information stored by the Linux audit daemon (auditd).
+* <code>/var/log/audit/</code> – Contains logs information stored by the Linux audit daemon (auditd).
 
-* /var/log/setroubleshoot/ – SELinux uses setroubleshootd (SE Trouble Shoot Daemon) to notify about issues in the security context of files, and logs those information in this log file.
+* <code>/var/log/setroubleshoot/</code> – SELinux uses setroubleshootd (SE Trouble Shoot Daemon) to notify about issues in the security context of files, and logs those information in this log file.
 
-* /var/log/samba/ – Contains log information stored by samba, which is used to connect Windows to Linux.
+* <code>/var/log/samba/</code> – Contains log information stored by samba, which is used to connect Windows to Linux.
 
-* /var/log/sa/ – Contains the daily sar files that are collected by the sysstat package.
+* <code>/var/log/sa/</code> – Contains the daily sar files that are collected by the sysstat package.
 
-* /var/log/sssd/ – Use by system security services daemon that manage access to remote
+* <code>/var/log/sssd/</code> – Use by system security services daemon that manage access to remote
 
 See 
 * [http://superuser.com/questions/565927/differences-in-var-log-syslog-dmesg-messages-log-files]
