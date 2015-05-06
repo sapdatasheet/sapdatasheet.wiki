@@ -77,10 +77,10 @@ See
 Add a new Site
 
 * Sites Available
-** Create file  \etc\apache2\sites-available\www.sapdatasheet.org.conf
+** Create file  <code>\etc\apache2\sites-available\www.sapdatasheet.org.conf</code>
 * Sites Enabled
-** Remove symbol \etc\apache2\sites-enabled\000-default
-** Create symbol \etc\apache2\sites-enabled\www.sapdatasheet.org
+** Remove symbol <code>\etc\apache2\sites-enabled\000-default</code>
+** Create symbol <code>\etc\apache2\sites-enabled\www.sapdatasheet.org</code>
 
 Enable module - Info
 * mods-available Edit
