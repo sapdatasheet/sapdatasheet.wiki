@@ -4,44 +4,44 @@ Steps to setup local Apache+PHP+MySQL Server
 
 == Apache download and Install ==
 
- * http://httpd.apache.org/download.cgi
- * httpd-2.2.25-win32-x86-no_ssl.msi
+* http://httpd.apache.org/download.cgi
+* httpd-2.2.25-win32-x86-no_ssl.msi
 
- * Test
-  * Open http://localhost/
-  * It says: It works
+* Test
+** Open http://localhost/
+** It says: It works
 
 == Relocate the Web Root ==
 
- * Create the folder
-  * C:\Data\Business\SAPDatasheet\Runtime\www-root
- * Create the file in the folder
-  * index.html
+* Create the folder
+** C:\Data\Business\SAPDatasheet\Runtime\www-root
+* Create the file in the folder
+** index.html
 
-<blockquote><poem>
+<pre>
 <html><body><h1>It works at new place!</h1></body></html>
-</poem></blockquote>
+</pre>
 
- * Edit the httpd.conf
+* Edit the httpd.conf
 
-<blockquote><poem>
+<pre>
 #DocumentRoot "C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs"
 DocumentRoot "C:\Data\Business\SAPDatasheet\Runtime\www-root"
 
 #<Directory "C:/Program Files (x86)/Apache Software Foundation/Apache2.2/htdocs">
 <Directory "C:\Data\Business\SAPDatasheet\Runtime\www-root">
-</poem></blockquote>
+</pre>
 
- * Test
-  * Open http://localhost/
-  * It says: It works at new place!
+* Test
+** Open http://localhost/
+** It says: It works at new place!
 
 
 == Apache server-info and server-status ==
 
- * Update httpd.conf
+* Update httpd.conf
 
-<blockquote><poem>
+<pre>
 LoadModule info_module modules/mod_info.so
 LoadModule status_module modules/mod_status.so
 
@@ -55,121 +55,118 @@ SetHandler server-status
 Order Deny,Allow
 Allow from all
 </Location> 
-</poem></blockquote>
+</pre>
 
- * Reboot Apache, then Test
-  * http://localhost/admin/server-info
-  * http://localhost/admin/server-status
+* Reboot Apache, then Test
+** http://localhost/admin/server-info
+** http://localhost/admin/server-status
 
 = Step 2. PHP =
 
 == PHP Download and Install ==
 
- * http://windows.php.net/download/
-  * php-5.3.10-Win32-VC9-x86.zip
- * Extract this file to
-  * C:\Programs\php-5.3.10-Win32-VC9-x86
+* http://windows.php.net/download/
+** php-5.3.10-Win32-VC9-x86.zip
+* Extract this file to
+** C:\Programs\php-5.3.10-Win32-VC9-x86
 
 == PHP Setup php.ini ==
 
- * Setup the PATH variable for this path
-  * Set to *SYSTEM PATH*, instead of *USER PAHT*
- * Copy the php.ini-production as php.ini
-
- * Edit php.ini
-
-  * Example: C:\Programs\php-5.3.10-Win32-VC9-x86
-<blockquote><poem>
+* Setup the PATH variable for this path
+** Set to *SYSTEM PATH*, instead of *USER PAHT*
+* Copy the php.ini-production as php.ini
+* Edit php.ini
+** Example: C:\Programs\php-5.3.10-Win32-VC9-x86
+<pre>
 max_execution_time = 300    ; old value: 30 seconds
 display_errors = On
 log_errors = On
 error_log = C:\Data\Business\SAPDatasheet\Runtime\php-log\php.log
 extension_dir = "C:\Programs\php-5.3.10-Win32-VC9-x86\ext"
 extension=php_mysqli.dll
-</poem></blockquote>
+</pre>
 
 
 == Apache Setup httpd.conf ==
 
- * Add the following section to the end of httpd.conf
-
-  * Example: PHP 5.3
-<blockquote><poem>
+* Add the following section to the end of httpd.conf
+** Example: PHP 5.3
+<pre>
 PHPIniDir "C:\Programs\php-5.3.10-Win32-VC9-x86" 
 LoadFile  "C:\Programs\php-5.3.10-Win32-VC9-x86\php5ts.dll" 
 LoadModule php5_module "C:\Programs\php-5.3.10-Win32-VC9-x86\php5apache2_2.dll" 
 AddType application/x-httpd-php .php 
-</poem></blockquote>
+</pre>
 
-  * Example: PHP 5.4
-<blockquote><poem>
+** Example: PHP 5.4
+<pre>
 PHPIniDir "C:\Programs\php-5.4.26-Win32-VC9-x86" 
 LoadFile  "C:\Programs\php-5.4.26-Win32-VC9-x86\php5ts.dll" 
 LoadModule php5_module "C:\Programs\php-5.4.26-Win32-VC9-x86\php5apache2_2.dll" 
 AddType application/x-httpd-php .php 
-</poem></blockquote>
+</pre>
 
 
- * Enhancement for Permalink
-  * Edit the httpd.conf (localhost) or .htaccess (web hosting)
+* Enhancement for Permalink
+** Edit the <code>httpd.conf</code> (localhost) or <code>.htaccess</code> (web hosting)
 
-<blockquote><poem>
+<code>
 FallbackResource /dispatcher.php
-</poem></blockquote>
+</code>
 
 
 
 == Test ==
 
- * Add the phpinfo.php file to 
-  * C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
+* Add the phpinfo.php file to 
+** C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
 
-<blockquote><poem>
+<pre>
 // Show all information, defaults to INFO_ALL
 phpinfo();
-</poem></blockquote>
+</pre>
 
- * Open the link http://localhost/phpinfo.php
- * A detailed PHP settings are shown
+* Open the link http://localhost/phpinfo.php
+* A detailed PHP settings are shown
 
 = Step 3. MySQL =
 
 == MySQL Download and Install ==
 
- * http://dev.mysql.com/downloads/
- * MySQL is installed to
-  * C:\ProgramData\MySQL\MySQL Server 5.6\
+* [http://dev.mysql.com/downloads/]
+* MySQL is installed to
+** C:\ProgramData\MySQL\MySQL Server 5.6\
 
 == PHP Setup php.ini ==
 
- * Example: PHP 5.2
+* Example: PHP 5.2
 
-<blockquote><poem>
+<pre>
 extension_dir = "C:\Programs\php-5.2.16-Win32-VC6-x86\ext"
 extension=php_mysqli.dll
-</poem></blockquote>
+</pre>
 
- * Example: PHP 5.4
-<blockquote><poem>
+* Example: PHP 5.4
+<pre>
 ; On windows:
 extension_dir = "ext"
 
 ; Windows Extensions
 extension=php_mysql.dll
 extension=php_mysqli.dll
-</poem></blockquote>
+</pre>
 
 == Test 1. Verify Modules ==
 
- * http://localhost/phpinfo.php
- * mysqli section exists
+* http://localhost/phpinfo.php
+* mysqli section exists
 
 == Test 2. Code Test ==
 
- * Add the mysql.php file to 
-  * C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
+* Add the mysql.php file to 
+** C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
 
-<blockquote><poem>
+<pre>
 
 <html>
 <title>MySQL Test</title>
@@ -214,35 +211,35 @@ mysqli_close($con);
 </body>
 </html>
 
-</poem></blockquote>
+</pre>
 
- * The first name and last name from database is shown
+* The first name and last name from database is shown
 
 == Relocate MySQL data Folder ==
 
 By default, the MySQL database files are located at
-<blockquote><poem>
+<pre>
  C:\ProgramData\MySQL\MySQL Server 5.6\data\
-</poem></blockquote>
-and my.ini is located at
-<blockquote><poem>
+</pre>
+and <code>my.ini</code> is located at
+<pre>
  C:\ProgramData\MySQL\MySQL Server 5.6\my.ini
-</poem></blockquote>
+</pre>
 
 We want to move this folder to D:\ drive since the hardware is faster.
 
- * Step 1. Stop the MySQL Database Service
- * Step 2. Edit the *my.ini* file, change the *datadir* variable
-<blockquote><poem>
+* Step 1. Stop the MySQL Database Service
+* Step 2. Edit the *my.ini* file, change the <code>datadir</code> variable
+<pre>
 # Path to the database root
 #datadir="C:/ProgramData/MySQL/MySQL Server 5.6/data\"
 datadir="E:\MySQL\data\"
-</poem></blockquote>
- * Step 3. Copy the existing database files, from the old folder to the new one
- * Step 4. Start the MySQL Database Service
+</pre>
+* Step 3. Copy the existing database files, from the old folder to the new one
+* Step 4. Start the MySQL Database Service
 
 See
- * [http://dev.mysql.com/doc/refman/5.6/en/windows-installation-layout.html]
+* [http://dev.mysql.com/doc/refman/5.6/en/windows-installation-layout.html]
 
 
 = Step 4. phpMyAdmin =
