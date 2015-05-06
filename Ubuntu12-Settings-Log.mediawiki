@@ -166,5 +166,41 @@ VPN Client
 * [https://openvpn.net/index.php/open-source/downloads.html]
 
 
+= Not to Do =
+
+== Nagios ==
+
+ * Do not install this tool, since its report is not clear
+  * Munin is good enough
+ * [https://help.ubuntu.com/12.04/serverguide/nagios.html]
+
+== Cron ==
+
+* Cron lead to server restart, send lots of errors in <code>/var/mail/root</code>
+* Do not use Cron for now
+
+See
+* [https://help.ubuntu.com/community/CronHowto]
+* [http://serverfault.com/questions/308085/how-to-save-and-exit-crontab-e]
+
+== Squid3 - Need password, or else security issue ==
+
+* [https://help.ubuntu.com/12.04/serverguide/squid.html]
+
+<pre>
+ root@Ubuntu12:~# sudo service squid3 restart
+</pre>
+
+* Update the <code>\etc\squid3\squid.conf</code> file
+
+== No No No ==
+
+* No upgrade to Ubuntu 14 from 12, since it takes hours
+* No upgrade for PHP, since Apache 2.2 will be upgraded to Apache 2.4 and break existing settings
+* No installation of GUI tools for VNC Viewer, since it takes 1.4 GB disk and risky
+
+=== But where is Yes :-) ===
+
+* Upgrade the whole system to Ubuntu 14 instead, when available by the provider
 
 
