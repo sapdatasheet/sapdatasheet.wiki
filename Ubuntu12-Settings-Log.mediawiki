@@ -32,7 +32,7 @@ mysql> select host, user, password from mysql.user;
 8 rows in set (0.00 sec)
 </pre>
 
- * Restart mysql service
+* Restart mysql service
 <pre>
  root@Ubuntu12:~# sudo service mysql restart
 </pre>
