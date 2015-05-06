@@ -115,3 +115,56 @@ sudo service apache2 restart
 </IfModule>
 </pre>
 
+= Zentyal =
+
+Steps
+* Install software https://help.ubuntu.com/12.04/serverguide/zentyal.html
+* Change the config file <code>/usr/share/zentyal/stubs/core/apache.mas</code>
+** Change the port as 888 manually
+
+<pre>
+ root@Ubuntu12:~#  sudo adduser ebox sudo
+ root@Ubuntu12:~#  sudo adduser root sudo
+ root@Ubuntu12:~#  /etc/init.d# ./zentyal apache restart
+ root@Ubuntu12:~#  sudo service zentyal restart
+</pre>
+
+Now we can log on as root.
+
+Command to restart zentyal web server:
+<pre>
+ root@Ubuntu12:~#  sudo /etc/init.d/zentyal apache restart
+</pre>
+
+== Zentyal Network ==
+* Cannot use Zentyal to config Network
+** After run the following command, the server is back:
+
+<pre>
+ root@Ubuntu12:~#  sudo /etc/init.d/networking restart
+</pre>
+
+== Zentyal Firewall ==
+* Allow the ports for service
+** 80
+** 443
+** etc
+
+== Zentyal DNS ==
+* The DNS Settings is working
+
+<pre>
+ root@Ubuntu12:~#  sudo /etc/init.d/zentyal apache restart
+</pre>
+
+== Zentyal VPN ==
+
+How to setup the VPN:
+* https://www.youtube.com/watch?v=L_CUiicCwEU
+
+VPN Client
+* https://openvpn.net/index.php/open-source/downloads.html
+
+
+
+
