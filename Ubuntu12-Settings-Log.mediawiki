@@ -37,3 +37,38 @@ mysql> select host, user, password from mysql.user;
  root@Ubuntu12:~# sudo service mysql restart
 </pre>
 
+
+= phpMyAdmin =
+
+Install
+<pre>
+ root@Ubuntu12:~# sudo apt-get install phpmyadmin
+</pre>
+
+Update Settings - Relocate to <code>/admin/phpmyadmin</code> 
+
+* https://github.com/sapdatasheet/sapdatasheet/blob/master/Ubuntu12/etc/phpmyadmin/apache.conf
+
+= Munin = 
+
+* https://help.ubuntu.com/12.04/serverguide/munin.html
+
+= AWStats =
+
+* https://help.ubuntu.com/community/AWStats
+* Change to 755 of:
+<pre>
+  root@Ubuntu12:/var/log# chmod -R 755 apache2/
+</pre>
+* Check the root mail file for any error
+** /var/mail/root
+
+* Setup the file logrotate.conf: set auth as 777
+<pre>
+  create 777 root adm
+</pre>
+
+See
+* http://www.awstats.org/docs/awstats_config.html
+* http://stackoverflow.com/questions/9568118/apache-access-log-automatically-set-permissions
+
