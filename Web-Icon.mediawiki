@@ -3,7 +3,7 @@ Assign one Icon for each data type
 = Definition =
 == Object Types ==
 {|
-| OType || Name                  || Icon                        ||
+! OType !  Name                  !  Icon                        !
 |-
 | CVERS || Software Component    || ICON_WAREHOUSE              ||
 |-
