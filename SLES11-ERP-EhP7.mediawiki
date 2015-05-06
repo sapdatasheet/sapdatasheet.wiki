@@ -155,7 +155,7 @@ sles11sap:~/Desktop # su as1adm
 sles11sap:as1adm 50> niping -v
 
 Hostname/Nodeaddr verification:
-===============================
+-------------------------------
 
 Hostname of local computer: sles11sap                        (NiMyHostName)
 FQHN of local computer: sles11sap.site                       (NiGetOwnFQDN)
