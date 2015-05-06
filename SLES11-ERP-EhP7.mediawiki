@@ -95,3 +95,173 @@ This document describes how to install SUSE Linux Enterprise Server 11.
 
 * See
 ** [http://service.sap.com/saprouter]
+
+
+= SAP EhP 7 =
+== Prepare ==
+=== Host Name ===
+
+* Get the virtual machine settings
+** Note. The result could be different for different machines
+* In the following example:
+** IP address: 10.0.2.15
+** Mask: 255.255.255.0
+** Default gateway: 10.0.2.2
+
+<pre>
+sles11sap:~/Desktop # ifconfig
+eth0      Link encap:Ethernet  HWaddr 08:00:27:22:26:C6  
+          inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
+          inet6 addr: fe80::a00:27ff:fe22:26c6/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:17 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:35 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:2663 (2.6 Kb)  TX bytes:2815 (2.7 Kb)
+
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:16436  Metric:1
+          RX packets:10396 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:10396 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:49202286 (46.9 Mb)  TX bytes:49202286 (46.9 Mb)
+
+</pre>
+<pre>
+sles11sap:~/Desktop # route
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+10.0.2.0        *               255.255.255.0   U     0      0        0 eth0
+link-local      *               255.255.0.0     U     0      0        0 eth0
+loopback        *               255.0.0.0       U     0      0        0 lo
+default         10.0.2.2        0.0.0.0         UG    0      0        0 eth0
+</pre>
+
+* Use YaST 'Network Settings'
+** Disable DHCP
+** Choose 'Statically assigned IP Address', using the settings above
+** Choose 'Routing' to set 'Default Gateway'
+* reboot to take effect
+
+==== Verify host settings ====
+
+* Run the following command to check the host settings:
+** where 'as1' is the SID
+
+<pre>
+sles11sap:~/Desktop # su as1adm
+sles11sap:as1adm 50> niping -v
+
+Hostname/Nodeaddr verification:
+===============================
+
+Hostname of local computer: sles11sap                        (NiMyHostName)
+FQHN of local computer: sles11sap.site                       (NiGetOwnFQDN)
+
+Lookup of hostname: sles11sap                                (NiHostToAddr)
+    --> IP-Addr.: 10.0.2.15
+Lookup of IP-Addr.: 10.0.2.15                                (NiAddrToHost)
+    --> Hostname: sles11sap.site
+
+Lookup of hostname: localhost                                (NiHostToAddr)
+    --> IP-Addr.: 127.0.0.1
+Lookup of IP-Addr.: 127.0.0.1                                (NiAddrToHost)
+    --> Hostname: localhost
+</pre>
+
+See:
+* [http://blog.schappy.de/archive/2008/12/10/solved-stuck-on-sapinstexe-start-instance/]
+
+
+=== Installation Package ===
+
+* Copy the installation package to the VM
+** The share folder does not work, since we will run Change Mode 777 later
+** Or else there will be 'Access Denied' error
+* Change the packages access as 777, including sub files
+<pre>
+ sles11sap:/tmp/sapdvd # chmod -R 777 SWPM
+ sles11sap:/tmp/sapdvd # chmod -R 777 51047885
+</pre>
+* If the files were copied to sapdvd folder, run this command
+<pre>
+ sles11sap:/tmp # chmod -R 777 sapdvd/
+</pre>
+
+See
+* [http://scn.sap.com/thread/3217975]
+
+== SAP Installation ==
+
+* Start Installer, as root
+
+<pre>
+ sles11sap:/media/sapinst/SWPM # su root
+ sles11sap:/media/sapinst/SWPM # ./sapinst
+</pre>
+
+* SAP_ALL Password
+
+<pre>
+ qwerty123456
+</pre>
+
+* Log file location, for trouble shooting
+<pre>
+ sles11sap:/tmp/sapinst_instdir/BS2013/BS2013SR1/ERP607SR1/DB6/INSTALL/STD/ABAP #
+   LogAnalyzer.html
+   sapinst.log
+</pre>
+
+<pre>
+ sles11sap:/usr/sap/AS1/DVEBMGS00/work #
+   dev_disp
+</pre>
+
+== Start and Stop SAP ==
+
+* Start SAP
+<pre>
+ # su - as1adm
+ # startsap
+</pre>
+
+* Sample result:
+<pre>
+sles11sap:~/Desktop # su - as1adm
+sles11sap:as1adm 51> ls
+bin  startdb.log  startsap.trc
+sles11sap:as1adm 52> startsap
+Checking db6 Database
+Database is running
+-------------------------------------------
+Starting Startup Agent sapstartsrv
+OK
+Instance Service on host sles11sap started
+-------------------------------------------
+starting SAP Instance ASCS01
+Startup-Log is written to /home/as1adm/startsap_ASCS01.log
+-------------------------------------------
+/usr/sap/AS1/ASCS01/exe/sapcontrol -prot NI_HTTP -nr 01 -function Start
+Instance on host sles11sap started
+Starting Startup Agent sapstartsrv
+OK
+Instance Service on host sles11sap started
+-------------------------------------------
+starting SAP Instance DVEBMGS00
+Startup-Log is written to /home/as1adm/startsap_DVEBMGS00.log
+-------------------------------------------
+/usr/sap/AS1/DVEBMGS00/exe/sapcontrol -prot NI_HTTP -nr 00 -function Start
+Instance on host sles11sap started
+sles11sap:as1adm 53> 
+</pre>
+
+* Stop SAP
+<pre>
+ # su - as1adm
+ # stopsap
+</pre>
+
+
