@@ -4,25 +4,29 @@ Steps to setup local Apache+PHP+MySQL Server
 
 == Apache download and Install ==
 
-* http://httpd.apache.org/download.cgi
-* httpd-2.2.25-win32-x86-no_ssl.msi
+* [http://httpd.apache.org/download.cgi]
+** httpd-2.2.25-win32-x86-no_ssl.msi
 
 * Test
-** Open http://localhost/
-** It says: It works
+** Open [http://localhost/]
+** It says: <code>It works</code>
 
 == Relocate the Web Root ==
 
 * Create the folder
-** C:\Data\Business\SAPDatasheet\Runtime\www-root
+** <code>C:\Data\Business\SAPDatasheet\Runtime\www-root</code>
 * Create the file in the folder
-** index.html
+** <code>index.html</code>
 
 <pre>
-<html><body><h1>It works at new place!</h1></body></html>
+<html>
+  <body>
+    <h1>It works at new place!</h1>
+  </body>
+</html>
 </pre>
 
-* Edit the httpd.conf
+* Edit the <code>httpd.conf</code>
 
 <pre>
 #DocumentRoot "C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs"
@@ -33,13 +37,13 @@ DocumentRoot "C:\Data\Business\SAPDatasheet\Runtime\www-root"
 </pre>
 
 * Test
-** Open http://localhost/
-** It says: It works at new place!
+** Open [http://localhost/]
+** It says: <code>It works at new place!</code>
 
 
 == Apache server-info and server-status ==
 
-* Update httpd.conf
+* Update <code>httpd.conf</code>
 
 <pre>
 LoadModule info_module modules/mod_info.so
@@ -58,8 +62,8 @@ Allow from all
 </pre>
 
 * Reboot Apache, then Test
-** http://localhost/admin/server-info
-** http://localhost/admin/server-status
+** [http://localhost/admin/server-info]
+** [http://localhost/admin/server-status]
 
 = Step 2. PHP =
 
@@ -73,9 +77,9 @@ Allow from all
 == PHP Setup php.ini ==
 
 * Setup the PATH variable for this path
-** Set to *SYSTEM PATH*, instead of *USER PAHT*
-* Copy the php.ini-production as php.ini
-* Edit php.ini
+** Set to <code>SYSTEM PATH</code>, instead of <code>USER PAHT</code>
+* Copy the <code>php.ini-production</code> as <code>php.ini</code>
+* Edit <code>php.ini</code>
 ** Example: C:\Programs\php-5.3.10-Win32-VC9-x86
 <pre>
 max_execution_time = 300    ; old value: 30 seconds
@@ -118,7 +122,7 @@ FallbackResource /dispatcher.php
 
 == Test ==
 
-* Add the phpinfo.php file to 
+* Add the <code>phpinfo.php</code> file to 
 ** C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
 
 <pre>
@@ -126,8 +130,8 @@ FallbackResource /dispatcher.php
 phpinfo();
 </pre>
 
-* Open the link http://localhost/phpinfo.php
-* A detailed PHP settings are shown
+* Open the link [http://localhost/phpinfo.php]
+** A detailed PHP settings are shown
 
 = Step 3. MySQL =
 
@@ -158,12 +162,12 @@ extension=php_mysqli.dll
 
 == Test 1. Verify Modules ==
 
-* http://localhost/phpinfo.php
-* mysqli section exists
+* [http://localhost/phpinfo.php]
+** <code>mysqli</code> section exists
 
 == Test 2. Code Test ==
 
-* Add the mysql.php file to 
+* Add the <code>mysql.php</code> file to 
 ** C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
 
 <pre>
@@ -246,28 +250,28 @@ See
 
 == Download and Install ==
 
- * Download the package
-  * http://www.phpmyadmin.net/
-  * phpMyAdmin-4.3.9-all-languages.zip
- * Extract this file to
-  * C:\Programs\phpMyAdmin-4.3.9-all-languages
+* Download the package
+** [http://www.phpmyadmin.net/]
+** phpMyAdmin-4.3.9-all-languages.zip
+* Extract this file to
+** C:\Programs\phpMyAdmin-4.3.9-all-languages
 
 == MySQL Setup create_tables.sql ==
 
- * Open the MySQL Workbench
- * Run the following script
-  * ...\phpMyAdmin-4.3.9-all-languages\examples\create_tables.sql
+* Open the MySQL Workbench
+* Run the following script
+** ...\phpMyAdmin-4.3.9-all-languages\examples\create_tables.sql
 
 == PHP Setup config.inc.php ==
 
-<blockquote><poem>
+<pre>
 extension=php_mbstring.dll
 extension=php_zip.dll
-</poem></blockquote>
+</pre>
 
 == phpMyAdmin php.ini ==
 
-<blockquote><poem>
+<pre>
 $cfg['blowfish_secret'] = 'qwertyuiop1234567890';
 
 $cfg['Servers'][$i]['port'] = '3306';
@@ -298,11 +302,11 @@ $cfg['Servers'][$i]['navigationhiding'] = 'pma__navigationhiding';
 $cfg['Servers'][$i]['savedsearches'] = 'pma__savedsearches';
 $cfg['Servers'][$i]['central_columns'] = 'pma__central_columns';
 
-</poem></blockquote>
+</pre>
 
 == Apache Setup httpd.conf ==
 
-<blockquote><poem>
+<pre>
 Alias /admin/phpmyadmin C:\Programs\phpMyAdmin-4.3.9-all-languages
 
 <Directory "C:\Programs\phpMyAdmin-4.3.9-all-languages">
@@ -315,26 +319,24 @@ Alias /admin/phpmyadmin C:\Programs\phpMyAdmin-4.3.9-all-languages
     Deny from None
     Order Allow,Deny
 </Location>
-</poem></blockquote>
+</pre>
 
 == Test ==
 
- * http://localhost/admin/phpmyadmin/
+* [http://localhost/admin/phpmyadmin/]
 
 = Deploy or Re-deploy the Web Site Content =
 
- # Run the following commands
-  * deploy.cmd
-  * bufferfile-clean.cmd
-  * bufferfile-generate.cmd
- # Test the XML files in sitemap folder
-  * C:\Data\Business\SAPDatasheet\Runtime\www-root\sitemap
- # Upload the www-root to the production server
+# Run the following commands
+** deploy.cmd
+** bufferfile-clean.cmd
+** bufferfile-generate.cmd
+# Test the XML files in sitemap folder
+** C:\Data\Business\SAPDatasheet\Runtime\www-root\sitemap
+# Upload the www-root to the production server
 
 Done.
 
 = Reference =
 
-http://www.ultraedit.com/support/tutorials_power_tips/uestudio/local_php_mysql_dev_environment.html 
-
-
+* [http://www.ultraedit.com/support/tutorials_power_tips/uestudio/local_php_mysql_dev_environment.html]
