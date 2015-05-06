@@ -163,7 +163,7 @@ How to setup the VPN:
 * https://www.youtube.com/watch?v=L_CUiicCwEU
 
 VPN Client
-* https://openvpn.net/index.php/open-source/downloads.html
+* [https://openvpn.net/index.php/open-source/downloads.html]
 
 
 
