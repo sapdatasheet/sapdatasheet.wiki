@@ -1,6 +1,6 @@
 
 = MySQL =
-
+== New Admin ==
 Create another administrator<code>mysqladmin</code>, for security reason. 
 The user <code>root</code> is not allowed connect from remote. 
 
@@ -78,3 +78,144 @@ mysql stop/waiting
 mysql start/running, process 1676
 root@Ubuntu14:~#
 </pre>
+
+== Set password for <code>root</code> ==
+
+* <code>sudo dpkg-reconfigure mysql-server-5.5</code>
+* <code>mysql --user=root --password=password</code>
+
+Command log
+
+<pre>
+root@Ubuntu14:~# sudo dpkg-reconfigure mysql-server-5.5
+mysql stop/waiting
+150507  5:06:18 [Warning] Using unique option prefix myisam-recover instead of myisam-recover-options is deprecated and will be removed in a future release. Please use the full name instead.
+150507  5:06:18 [Note] Plugin 'FEDERATED' is disabled.
+150507  5:06:18 InnoDB: The InnoDB memory heap is disabled
+150507  5:06:18 InnoDB: Mutexes and rw_locks use GCC atomic builtins
+150507  5:06:18 InnoDB: Compressed tables use zlib 1.2.8
+150507  5:06:18 InnoDB: Using Linux native AIO
+150507  5:06:18 InnoDB: Initializing buffer pool, size = 128.0M
+150507  5:06:18 InnoDB: Completed initialization of buffer pool
+150507  5:06:18 InnoDB: highest supported file format is Barracuda.
+150507  5:06:18  InnoDB: Waiting for the background threads to start
+150507  5:06:19 InnoDB: 5.5.38 started; log sequence number 1595916
+150507  5:06:19 [Warning] 'user' entry 'root@df-new-template-1006-064653' ignored in --skip-name-resolve mode.
+150507  5:06:19 [Warning] 'proxies_priv' entry '@ root@df-new-template-1006-064653' ignored in --skip-name-resolve mode.
+150507  5:06:19  InnoDB: Starting shutdown...
+150507  5:06:20  InnoDB: Shutdown completed; log sequence number 1595916
+mysql start/running, process 2461
+root@Ubuntu14:~# mysql
+ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)
+root@Ubuntu14:~# mysql --user=root --password=password
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 37
+Server version: 5.5.38-0ubuntu0.14.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2014, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> select host, user, password from mysql.user;
++-----------------------------+------------------+----------+
+| host                        | user             | password |
++-----------------------------+------------------+----------+
+| localhost                   | root             | *F3DD342 |
+| df-new-template-1006-064653 | root             | *F3DD342 |
+| 127.0.0.1                   | root             | *F3DD342 |
+| ::1                         | root             | *F3DD342 |
+| localhost                   | debian-sys-maint | *06D3DD3 |
+| localhost                   | mysqladmin       | *FDE6F10 |
+| %                           | mysqladmin       | *FDE6F10 |
++-----------------------------+------------------+----------+
+7 rows in set (0.00 sec)
+
+mysql>
+</pre>
+
+== MySQL Tuner ==
+
+* <code>sudo apt-get install mysqltuner</code>
+* <code>mysqltuner</code>
+* <code></code>
+
+Command log
+
+<pre>
+root@Ubuntu14:~# sudo apt-get install mysqltuner
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following NEW packages will be installed:
+  mysqltuner
+0 upgraded, 1 newly installed, 0 to remove and 173 not upgraded.
+Need to get 14.9 kB of archives.
+After this operation, 80.9 kB of additional disk space will be used.
+Get:1 http://us.archive.ubuntu.com/ubuntu/ trusty/universe mysqltuner all 1.2.0-1 [14.9 kB]
+Fetched 14.9 kB in 0s (83.2 kB/s)
+Selecting previously unselected package mysqltuner.
+(Reading database ... 66003 files and directories currently installed.)
+Preparing to unpack .../mysqltuner_1.2.0-1_all.deb ...
+Unpacking mysqltuner (1.2.0-1) ...
+Processing triggers for man-db (2.6.7.1-1) ...
+Setting up mysqltuner (1.2.0-1) ...
+root@Ubuntu14:~#
+root@Ubuntu14:~#
+root@Ubuntu14:~# mysqltuner
+
+ >>  MySQLTuner 1.1.1 - Major Hayden <major@mhtx.net>
+ >>  Bug reports, feature requests, and downloads at http://mysqltuner.com/
+ >>  Run with '--help' for additional options and output filtering
+[!!] Successfully authenticated with no password - SECURITY RISK!
+
+-------- General Statistics --------------------------------------------------
+[--] Skipped version check for MySQLTuner script
+[OK] Currently running supported MySQL version 5.5.38-0ubuntu0.14.04.1
+[OK] Operating on 64-bit architecture
+
+-------- Storage Engine Statistics -------------------------------------------
+[--] Status: +Archive -BDB -Federated +InnoDB -ISAM -NDBCluster
+[--] Data in PERFORMANCE_SCHEMA tables: 0B (Tables: 17)
+[!!] InnoDB is enabled but isn't being used
+[OK] Total fragmented tables: 0
+
+-------- Security Recommendations  -------------------------------------------
+[!!] User 'root@127.0.0.1' has no password set.
+[!!] User 'root@::1' has no password set.
+[!!] User 'root@df-new-template-1006-064653' has no password set.
+[!!] User 'root@localhost' has no password set.
+
+-------- Performance Metrics -------------------------------------------------
+[--] Up for: 15m 54s (178 q [0.187 qps], 44 conn, TX: 63K, RX: 10K)
+[--] Reads / Writes: 100% / 0%
+[--] Total buffers: 240.0M global + 2.7M per thread (151 max threads)
+[!!] Maximum possible memory usage: 645.8M (87% of installed RAM)
+[OK] Slow queries: 0% (0/178)
+[OK] Highest usage of available connections: 1% (2/151)
+[OK] Key buffer size / total MyISAM indexes: 8.0M/97.0K
+[!!] Query cache efficiency: 0.0% (0 cached / 80 selects)
+[OK] Query cache prunes per day: 0
+[OK] Temporary tables created on disk: 24% (83 on disk / 339 total)
+[OK] Thread cache hit rate: 95% (2 created / 44 connections)
+[OK] Table cache hit rate: 23% (41 open / 171 opened)
+[OK] Open file limit used: 2% (48/2K)
+[OK] Table locks acquired immediately: 100% (67 immediate / 67 locks)
+
+-------- Recommendations -----------------------------------------------------
+General recommendations:
+    Add skip-innodb to MySQL configuration to disable InnoDB
+    MySQL started within last 24 hours - recommendations may be inaccurate
+    Reduce your overall MySQL memory footprint for system stability
+    Enable the slow query log to troubleshoot bad queries
+Variables to adjust:
+    query_cache_limit (> 1M, or use smaller result sets)
+
+root@Ubuntu14:~#
+</pre>
+
+
+
