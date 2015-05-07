@@ -216,5 +216,40 @@ Variables to adjust:
 root@Ubuntu14:~#
 </pre>
 
+= phpMyAdmin =
 
+* <code>sudo apt-get install phpmyadmin</code>
+
+Command Log:
+
+<pre>
+root@Ubuntu14:~# sudo apt-get install phpmyadmin
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+phpmyadmin is already the newest version.
+0 upgraded, 0 newly installed, 0 to remove and 173 not upgraded.
+1 not fully installed or removed.
+After this operation, 0 B of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Setting up phpmyadmin (4:4.0.10-1) ...
+dbconfig-common: writing config to /etc/dbconfig-common/phpmyadmin.conf
+
+Creating config file /etc/dbconfig-common/phpmyadmin.conf with new version
+
+Creating config file /etc/phpmyadmin/config-db.php with new version
+granting access to database phpmyadmin for phpmyadmin@localhost: success.
+verifying access for phpmyadmin@localhost: success.
+creating database phpmyadmin: success.
+verifying database phpmyadmin exists: success.
+populating database via sql...  done.
+dbconfig-common: flushing administrative password
+apache2_invoke: Enable configuration phpmyadmin
+ * Reloading web server apache2                                                                                 *
+ * Reloading web server apache2                                                                                 *
+root@Ubuntu14:~#
+</pre>
+
+* Test Result
+** [http://ip-address/phpmyadmin/]
 
