@@ -999,10 +999,10 @@ diff = 15143
 Focus on the following tables
 
 <pre>
-|| Table            ||  Exported || Imported || Diff ||
-|| dd04t            ||   9578778 ||  9578756 ||   22 ||
-|| dd07t            ||   4010102 ||  4009885 ||  217 ||
-|| ydoktl           ||  69766735 || 69765673 || 1062 ||
+|| Table            ||  Exported ||  Imported ||  Diff ||
+|| dd04t            ||   9578778 ||   9578756 ||    22 ||
+|| dd07t            ||   4010102 ||   4009885 ||   217 ||
+|| ydoktl           ||  69766735 ||  69765673 ||  1062 ||
 || ydynpsourced021s ||   4782791 ||   4782820 ||   -29 ||
 || ydynpsourced022s ||  10051016 ||  10050986 ||    30 ||
 || yreposrcdata     || 330363123 || 330347980 || 15143 ||
