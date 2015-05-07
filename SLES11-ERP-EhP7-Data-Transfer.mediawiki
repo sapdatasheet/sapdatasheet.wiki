@@ -1,0 +1,1044 @@
+DB2 --> MySQL, for ERPEhP7
+
+#summary DB2 --> MySQL, for ERPEhP7
+
+<wiki:toc max_depth="3" />
+
+
+= Idea =
+
+* Export DB2 data into text files
+** One table export to one file
+* Create the corresponding database schema in MySQL
+** Use the ABAP program*YDDIC2MYSQL* to generate MySQL CREATE TABLE sql
+* Import text files into MySQL
+
+See
+* [http://www.mysqlab.net/knowledge/kb/detail/topic/db2/id/4974]
+
+== Technical Commands - DB2 Export ==
+
+* Select from a table
+<pre>
+sles11sap:~/Desktop # su - db2as1
+sles11sap:db2as1 51> 
+sles11sap:db2as1 51> cd /
+sles11sap:db2as1 52> ls
+bin   db2  etc   lib    lost+found  mnt  proc  sapmnt  selinux  sys  usr
+boot  dev  home  lib64  media       opt  root  sbin    srv      tmp  var
+sles11sap:db2as1 53> cd tmp
+sles11sap:db2as1 54> ls
+sles11sap:db2as1 64> db2 "select* from sapas1.cvers"
+
+COMPONENT  RELEASE  EXTRELEASE  COMP_TYPE
+---------  -------  ----------  ---------
+EA-APPL    617      0000000003          N        
+EA-DFPS    600      0000000024          N
+...
+  131 record(s) selected.
+</pre>
+
+
+* Export from a Table in IXF format
+<pre>
+sles11sap:db2as1 66> db2 export to zzdb2exp.ixf of ixf messages zzdb2expmsg.log "select* from sapas1.cvers"
+
+Number of rows exported: 131
+</pre>
+
+
+* Export from a Table in text format
+<pre>
+sles11sap:db2as1 67> db2 export to zzdb2exp-cvers.txt of DEL messages zzdb2expmsg.log "select* from sapas1.cvers"
+
+Number of rows exported: 131
+</pre>
+<pre>
+"EA-APPL","617","0000000003","N"
+"EA-DFPS","600","0000000024","N"
+"EA-FIN","617","0000000003","N"
+"EA-FINSERV","600","0000000025","N"
+"EA-GLTRADE","600","0000000024","N"
+"EA-HR","600","0000000097","N"
+"EA-HRCAR","600","0000000000","N"
+"EA-HRCAT","600","0000000000","N"
+...
+</pre>
+
+== Technical Commands - MySQL Import ==
+
+<pre>
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 cus_actext.txt
+
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.cus_actext: Records: 6424  Deleted: 0  Skipped: 0  Warnings: 0
+</pre>
+
+
+== Technical Commands - MySQL Export ==
+
+<pre>
+SELECT* 
+  FROM saperpehp7.tlibt
+  INTO OUTFILE 'C:/tmp/tlibt_mysql.csv'
+  FIELDS ENCLOSED BY '"' TERMINATED BY ';' ESCAPED BY '"'
+  LINES TERMINATED BY '\r\n';
+</pre>
+
+
+= Steps =
+== Export from DB2 ==
+
+* The commands:
+
+<pre>
+db2 export to cus_actext.txt of DEL messages cus_actext.log "select* from sapas1.cus_actext"
+db2 export to cus_actobj.txt of DEL messages cus_actobj.log "select* from sapas1.cus_actobj"
+db2 export to cus_actobt.txt of DEL messages cus_actobt.log "select* from sapas1.cus_actobt"
+db2 export to cus_actt.txt of DEL messages cus_actt.log "select* from sapas1.cus_actt"
+db2 export to cus_imgach.txt of DEL messages cus_imgach.log "select* from sapas1.cus_imgach"
+db2 export to cus_imgact.txt of DEL messages cus_imgact.log "select* from sapas1.cus_imgact"
+db2 export to cvers.txt of DEL messages cvers.log "select* from sapas1.cvers"
+db2 export to cvers_ref.txt of DEL messages cvers_ref.log "select* from sapas1.cvers_ref"
+db2 export to d010inc.txt of DEL messages d010inc.log "select* from sapas1.d010inc"
+db2 export to d010tab.txt of DEL messages d010tab.log "select* from sapas1.d010tab"
+db2 export to d020s.txt of DEL messages d020s.log "select* from sapas1.d020s"
+db2 export to d020t.txt of DEL messages d020t.log "select* from sapas1.d020t"
+db2 export to dartt.txt of DEL messages dartt.log "select* from sapas1.dartt"
+db2 export to dd01l.txt of DEL messages dd01l.log "select* from sapas1.dd01l"
+db2 export to dd01t.txt of DEL messages dd01t.log "select* from sapas1.dd01t"
+db2 export to dd02l.txt of DEL messages dd02l.log "select* from sapas1.dd02l"
+db2 export to dd02t.txt of DEL messages dd02t.log "select* from sapas1.dd02t"
+db2 export to dd03l.txt of DEL messages dd03l.log "select* from sapas1.dd03l"
+db2 export to dd04l.txt of DEL messages dd04l.log "select* from sapas1.dd04l"
+db2 export to dd04t.txt of DEL messages dd04t.log "select* from sapas1.dd04t"
+db2 export to dd05s.txt of DEL messages dd05s.log "select* from sapas1.dd05s"
+db2 export to dd06l.txt of DEL messages dd06l.log "select* from sapas1.dd06l"
+db2 export to dd06t.txt of DEL messages dd06t.log "select* from sapas1.dd06t"
+db2 export to dd07l.txt of DEL messages dd07l.log "select* from sapas1.dd07l"
+db2 export to dd07t.txt of DEL messages dd07t.log "select* from sapas1.dd07t"
+db2 export to dd08l.txt of DEL messages dd08l.log "select* from sapas1.dd08l"
+db2 export to dd08t.txt of DEL messages dd08t.log "select* from sapas1.dd08t"
+db2 export to dd09l.txt of DEL messages dd09l.log "select* from sapas1.dd09l"
+db2 export to dd12l.txt of DEL messages dd12l.log "select* from sapas1.dd12l"
+db2 export to dd12t.txt of DEL messages dd12t.log "select* from sapas1.dd12t"
+db2 export to dd16s.txt of DEL messages dd16s.log "select* from sapas1.dd16s"
+db2 export to dd17s.txt of DEL messages dd17s.log "select* from sapas1.dd17s"
+db2 export to dd25l.txt of DEL messages dd25l.log "select* from sapas1.dd25l"
+db2 export to dd25t.txt of DEL messages dd25t.log "select* from sapas1.dd25t"
+db2 export to dd26s.txt of DEL messages dd26s.log "select* from sapas1.dd26s"
+db2 export to dd27s.txt of DEL messages dd27s.log "select* from sapas1.dd27s"
+db2 export to dd28s.txt of DEL messages dd28s.log "select* from sapas1.dd28s"
+db2 export to dd35l.txt of DEL messages dd35l.log "select* from sapas1.dd35l"
+db2 export to dd36s.txt of DEL messages dd36s.log "select* from sapas1.dd36s"
+db2 export to df14l.txt of DEL messages df14l.log "select* from sapas1.df14l"
+db2 export to df14t.txt of DEL messages df14t.log "select* from sapas1.df14t"
+db2 export to dm02t.txt of DEL messages dm02t.log "select* from sapas1.dm02t"
+db2 export to dm25l.txt of DEL messages dm25l.log "select* from sapas1.dm25l"
+db2 export to dokhl.txt of DEL messages dokhl.log "select* from sapas1.dokhl"
+db2 export to dokil.txt of DEL messages dokil.log "select* from sapas1.dokil"
+db2 export to enlfdir.txt of DEL messages enlfdir.log "select* from sapas1.enlfdir"
+db2 export to funct.txt of DEL messages funct.log "select* from sapas1.funct"
+db2 export to fupararef.txt of DEL messages fupararef.log "select* from sapas1.fupararef"
+db2 export to ldbt.txt of DEL messages ldbt.log "select* from sapas1.ldbt"
+db2 export to objh.txt of DEL messages objh.log "select* from sapas1.objh"
+db2 export to rsmptexts.txt of DEL messages rsmptexts.log "select* from sapas1.rsmptexts"
+db2 export to sfw_switch.txt of DEL messages sfw_switch.log "select* from sapas1.sfw_switch"
+db2 export to sfw_switcht.txt of DEL messages sfw_switcht.log "select* from sapas1.sfw_switcht"
+db2 export to t002t.txt of DEL messages t002t.log "select* from sapas1.t002t"
+db2 export to tadir.txt of DEL messages tadir.log "select* from sapas1.tadir"
+db2 export to tbrgt.txt of DEL messages tbrgt.log "select* from sapas1.tbrgt"
+db2 export to tdevc.txt of DEL messages tdevc.log "select* from sapas1.tdevc"
+db2 export to tdevct.txt of DEL messages tdevct.log "select* from sapas1.tdevct"
+db2 export to tfdir.txt of DEL messages tfdir.log "select* from sapas1.tfdir"
+db2 export to tftit.txt of DEL messages tftit.log "select* from sapas1.tftit"
+db2 export to tlibt.txt of DEL messages tlibt.log "select* from sapas1.tlibt"
+db2 export to tmenu01.txt of DEL messages tmenu01.log "select* from sapas1.tmenu01"
+db2 export to tmenu01r.txt of DEL messages tmenu01r.log "select* from sapas1.tmenu01r"
+db2 export to tmenu01t.txt of DEL messages tmenu01t.log "select* from sapas1.tmenu01t"
+db2 export to tnodeimg.txt of DEL messages tnodeimg.log "select* from sapas1.tnodeimg"
+db2 export to tnodeimgr.txt of DEL messages tnodeimgr.log "select* from sapas1.tnodeimgr"
+db2 export to tnodeimgt.txt of DEL messages tnodeimgt.log "select* from sapas1.tnodeimgt"
+db2 export to trdirt.txt of DEL messages trdirt.log "select* from sapas1.trdirt"
+db2 export to tstc.txt of DEL messages tstc.log "select* from sapas1.tstc"
+db2 export to tstca.txt of DEL messages tstca.log "select* from sapas1.tstca"
+db2 export to tstcc.txt of DEL messages tstcc.log "select* from sapas1.tstcc"
+db2 export to tstcp.txt of DEL messages tstcp.log "select* from sapas1.tstcp"
+db2 export to tstct.txt of DEL messages tstct.log "select* from sapas1.tstct"
+db2 export to ttree_sfw_nodes.txt of DEL messages ttree_sfw_nodes.log "select* from sapas1.ttree_sfw_nodes"
+db2 export to tvdir.txt of DEL messages tvdir.log "select* from sapas1.tvdir"
+db2 export to ydoktl.txt of DEL messages ydoktl.log "select* from sapas1.ydoktl"
+db2 export to ydynpsourced021s.txt of DEL messages ydynpsourced021s.log "select* from sapas1.ydynpsourced021s"
+db2 export to ydynpsourced022s.txt of DEL messages ydynpsourced022s.log "select* from sapas1.ydynpsourced022s"
+db2 export to ydynpsourced023s.txt of DEL messages ydynpsourced023s.log "select* from sapas1.ydynpsourced023s"
+db2 export to yreposrcdata.txt of DEL messages yreposrcdata.log "select* from sapas1.yreposrcdata"
+db2 export to yreposrcmeta.txt of DEL messages yreposrcmeta.log "select* from sapas1.yreposrcmeta"
+db2 export to ytaplt.txt of DEL messages ytaplt.log "select* from sapas1.ytaplt"
+db2 export to ytddat.txt of DEL messages ytddat.log "select* from sapas1.ytddat"
+
+</pre>
+
+* The logs
+
+<pre>
+Directory: /root/Desktop
+Fri Jan  9 13:38:06 CST 2015
+sles11sap:~/Desktop # su - db2as1
+sles11sap:db2as1 51> 
+sles11sap:db2as1 51> 
+sles11sap:db2as1 51> cd /
+sles11sap:db2as1 52> ls
+bin   db2  etc   lib    lost+found  mnt  proc  sapmnt  selinux  sys  usr
+boot  dev  home  lib64  media       opt  root  sbin    srv      tmp  var
+sles11sap:db2as1 53> cd tmp
+sles11sap:db2as1 55> cd sapdb2exp/
+sles11sap:db2as1 63> 
+sles11sap:db2as1 63> 
+sles11sap:db2as1 63> db2 export to cus_actext.txt of DEL messages cus_actext.log "select* from sapas1.cus_actext"
+
+Number of rows exported: 6424
+
+sles11sap:db2as1 64> db2 export to cus_actobj.txt of DEL messages cus_actobj.log "select* from sapas1.cus_actobj"
+
+Number of rows exported: 59643
+
+sles11sap:db2as1 65> db2 export to cus_actobt.txt of DEL messages cus_actobt.log "select* from sapas1.cus_actobt"
+
+Number of rows exported: 700296
+
+sles11sap:db2as1 66> db2 export to cus_actt.txt of DEL messages cus_actt.log "select* from sapas1.cus_actt"
+
+Number of rows exported: 1093461
+
+sles11sap:db2as1 67> db2 export to cus_imgach.txt of DEL messages cus_imgach.log "select* from sapas1.cus_imgach"
+
+Number of rows exported: 63504
+
+sles11sap:db2as1 68> db2 export to cus_imgact.txt of DEL messages cus_imgact.log "select* from sapas1.cus_imgact"
+
+Number of rows exported: 1220638
+
+sles11sap:db2as1 69> db2 export to cvers.txt of DEL messages cvers.log "select* from sapas1.cvers"
+
+Number of rows exported: 131
+
+sles11sap:db2as1 70> db2 export to cvers_ref.txt of DEL messages cvers_ref.log "select* from sapas1.cvers_ref"
+
+Number of rows exported: 4055
+
+sles11sap:db2as1 71> db2 export to d010inc.txt of DEL messages d010inc.log "select* from sapas1.d010inc"
+
+Number of rows exported: 12401704
+
+sles11sap:db2as1 72> db2 export to d010tab.txt of DEL messages d010tab.log "select* from sapas1.d010tab"
+
+Number of rows exported: 33923291
+
+sles11sap:db2as1 73> db2 export to d020s.txt of DEL messages d020s.log "select* from sapas1.d020s"
+
+Number of rows exported: 216137
+
+sles11sap:db2as1 74> db2 export to d020t.txt of DEL messages d020t.log "select* from sapas1.d020t"
+
+Number of rows exported: 693302
+
+sles11sap:db2as1 75> db2 export to dartt.txt of DEL messages dartt.log "select* from sapas1.dartt"
+
+Number of rows exported: 319
+
+sles11sap:db2as1 76> db2 export to dd01l.txt of DEL messages dd01l.log "select* from sapas1.dd01l"
+
+Number of rows exported: 103734
+
+sles11sap:db2as1 77> db2 export to dd01t.txt of DEL messages dd01t.log "select* from sapas1.dd01t"
+
+Number of rows exported: 1506984
+
+sles11sap:db2as1 78> db2 export to dd02l.txt of DEL messages dd02l.log "select* from sapas1.dd02l"
+
+Number of rows exported: 454355
+
+sles11sap:db2as1 79> db2 export to dd02t.txt of DEL messages dd02t.log "select* from sapas1.dd02t"
+
+Number of rows exported: 5370712
+
+sles11sap:db2as1 80> db2 export to dd03l.txt of DEL messages dd03l.log "select* from sapas1.dd03l"
+
+
+Number of rows exported: 7466502
+
+sles11sap:db2as1 81> 
+sles11sap:db2as1 81> db2 export to dd04l.txt of DEL messages dd04l.log "select* from sapas1.dd04l"
+
+Number of rows exported: 468559
+
+sles11sap:db2as1 82> db2 export to dd04t.txt of DEL messages dd04t.log "select* from sapas1.dd04t"
+
+Number of rows exported: 9578778
+
+sles11sap:db2as1 83> db2 export to dd05s.txt of DEL messages dd05s.log "select* from sapas1.dd05s"
+
+Number of rows exported: 1504217
+
+sles11sap:db2as1 84> db2 export to dd06l.txt of DEL messages dd06l.log "select* from sapas1.dd06l"
+
+Number of rows exported: 173
+
+sles11sap:db2as1 85> db2 export to dd06t.txt of DEL messages dd06t.log "select* from sapas1.dd06t"
+
+Number of rows exported: 1035
+
+sles11sap:db2as1 86> db2 export to dd07l.txt of DEL messages dd07l.log "select* from sapas1.dd07l"
+
+Number of rows exported: 207063
+
+sles11sap:db2as1 87> db2 export to dd07t.txt of DEL messages dd07t.log "select* from sapas1.dd07t"
+
+Number of rows exported: 4010102
+
+sles11sap:db2as1 88> db2 export to dd08l.txt of DEL messages dd08l.log "select* from sapas1.dd08l"
+
+Number of rows exported: 719397
+
+sles11sap:db2as1 89> db2 export to dd08t.txt of DEL messages dd08t.log "select* from sapas1.dd08t"
+
+Number of rows exported: 1012952
+
+sles11sap:db2as1 90> db2 export to dd09l.txt of DEL messages dd09l.log "select* from sapas1.dd09l"
+
+Number of rows exported: 95691
+
+sles11sap:db2as1 91> db2 export to dd12l.txt of DEL messages dd12l.log "select* from sapas1.dd12l"
+
+Number of rows exported: 19615
+
+sles11sap:db2as1 92> db2 export to dd12t.txt of DEL messages dd12t.log "select* from sapas1.dd12t"
+
+Number of rows exported: 56455
+
+sles11sap:db2as1 93> db2 export to dd16s.txt of DEL messages dd16s.log "select* from sapas1.dd16s"
+
+Number of rows exported: 837
+
+sles11sap:db2as1 94> db2 export to dd17s.txt of DEL messages dd17s.log "select* from sapas1.dd17s"
+
+Number of rows exported: 51516
+
+sles11sap:db2as1 95> db2 export to dd25l.txt of DEL messages dd25l.log "select* from sapas1.dd25l"
+
+Number of rows exported: 57458
+
+sles11sap:db2as1 96> db2 export to dd25t.txt of DEL messages dd25t.log "select* from sapas1.dd25t"
+
+Number of rows exported: 1062832
+
+sles11sap:db2as1 97> db2 export to dd26s.txt of DEL messages dd26s.log "select* from sapas1.dd26s"
+
+Number of rows exported: 140796
+
+sles11sap:db2as1 98> db2 export to dd27s.txt of DEL messages dd27s.log "select* from sapas1.dd27s"
+
+Number of rows exported: 574182
+
+sles11sap:db2as1 99> db2 export to dd28s.txt of DEL messages dd28s.log "select* from sapas1.dd28s"
+
+Number of rows exported: 84076
+
+sles11sap:db2as1 100> db2 export to dd35l.txt of DEL messages dd35l.log "select* from sapas1.dd35l"
+
+Number of rows exported: 86662
+
+sles11sap:db2as1 101> db2 export to dd36s.txt of DEL messages dd36s.log "select* from sapas1.dd36s"
+
+Number of rows exported: 317066
+
+sles11sap:db2as1 102> db2 export to df14l.txt of DEL messages df14l.log "select* from sapas1.df14l"
+
+Number of rows exported: 7086
+
+sles11sap:db2as1 103> db2 export to df14t.txt of DEL messages df14t.log "select* from sapas1.df14t"
+
+Number of rows exported: 212316
+
+sles11sap:db2as1 104> db2 export to dm02t.txt of DEL messages dm02t.log "select* from sapas1.dm02t"
+
+Number of rows exported: 32604
+
+sles11sap:db2as1 105> db2 export to dm25l.txt of DEL messages dm25l.log "select* from sapas1.dm25l"
+
+Number of rows exported: 2645
+
+sles11sap:db2as1 106> db2 export to dokhl.txt of DEL messages dokhl.log "select* from sapas1.dokhl"
+
+Number of rows exported: 5608128
+
+sles11sap:db2as1 107> db2 export to dokil.txt of DEL messages dokil.log "select* from sapas1.dokil"
+
+Number of rows exported: 5222563
+
+sles11sap:db2as1 108> db2 export to enlfdir.txt of DEL messages enlfdir.log "select* from sapas1.enlfdir"
+
+Number of rows exported: 456224
+
+sles11sap:db2as1 109> db2 export to funct.txt of DEL messages funct.log "select* from sapas1.funct"
+
+Number of rows exported: 3883744
+
+sles11sap:db2as1 110> db2 export to fupararef.txt of DEL messages fupararef.log "select* from sapas1.fupararef"
+
+Number of rows exported: 3465791
+
+sles11sap:db2as1 111> db2 export to ldbt.txt of DEL messages ldbt.log "select* from sapas1.ldbt"
+
+Number of rows exported: 8369
+
+sles11sap:db2as1 112> db2 export to objh.txt of DEL messages objh.log "select* from sapas1.objh"
+
+Number of rows exported: 54636
+
+sles11sap:db2as1 113> db2 export to rsmptexts.txt of DEL messages rsmptexts.log "select* from sapas1.rsmptexts"
+
+Number of rows exported: 33238094
+
+sles11sap:db2as1 114> db2 export to sfw_switch.txt of DEL messages sfw_switch.log "select* from sapas1.sfw_switch"
+
+Number of rows exported: 1296
+
+sles11sap:db2as1 115> db2 export to sfw_switcht.txt of DEL messages sfw_switcht.log "select* from sapas1.sfw_switcht" 
+
+Number of rows exported: 31850
+
+sles11sap:db2as1 116> db2 export to t002t.txt of DEL messages t002t.log "select* from sapas1.t002t"
+
+Number of rows exported: 1435
+
+sles11sap:db2as1 117> db2 export to tadir.txt of DEL messages tadir.log "select* from sapas1.tadir"
+
+Number of rows exported: 3350591
+
+sles11sap:db2as1 118> db2 export to tbrgt.txt of DEL messages tbrgt.log "select* from sapas1.tbrgt"
+
+Number of rows exported: 33104
+
+sles11sap:db2as1 119> db2 export to tdevc.txt of DEL messages tdevc.log "select* from sapas1.tdevc"
+
+Number of rows exported: 19090
+
+sles11sap:db2as1 120> db2 export to tdevct.txt of DEL messages tdevct.log "select* from sapas1.tdevct"
+
+Number of rows exported: 47354
+
+sles11sap:db2as1 121> db2 export to tfdir.txt of DEL messages tfdir.log "select* from sapas1.tfdir"
+
+Number of rows exported: 456283
+
+sles11sap:db2as1 122> db2 export to tftit.txt of DEL messages tftit.log "select* from sapas1.tftit"
+
+Number of rows exported: 528118
+
+sles11sap:db2as1 123> db2 export to tlibt.txt of DEL messages tlibt.log "select* from sapas1.tlibt"
+
+Number of rows exported: 205059
+
+sles11sap:db2as1 124> db2 export to tmenu01.txt of DEL messages tmenu01.log "select* from sapas1.tmenu01"
+
+Number of rows exported: 82447
+
+sles11sap:db2as1 125> db2 export to tmenu01r.txt of DEL messages tmenu01r.log "select* from sapas1.tmenu01r"
+
+Number of rows exported: 296734
+
+sles11sap:db2as1 126> db2 export to tmenu01t.txt of DEL messages tmenu01t.log "select* from sapas1.tmenu01t"
+
+Number of rows exported: 2007970
+
+sles11sap:db2as1 127> db2 export to tnodeimg.txt of DEL messages tnodeimg.log "select* from sapas1.tnodeimg"
+
+Number of rows exported: 96941
+
+sles11sap:db2as1 128> db2 export to tnodeimgr.txt of DEL messages tnodeimgr.log "select* from sapas1.tnodeimgr"
+
+Number of rows exported: 144651
+
+sles11sap:db2as1 129> db2 export to tnodeimgt.txt of DEL messages tnodeimgt.log "select* from sapas1.tnodeimgt"
+
+Number of rows exported: 494681
+
+sles11sap:db2as1 130> db2 export to trdirt.txt of DEL messages trdirt.log "select* from sapas1.trdirt"
+
+Number of rows exported: 3056060
+
+sles11sap:db2as1 131> db2 export to tstc.txt of DEL messages tstc.log "select* from sapas1.tstc"
+
+Number of rows exported: 122621
+
+sles11sap:db2as1 132> db2 export to tstca.txt of DEL messages tstca.log "select* from sapas1.tstca"
+
+Number of rows exported: 17988
+
+sles11sap:db2as1 133> db2 export to tstcc.txt of DEL messages tstcc.log "select* from sapas1.tstcc"
+
+Number of rows exported: 108074
+
+sles11sap:db2as1 134> db2 export to tstcp.txt of DEL messages tstcp.log "select* from sapas1.tstcp"
+
+Number of rows exported: 21466
+
+sles11sap:db2as1 135> db2 export to tstct.txt of DEL messages tstct.log "select* from sapas1.tstct"
+
+Number of rows exported: 1991267
+
+sles11sap:db2as1 136> db2 export to ttree_sfw_nodes.txt of DEL messages ttree_sfw_nodes.log "select* from sapas1.ttree_sfw_nodes"
+
+Number of rows exported: 3541
+
+sles11sap:db2as1 137> db2 export to tvdir.txt of DEL messages tvdir.log "select* from sapas1.tvdir"
+
+Number of rows exported: 40776
+
+sles11sap:db2as1 138> db2 export to ydoktl.txt of DEL messages ydoktl.log "select* from sapas1.ydoktl"
+
+Number of rows exported: 69766735
+
+sles11sap:db2as1 139> db2 export to ydynpsourced021s.txt of DEL messages ydynpsourced021s.log "select* from sapas1.ydynpsourced021s"
+
+Number of rows exported: 4782791
+
+sles11sap:db2as1 140> db2 export to ydynpsourced022s.txt of DEL messages ydynpsourced022s.log "select* from sapas1.ydynpsourced022s"
+
+Number of rows exported: 10051016
+
+sles11sap:db2as1 141> db2 export to ydynpsourced023s.txt of DEL messages ydynpsourced023s.log "select* from sapas1.ydynpsourced023s"
+
+Number of rows exported: 585779
+
+sles11sap:db2as1 142> db2 export to yreposrcdata.txt of DEL messages yreposrcdata.log "select* from sapas1.yreposrcdata"
+
+Number of rows exported: 330363123
+
+sles11sap:db2as1 143> db2 export to yreposrcmeta.txt of DEL messages yreposrcmeta.log "select* from sapas1.yreposrcmeta"
+
+Number of rows exported: 4036724
+
+sles11sap:db2as1 144> db2 export to ytaplt.txt of DEL messages ytaplt.log "select* from sapas1.ytaplt"
+
+Number of rows exported: 840
+
+sles11sap:db2as1 145> db2 export to ytddat.txt of DEL messages ytddat.log "select* from sapas1.ytddat"
+
+Number of rows exported: 75900
+
+sles11sap:db2as1 146> 
+
+</pre>
+
+== Create Tables in MySQL ==
+
+* Run the ABAP program*YDDIC2MYSQL* to generate MySQL CREATE TABLE sql
+* Run the SQL commands in*MySQL Workbench*
+
+== Import data into MySQL ==
+
+* Run the following SQL command to generate the bat script 
+<pre>
+select CONCAT('mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\\""  --fields-terminated-by=,  saperpehp7 ', table_name, '.txt') 
+  from information_schema.TABLES
+  where TABLE_SCHEMA = 'saperpehp7'
+  order by TABLE_NAME;
+</pre>
+
+* Run the bat script
+
+<pre>
+
+E:\zsapdb2exp>command_import.cmd
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 cus_actext.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.cus_actext: Records: 6424  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 cus_actobj.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.cus_actobj: Records: 59643  Deleted: 0  Skipped: 0  Warnings: 4
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 cus_actobt.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.cus_actobt: Records: 700296  Deleted: 0  Skipped: 0  Warnings: 196089
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 cus_actt.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.cus_actt: Records: 1093461  Deleted: 0  Skipped: 0  Warnings: 311055
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 cus_imgach.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.cus_imgach: Records: 63504  Deleted: 0  Skipped: 0  Warnings: 37
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 cus_imgact.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.cus_imgact: Records: 1220638  Deleted: 0  Skipped: 0  Warnings: 340734
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 cvers.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.cvers: Records: 131  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 cvers_ref.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.cvers_ref: Records: 4055  Deleted: 0  Skipped: 0  Warnings: 39
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 d010inc.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.d010inc: Records: 12401704  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 d010tab.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.d010tab: Records: 33923291  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 d020s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.d020s: Records: 216137  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 d020t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.d020t: Records: 693302  Deleted: 0  Skipped: 0  Warnings: 149155
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dartt.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dartt: Records: 319  Deleted: 0  Skipped: 0  Warnings: 64
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd01l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd01l: Records: 103734  Deleted: 0  Skipped: 0  Warnings: 81
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd01t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd01t: Records: 1506984  Deleted: 0  Skipped: 0  Warnings: 396464
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd02l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd02l: Records: 454355  Deleted: 0  Skipped: 0  Warnings: 1280
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd02t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd02t: Records: 5370711  Deleted: 0  Skipped: 0  Warnings: 1494042
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd03l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd03l: Records: 7466502  Deleted: 0  Skipped: 0  Warnings: 22
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd04l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd04l: Records: 468559  Deleted: 0  Skipped: 0  Warnings: 223
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd04t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd04t: Records: 9578756  Deleted: 0  Skipped: 0  Warnings: 7327608
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd05s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd05s: Records: 1504217  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd06l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd06l: Records: 173  Deleted: 0  Skipped: 0  Warnings: 1
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd06t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd06t: Records: 1035  Deleted: 0  Skipped: 0  Warnings: 295
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd07l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd07l: Records: 207063  Deleted: 0  Skipped: 0  Warnings: 109
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd07t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd07t: Records: 4009885  Deleted: 0  Skipped: 0  Warnings: 846950
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd08l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd08l: Records: 719397  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd08t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd08t: Records: 1012952  Deleted: 0  Skipped: 0  Warnings: 35253
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd09l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd09l: Records: 95691  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd12l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd12l: Records: 19615  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd12t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd12t: Records: 56455  Deleted: 0  Skipped: 0  Warnings: 10562
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd16s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd16s: Records: 837  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd17s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd17s: Records: 51516  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd25l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd25l: Records: 57458  Deleted: 0  Skipped: 0  Warnings: 1
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd25t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd25t: Records: 1062832  Deleted: 0  Skipped: 0  Warnings: 303482
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd26s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd26s: Records: 140796  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd27s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd27s: Records: 574182  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd28s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd28s: Records: 84076  Deleted: 0  Skipped: 0  Warnings: 1
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd35l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd35l: Records: 86662  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dd36s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dd36s: Records: 317066  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 df14l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.df14l: Records: 7086  Deleted: 0  Skipped: 0  Warnings: 7086
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 df14t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.df14t: Records: 212316  Deleted: 0  Skipped: 0  Warnings: 39116
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dm02t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dm02t: Records: 32604  Deleted: 0  Skipped: 0  Warnings: 4034
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dm25l.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dm25l: Records: 2645  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dokhl.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dokhl: Records: 5608128  Deleted: 0  Skipped: 714  Warnings: 1373
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 dokil.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.dokil: Records: 5222563  Deleted: 0  Skipped: 747  Warnings: 3530
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 enlfdir.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.enlfdir: Records: 456224  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 funct.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.funct: Records: 3883742  Deleted: 0  Skipped: 0  Warnings: 1046212
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 fupararef.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.fupararef: Records: 3465791  Deleted: 0  Skipped: 0  Warnings: 2
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 ldbt.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.ldbt: Records: 8369  Deleted: 0  Skipped: 0  Warnings: 1875
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 objh.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.objh: Records: 54636  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 rsmptexts.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.rsmptexts: Records: 33238094  Deleted: 0  Skipped: 175  Warnings: 5633395
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 sfw_switch.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.sfw_switch: Records: 1296  Deleted: 0  Skipped: 0  Warnings: 1296
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 sfw_switcht.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.sfw_switcht: Records: 31850  Deleted: 0  Skipped: 0  Warnings: 10727
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 t002t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.t002t: Records: 1435  Deleted: 0  Skipped: 0  Warnings: 159
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tadir.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tadir: Records: 3350591  Deleted: 0  Skipped: 15  Warnings: 91
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tbrgt.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tbrgt: Records: 33104  Deleted: 0  Skipped: 0  Warnings: 4228
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tdevc.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tdevc: Records: 19090  Deleted: 0  Skipped: 0  Warnings: 42487
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tdevct.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tdevct: Records: 47354  Deleted: 0  Skipped: 0  Warnings: 6402
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tfdir.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tfdir: Records: 456283  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tftit.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tftit: Records: 528116  Deleted: 0  Skipped: 0  Warnings: 138692
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tlibt.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tlibt: Records: 205058  Deleted: 0  Skipped: 0  Warnings: 27909
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tmenu01.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tmenu01: Records: 82447  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tmenu01r.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tmenu01r: Records: 296734  Deleted: 0  Skipped: 0  Warnings: 10
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tmenu01t.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tmenu01t: Records: 2007970  Deleted: 0  Skipped: 0  Warnings: 392595
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tnodeimg.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tnodeimg: Records: 96941  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tnodeimgr.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tnodeimgr: Records: 144651  Deleted: 0  Skipped: 0  Warnings: 174
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tnodeimgt.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tnodeimgt: Records: 494681  Deleted: 0  Skipped: 0  Warnings: 106224
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 trdirt.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.trdirt: Records: 3056058  Deleted: 0  Skipped: 0  Warnings: 576570
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tstc.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tstc: Records: 122621  Deleted: 0  Skipped: 0  Warnings: 24341
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tstca.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tstca: Records: 17988  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tstcc.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tstcc: Records: 108074  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tstcp.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tstcp: Records: 21466  Deleted: 0  Skipped: 0  Warnings: 35
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tstct.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tstct: Records: 1991266  Deleted: 0  Skipped: 0  Warnings: 428841
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 ttree_sfw_nodes.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.ttree_sfw_nodes: Records: 3541  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 tvdir.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.tvdir: Records: 40776  Deleted: 0  Skipped: 0  Warnings: 94
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 ydoktl.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.ydoktl: Records: 69765673  Deleted: 0  Skipped: 4294  Warnings: 17333301
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 ydynpsourced021s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.ydynpsourced021s: Records: 4782820  Deleted: 0  Skipped: 23  Warnings: 7889294
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 ydynpsourced022s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.ydynpsourced022s: Records: 10050986  Deleted: 0  Skipped: 0  Warnings: 48402
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 ydynpsourced023s.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.ydynpsourced023s: Records: 585779  Deleted: 0  Skipped: 0  Warnings: 13
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 yreposrcdata.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.yreposrcdata: Records: 330347980  Deleted: 0  Skipped: 0  Warnings: 2533118
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 yreposrcmeta.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.yreposrcmeta: Records: 4036724  Deleted: 0  Skipped: 0  Warnings: 80
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 ytaplt.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.ytaplt: Records: 840  Deleted: 0  Skipped: 0  Warnings: 124
+
+E:\zsapdb2exp>mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\""  --fields-terminated-by=,  saperpehp7 ytddat.txt
+Warning: Using a password on the command line interface can be insecure.
+saperpehp7.ytddat: Records: 75900  Deleted: 0  Skipped: 0  Warnings: 0
+
+E:\zsapdb2exp>
+</pre>
+
+= Issue Tracker =
+
+== Case 1 - Missing or Adding Records ==
+
+=== Data Differences ===
+
+Analysis:
+
+<pre>
+sles11sap:db2as1 79> db2 export to dd02t.txt of DEL messages dd02t.log "select* from sapas1.dd02t"
+Number of rows exported  : 5370712
+saperpehp7.dd02t: Records: 5370711  Deleted: 0  Skipped: 0  Warnings: 1494042
+SAPGUI                     5370711
+
+diff = 1
+
+====
+
+sles11sap:db2as1 82> db2 export to dd04t.txt of DEL messages dd04t.log "select* from sapas1.dd04t"
+Number of rows exported:   9578778
+saperpehp7.dd04t: Records: 9578756  Deleted: 0  Skipped: 0  Warnings: 7327608
+SAPGUI                     9578778
+
+diff = 22
+
+====
+
+sles11sap:db2as1 87> db2 export to dd07t.txt of DEL messages dd07t.log "select* from sapas1.dd07t"
+Number of rows exported:   4010102
+saperpehp7.dd07t: Records: 4009885  Deleted: 0  Skipped: 0  Warnings: 846950
+SAPGUI                     4010102
+
+diff = 217
+
+====
+
+sles11sap:db2as1 109> db2 export to funct.txt of DEL messages funct.log "select* from sapas1.funct"
+Number of rows exported:   3883744
+saperpehp7.funct: Records: 3883742  Deleted: 0  Skipped: 0  Warnings: 1046212
+SAPGUI                     3883743
+
+diff = 2
+
+====
+
+sles11sap:db2as1 122> db2 export to tftit.txt of DEL messages tftit.log "select* from sapas1.tftit"
+Number of rows exported:   528118
+saperpehp7.tftit: Records: 528116  Deleted: 0  Skipped: 0  Warnings: 138692
+SAPGUI                     528117
+
+diff = 2
+
+====
+
+sles11sap:db2as1 123> db2 export to tlibt.txt of DEL messages tlibt.log "select* from sapas1.tlibt"
+Number of rows exported:   205059
+saperpehp7.tlibt: Records: 205058  Deleted: 0  Skipped: 0  Warnings: 27909
+SAPGUI                     205058
+
+diff = 1
+
+====
+
+Number of rows exported:    3056060
+saperpehp7.trdirt: Records: 3056058  Deleted: 0  Skipped: 0  Warnings: 576570
+SAPGUI                      3056058
+
+diff = 2
+
+====
+
+Number of rows exported:   1991267
+saperpehp7.tstct: Records: 1991266  Deleted: 0  Skipped: 0  Warnings: 428841
+SAPGUI                     1991267
+
+diff = 1
+
+====
+
+Number of rows exported:    69766735
+saperpehp7.ydoktl: Records: 69765673  Deleted: 0  Skipped: 4294  Warnings: 17333301
+SAPGUI                      69766735
+
+diff = 1062
+
+====
+sles11sap:db2as1 139> db2 export to ydynpsourced021s.txt of DEL messages ydynpsourced021s.log "select* from sapas1.ydynpsourced021s"
+Number of rows exported:              4782791
+saperpehp7.ydynpsourced021s: Records: 4782820  Deleted: 0  Skipped: 23  Warnings: 7889294
+SAPGUI                                4782791
+
+diff = -29
+
+====
+
+sles11sap:db2as1 140> db2 export to ydynpsourced022s.txt of DEL messages ydynpsourced022s.log "select* from sapas1.ydynpsourced022s"
+Number of rows exported:              10051016
+saperpehp7.ydynpsourced022s: Records: 10050986  Deleted: 0  Skipped: 0  Warnings: 48402
+SAPGUI                                10051016
+
+diff = 30
+
+====
+
+sles11sap:db2as1 142> db2 export to yreposrcdata.txt of DEL messages yreposrcdata.log "select* from sapas1.yreposrcdata"
+Number of rows exported:          330363123
+saperpehp7.yreposrcdata: Records: 330347980  Deleted: 0  Skipped: 0  Warnings: 2533118
+SAPGUI                            330363123  
+
+diff = 15143
+
+</pre>
+
+Focus on the following tables
+
+|| Table  ||  Exported || Imported || Diff ||
+|| dd04t  ||   9578778 ||  9578756 ||   22 ||
+|| dd07t  ||   4010102 ||  4009885 ||  217 ||
+|| ydoktl ||  69766735 || 69765673 || 1062 ||
+|| ydynpsourced021s ||   4782791 ||   4782820 ||   -29 ||
+|| ydynpsourced022s ||  10051016 ||  10050986 ||    30 ||
+|| yreposrcdata     || 330363123 || 330347980 || 15143 ||
+
+
+=== Not Because of double Quote ===
+
+Export data:
+
+<pre>
+sles11sap:db2as1 59> db2 export to cus_actext.txt of DEL messages doktl-1.log "select* from sapas1.ydoktl where id = 'CA' and object like 'CL_EAM_CLS_REPORTING%'"
+
+Number of rows exported: 371
+</pre>
+
+Result example with double Quote:
+
+<pre>
+"CA","CL_EAM_CLS_REPORTING          GV_CHAR_ELEMENTS_PREFIX_CUST","D","E","0001","000005"," ","""ZZCLDA"" (e. g. Elements ZZCLDA1 - ZZCLDA20)"
+</pre>
+
+
+* Import to MySQL database - succeed!
+
+== Case 2 - I18N Text failed ==
+
+For example, Chinese characters are not correctly exported 
+
+* Get current Linux system code page
+
+<pre>
+echo $LANG
+</pre>
+
+* [http://www-01.ibm.com/support/knowledgecenter/SSEPGG_9.7.0/com.ibm.db2.luw.admin.dm.doc/doc/r0005433.html]
