@@ -10,7 +10,7 @@
  * sapdatasheet.org
  * sapdatasheet.com
 
-= Web Directory Definition =
+= sapdatasheet.org Definition =
 
 == Directory list ==
 
