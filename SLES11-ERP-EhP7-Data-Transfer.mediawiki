@@ -1,10 +1,5 @@
 DB2 --> MySQL, for ERPEhP7
 
-#summary DB2 --> MySQL, for ERPEhP7
-
-<wiki:toc max_depth="3" />
-
-
 = Idea =
 
 * Export DB2 data into text files
