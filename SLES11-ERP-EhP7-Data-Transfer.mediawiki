@@ -899,7 +899,7 @@ SAPGUI                     5370711
 
 diff = 1
 
-====
+----
 
 sles11sap:db2as1 82> db2 export to dd04t.txt of DEL messages dd04t.log "select* from sapas1.dd04t"
 Number of rows exported:   9578778
@@ -908,7 +908,7 @@ SAPGUI                     9578778
 
 diff = 22
 
-====
+----
 
 sles11sap:db2as1 87> db2 export to dd07t.txt of DEL messages dd07t.log "select* from sapas1.dd07t"
 Number of rows exported:   4010102
@@ -917,7 +917,7 @@ SAPGUI                     4010102
 
 diff = 217
 
-====
+----
 
 sles11sap:db2as1 109> db2 export to funct.txt of DEL messages funct.log "select* from sapas1.funct"
 Number of rows exported:   3883744
@@ -926,7 +926,7 @@ SAPGUI                     3883743
 
 diff = 2
 
-====
+----
 
 sles11sap:db2as1 122> db2 export to tftit.txt of DEL messages tftit.log "select* from sapas1.tftit"
 Number of rows exported:   528118
@@ -935,7 +935,7 @@ SAPGUI                     528117
 
 diff = 2
 
-====
+----
 
 sles11sap:db2as1 123> db2 export to tlibt.txt of DEL messages tlibt.log "select* from sapas1.tlibt"
 Number of rows exported:   205059
@@ -944,7 +944,7 @@ SAPGUI                     205058
 
 diff = 1
 
-====
+----
 
 Number of rows exported:    3056060
 saperpehp7.trdirt: Records: 3056058  Deleted: 0  Skipped: 0  Warnings: 576570
@@ -952,7 +952,7 @@ SAPGUI                      3056058
 
 diff = 2
 
-====
+----
 
 Number of rows exported:   1991267
 saperpehp7.tstct: Records: 1991266  Deleted: 0  Skipped: 0  Warnings: 428841
@@ -960,7 +960,7 @@ SAPGUI                     1991267
 
 diff = 1
 
-====
+----
 
 Number of rows exported:    69766735
 saperpehp7.ydoktl: Records: 69765673  Deleted: 0  Skipped: 4294  Warnings: 17333301
@@ -968,7 +968,7 @@ SAPGUI                      69766735
 
 diff = 1062
 
-====
+----
 sles11sap:db2as1 139> db2 export to ydynpsourced021s.txt of DEL messages ydynpsourced021s.log "select* from sapas1.ydynpsourced021s"
 Number of rows exported:              4782791
 saperpehp7.ydynpsourced021s: Records: 4782820  Deleted: 0  Skipped: 23  Warnings: 7889294
@@ -976,7 +976,7 @@ SAPGUI                                4782791
 
 diff = -29
 
-====
+----
 
 sles11sap:db2as1 140> db2 export to ydynpsourced022s.txt of DEL messages ydynpsourced022s.log "select* from sapas1.ydynpsourced022s"
 Number of rows exported:              10051016
@@ -985,7 +985,7 @@ SAPGUI                                10051016
 
 diff = 30
 
-====
+----
 
 sles11sap:db2as1 142> db2 export to yreposrcdata.txt of DEL messages yreposrcdata.log "select* from sapas1.yreposrcdata"
 Number of rows exported:          330363123
@@ -998,14 +998,15 @@ diff = 15143
 
 Focus on the following tables
 
-|| Table  ||  Exported || Imported || Diff ||
-|| dd04t  ||   9578778 ||  9578756 ||   22 ||
-|| dd07t  ||   4010102 ||  4009885 ||  217 ||
-|| ydoktl ||  69766735 || 69765673 || 1062 ||
+<pre>
+|| Table            ||  Exported || Imported || Diff ||
+|| dd04t            ||   9578778 ||  9578756 ||   22 ||
+|| dd07t            ||   4010102 ||  4009885 ||  217 ||
+|| ydoktl           ||  69766735 || 69765673 || 1062 ||
 || ydynpsourced021s ||   4782791 ||   4782820 ||   -29 ||
 || ydynpsourced022s ||  10051016 ||  10050986 ||    30 ||
 || yreposrcdata     || 330363123 || 330347980 || 15143 ||
-
+</pre>
 
 === Not Because of double Quote ===
 
