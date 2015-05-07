@@ -5,7 +5,7 @@ DB2 --> MySQL, for ERPEhP7
 * Export DB2 data into text files
 ** One table export to one file
 * Create the corresponding database schema in MySQL
-** Use the ABAP program*YDDIC2MYSQL* to generate MySQL CREATE TABLE sql
+** Use the ABAP program <code>YDDIC2MYSQL</code> to generate MySQL CREATE TABLE sql
 * Import text files into MySQL
 
 See
