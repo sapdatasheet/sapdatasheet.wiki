@@ -259,7 +259,7 @@ root@Ubuntu14:~#
 * Test Result
 ** [http://ip-address/phpmyadmin/]
 
-= Zentyal =
+= Zentyal (not done) =
 
 * Reference [https://help.ubuntu.com/14.04/serverguide/zentyal.html]
 
