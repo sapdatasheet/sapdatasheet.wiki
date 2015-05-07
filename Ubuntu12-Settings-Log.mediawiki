@@ -290,6 +290,7 @@ Swap size
 == Apache ==
 <pre>
  root@Ubuntu12:~#  sudo service apache2 restart
+ root@Ubuntu12:~#  apache2 -v
 </pre>
 
 == DNS ==
