@@ -1,7 +1,7 @@
 
 = MySQL =
 
-Create another administrator, for security reason. 
+Create another administrator<code>mysqladmin</code>, for security reason. 
 The user <code>root</code> is not allowed connect from remote. 
 
 * <code>mysql --version</code>
@@ -12,6 +12,8 @@ The user <code>root</code> is not allowed connect from remote.
 * <code>mysql> grant all privileges on *.* to 'mysqladmin'@'%' with grant option;</code>
 * <code>mysql> select host, user, password from mysql.user;</code>
 * <code>sudo service mysql restart</code>
+
+Command Log:
 
 <pre>
 root@Ubuntu14:~# sudo apt-get update
