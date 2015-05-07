@@ -264,4 +264,493 @@ sles11sap:as1adm 53>
  # stopsap
 </pre>
 
+== SAP GUI ==
+=== VM Port Forwarding ===
+
+* After the installation, Setup Port forwarding
+** to allow SAP GUI in host computer can access the instance from host
+
+<pre>
+ Enqueue Server Port 00 - TCP- 127.0.0.1 - 3200 - 10.0.2.15 - 3200
+</pre>
+
+=== SAP GUI Settings ===
+
+* Create a system connection
+** Host: 127.0.0.1
+** Instance: 00
+** SID: AS1
+* Logon
+** Client: 000
+** Username: DDIC
+** Password: as above (qwerty123456)
+
+= SAP Server Settings =
+==  Initial System Configuration (SGEN) ==
+
+* STC01
+** [http://sap-note.com/1923064.htm]
+* SGEN
+
+== SAP License ==
+
+* Get your valid license from SAP
+
+== DB2 Database License ==
+
+* [https://service.sap.com/sap/support/notes/816773]
+
+=== Check DB2 Port ===
+
+* [http://database.51cto.com/art/201008/220148.htm]
+<pre>
+sles11sap:~/Desktop # su - db2as1
+sles11sap:db2as1 38> db2 get dbm cfg | grep -i service
+ TCP/IP Service name                          (SVCENAME) = sapdb2AS1
+ SSL service name                         (SSL_SVCENAME) = 
+sles11sap:db2as1 39> grep sapdb2AS1 /etc/services
+sapdb2AS1	5912/tcp	# SAP DB2 Communication Port
+sles11sap:db2as1 40> 
+</pre>
+
+== Default Profile ==
+
+* Default client: 000
+
+== Instance Profile - Work Process Settings ==
+{|
+| Parameter         || Old || New || New 2 ||
+|-
+| Dialog            ||  10 ||  30 ||    40 ||
+|-
+| Reserved DIA WPs  ||   0 ||  -- ||    -- ||
+|-
+| Update (V1)       ||   1 ||   5 ||    -- ||
+|-
+| Update (V2)       ||   1 ||   5 ||    -- ||
+|-
+| Enqueue           ||   0 ||  -- ||    -- ||
+|-
+| Background        ||   3 ||  20 ||    -- ||
+|-
+| Spool             ||   1 ||  -- ||    -- ||
+|-
+| Config'able WPs   ||  24 ||  -- ||    -- ||
+|-
+| Max. No. WPs      ||  26 ||  -- ||    -- ||
+|}
+
+* [https://help.sap.com/saphelp_nwpi71/helpdata/en/46/c24a5fb8db0e5be10000000a1553f7/content.htm]
+
+== Instance Profile - Memory Settings ==
+{|
+| Parameter            ||        Old    ||     New 1    ||     New 2    ||
+|-
+| ABAP Programs        ||  1,282,048 KB || 2,564,096 KB || 3,205,120 KB ||
+|-
+| Nametab              ||    275,412 KB ||   550,824 KB ||           -- ||
+|-
+| Generic key tables   ||    853,924 KB ||           -- ||           -- ||
+|-
+| Single key tables    ||     85,392 KB ||           -- ||           -- ||
+|-
+| CUA Information      ||      3,000 KB ||           -- ||           -- ||
+|-
+| Screens              ||      4,297 KB ||           -- ||           -- ||
+|-
+| abap/heap_area_total ||    4000000000 ||   8000000000 ||           -- ||
+|}
+
+== Create another user ==
+
+* admin / qwerty123456
+
+= SAP Additional Components =
+
+== Logistics ==
+=== Setup STMS ===
+
+* SE06
+* STMS
+* See [http://scn.sap.com/thread/774390]
+
+=== Prepare Package ===
+
+* Use SAPCAR to extract the package
+* Copy the package to
+<pre>
+  /usr/sap/trans/EPS/in
+</pre>
+* Before SAINT import, run the following command
+<pre>
+ sles11sap:/usr/sap/trans/EPS # chmod -R 777 in/
+</pre>
+* Run the t-code SAINT 
+
+== SAP CAR ==
+
+* Use the SAP CAR tool to extract the .SAR files.
+<pre>
+ SAPCAR -xvf <your-SAR-file>
+ sapcar -xvf *.SAR
+</pre>
+ 
+* [http://www.easymarketplace.de/SAPCAR.php]
+
+=== SAINT / SPAM ===
+
+* Upgrade SAINT/SPAM to latest version
+{|
+| From      || To        || Note                   ||
+|-
+| 740 0052  || 740 0054  || Current latest version ||
+|}
+
+== SAP LT ==
+
+* DMIS Succeed
+
+== SAP TDMS ==
+
+* DMIS_CNT Succeed
+
+=== DMIS_BSC & DMIS_HR ===
+
+* Component DMIS_BSC is already retrofitted into component version DMIS_CNT rel.2011_1_731
+* Component DMIS_HR is already retrofitted into component version DMIS_CNT rel.2011_1_731
+
+== BI Content ==
+
+* BI_CONT Succeed
+* BI_CONT_XT Succeed
+
+== SAP GRC ==
+
+* GRCFND_A Succeed
+* GRCPINW  Succeed
+* GRCPIERP Succeed
+* SLL-NFE  Succeed
+* SLL-LEG  Succeed
+* SLL_PI   Succeed
+
+
+=== GRCFND_A ===
+
+* Fixed Error:  The Add-on installation terminated during phase XPRA_EXECUTION
+** Check the log for Error BAdI names
+** Use SE19 to deactivate multiple BAdI implementations
+** [http://scn.sap.com/thread/1385116]
+
+=== SLL-LEG ===
+
+* Same as above
+
+=== SLL_PI ===
+
+* GTS Plug-In in ECC
+* [http://scn.sap.com/thread/2127203]
+
+== SAP ST-A/PI ==
+
+* ST-A/PI Succeed.
+
+== SAP Auto-ID Infrastructure ==
+
+* AIN Succeed.
+
+Note.
+* SCEMSRV stopped with warning message
+** The installation of SCEMSRV rel. 900 must be configured with a Stack XML
+
+== SAP Multiresource Scheduling ==
+
+* MRSS_NW succeed
+* MRSS stopped with information
+** OCS package SAPK-900AGINMRSS 
+** does not match the current software component vector
+** SAP_APPL,606 Component SAP_APPL,606 has to be installed
+
+== SAP Portfolio and Project Management ==
+
+* CPRXRPM Succeed.
+
+== SAP REACH Compliance ==
+
+* TDAGBCA Succeed.
+
+== SAP Production and Revenue Accounting 2G ==
+
+<pre>
+IS-PRA	604	2	I
+</pre>
+
+== SAP APO ==
+
+* SAP Advanced Planning and Optimization for SAP ERP
+
+=== SAP liveCache ===
+
+* Not used component
+<pre>
+LCAPPS	2005_700	5	V
+</pre>
+
+== Industry - SAP Workforce Management ==
+=== Workforce Management Core ===
+
+<pre>
+WFMCORE	200	11	I
+</pre>
+
+=== WFM Other ===
+
+<pre>
+RTLWFM	310	0	I  - WFM (Software Component RTLWFM) 
+WEBCUIF	700	2	V  - ??
+</pre>
+
+== SAP HR-CEE ==
+
+* HR renewal, localization for CEE countries
+<pre>
+C-CEE	110_604	0	I
+HR-CEE	110_604	0	I
+HR-CEECBG	110_604	0	I
+HR-CEECCO	110_604	0	I
+HR-CEECCZ	110_604	0	I
+HR-CEECHR	110_604	0	I
+HR-CEECHU	110_604	0	I
+HR-CEECPL	110_604	0	I
+HR-CEECRO	110_604	0	I
+HR-CEECSI	110_604	0	I
+HR-CEECSK	110_604	0	I
+HR-CEECTR	110_604	0	I
+HR-CEECUA	110_604	0	I
+HR-CEEGXX	110_604	0	I
+HR-CEERXX	110_604	0	I
+</pre>
+
+Note.
+* HR-CEE stopped with the following warning:
+** OCS package SAPK-604AGINHRCEE does not match the current software component vector
+** SAP_HR,604 Component SAP_HR,604 has to be installed 
+
+== SAP Enterprise Service ==
+
+* Installing  ECC-SE  to 605
+* Stopped with information
+** This enhancement package installation must be configured using stack XML
+
+<pre>
+ECC-SE	604	2	I
+</pre>
+
+* See [https://service.sap.com/sap/support/notes/1314651]
+
+== SAP Invoice Management by Open Text ==
+
+* Not Found
+
+<pre>
+OTEXVIM	516_700	2	C
+</pre>
+
+== Web User Interface of SAP Product Lifecycle Management ==
+
+* Not Found
+
+<pre>
+PLMWUI	700	2	I
+</pre>
+
+== Others ==
+
+<pre>
+XFT	240_700	0	C  - ??
+</pre>
+
+== Summary ==
+
+New installed software component
+
+<pre>
+|| Component  || Release    || SP-Level || Support Package       ||
+|| AIN        ||        710 || 0013     || SAPK-71013INAIN       ||
+|| BI_CONT    ||        757 || 0003     || SAPK-75703INBICONT    || 
+|| BI_CONT_XT ||        757 || 0003     || SAPK-75703INBICONTXT  ||  
+|| CPRXRPM    ||    600_740 || 0002     || SAPK-60002INCPRXRPM   ||
+|| DMIS       || 2011_1_731 || 0007     || SAPK-11607INDMIS      ||
+|| DMIS_CNT   || 2011_1_731 || 0007     || SAPK-11607INDMISCNT   ||
+|| GRCFND_A   ||      V1100 || 0006     || SAPK-V1106INGRCFNDA   ||
+|| GRCPINW    ||  V1100_731 || 0006     || SAPK-11506INGRCPINW   ||
+|| GRCPIERP   ||  V1100_700 || 0006     || SAPK-11306INGRCPIERP  ||
+|| MRSS_NW    ||        900 || 0002     || SAPK-90002INMRSSNW    ||
+|| SLL-LEG    ||        901 || 0013     || SAPK-90113INSAPSLL    ||
+|| SLL-NFE    ||        900 || 0018     || SAPK-90018INSLLNFE    ||
+|| SLL_PI     ||    900_604 || 0021     || SAPK-90A21INSLLPI     ||
+|| ST-A/PI    ||    01R_731 || 0000     || -                     ||
+|| TDAGBCA    ||    200_600 || 0005     || SAPK-36005INTDAGBCA   ||
+</pre>
+
+= SAP Upgrades =
+== SAP Software Update Manager ==
+
+* Download the SUP, latest version
+* Extract to 
+<pre>
+  \usr\sap\[SID]\SUM
+</pre>
+* Run the command to start server
+<pre>
+  sles11sap:/usr/sap/AS1/SUM # su - as1adm
+  sles11sap:as1adm 56> ./STARTUP
+</pre>
+* Run the command to start GUI
+<pre>
+  sles11sap:/usr/sap/AS1/SUM/sdt/exe # ./DSUGui
+</pre>
+* Created administrator user
+** username: ddic
+** password: qwerty123456
+
+=== SUM Notes ===
+
+* The SUM tool need either
+*# downloaded patch files
+*# solution manager generated XML files
+* So we will do the upgrade manually, and give up SUM
+
+== Must Upgrade ==
+
+<pre>
+EA-DFPS	600	24	N
+EA-FINSERV	600	25	N
+EA-GLTRADE	600	24	N
+EA-HR	600	97	N
+EA-HRCAR	600	0	N
+EA-HRCAT	600	0	N
+EA-HRCAU	600	0	N
+EA-HRCBE	600	0	N
+EA-HRCBR	600	0	N
+EA-HRCCA	600	0	N
+EA-HRCCH	600	0	N
+EA-HRCCN	600	0	N
+EA-HRCDE	600	0	N
+EA-HRCDK	600	0	N
+EA-HRCES	600	0	N
+EA-HRCFI	600	0	N
+EA-HRCFR	600	0	N
+EA-HRCGB	600	0	N
+EA-HRCHK	600	0	N
+EA-HRCID	600	0	N
+EA-HRCIE	600	0	N
+EA-HRCIN	600	0	N
+EA-HRCIT	600	0	N
+EA-HRCJP	600	0	N
+EA-HRCKR	600	0	N
+EA-HRCMX	600	0	N
+EA-HRCMY	600	0	N
+EA-HRCNL	600	0	N
+EA-HRCNO	600	0	N
+EA-HRCNZ	600	0	N
+EA-HRCPH	600	0	N
+EA-HRCPT	600	0	N
+EA-HRCRU	600	0	N
+EA-HRCSE	600	0	N
+EA-HRCSG	600	0	N
+EA-HRCTH	600	0	N
+EA-HRCTW	600	0	N
+EA-HRCUS	600	0	N
+EA-HRCVE	600	0	N
+EA-HRCZA	600	0	N
+EA-HRGXX	600	0	N
+EA-HRRXX	600	0	N
+EA-IPPE	400	24	P
+EA-PS	600	24	N
+EA-RETAIL	600	24	N
+ECC-DIMP	600	24	I
+ERECRUIT	600	24	I
+FI-CA	600	24	I
+FI-CAX	600	24	I
+FINBASIS	600	24	N
+SAP_HR	600	97	R
+SAP_HRCAR	600	0	R
+SAP_HRCAT	600	0	R
+SAP_HRCAU	600	0	R
+SAP_HRCBE	600	0	R
+SAP_HRCBR	600	0	R
+SAP_HRCCA	600	0	R
+SAP_HRCCH	600	0	R
+SAP_HRCCN	600	0	R
+SAP_HRCDE	600	0	R
+SAP_HRCDK	600	0	R
+SAP_HRCES	600	0	R
+SAP_HRCFI	600	0	R
+SAP_HRCFR	600	0	R
+SAP_HRCGB	600	0	R
+SAP_HRCHK	600	0	R
+SAP_HRCID	600	0	R
+SAP_HRCIE	600	0	R
+SAP_HRCIN	600	0	R
+SAP_HRCIT	600	0	R
+SAP_HRCJP	600	0	R
+SAP_HRCKR	600	0	R
+SAP_HRCMX	600	0	R
+SAP_HRCMY	600	0	R
+SAP_HRCNL	600	0	R
+SAP_HRCNO	600	0	R
+SAP_HRCNZ	600	0	R
+SAP_HRCPH	600	0	R
+SAP_HRCPT	600	0	R
+SAP_HRCRU	600	0	R
+SAP_HRCSE	600	0	R
+SAP_HRCSG	600	0	R
+SAP_HRCTH	600	0	R
+SAP_HRCTW	600	0	R
+SAP_HRCUN	600	0	R
+SAP_HRCUS	600	0	R
+SAP_HRCVE	600	0	R
+SAP_HRCZA	600	0	R
+SAP_HRGXX	600	0	R
+SAP_HRRXX	600	0	R
+SEM-BW	600	24	I
+</pre>
+
+== SAP SEM-BW ==
+
+* [http://wiki.scn.sap.com/wiki/pages/viewpage.action?pageId=316769135]
+
+== Summary ==
+
+<pre>
+|| Component || From      || To ||
+|| SAP_BASIS || 740 0005  ||    ||
+|| SAP_ABA   || 740 0005  ||    ||
+|| PI_BASIS  || 740 0005  ||    ||
+|| SAP_UI    || 740 0006  ||    ||
+|| SAP_GWFND || 740 0005  ||    ||
+|| SAP_AP    || 700 0030  ||    ||
+|| SAP_BW    || 740 0005  ||    ||
+|| WEBCUIF   || 740 0003  ||    ||
+</pre>
+
+== Language Packages ==
+
+* I18N - add a new language
+* SMLT - Import language
+
+* [http://scn.sap.com/community/netweaver-administrator/blog/2012/12/10/installation-of-languages-on-sap-systems]
+
+
+= Appendix: Other commands =
+
+* Show DB2 software installed
+<pre>
+sles11sap:~/Desktop # db2ls
+
+Install Path                       Level   Fix Pack   Special Install Number   Install Date                  Installer UID 
+---------------------------------------------------------------------------------------------------------------------
+/db2/db2as1/db2_software         10.5.0.4        4                       1    Fri Oct 24 22:08:34 2014 PDT             0 
+/db2/db2sm1/db2_software         10.1.0.2        2                            Wed Nov 12 00:31:25 2014 PST             0 
+</pre>
 
