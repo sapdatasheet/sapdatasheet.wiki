@@ -1,0 +1,74 @@
+
+= MySQL =
+
+Create another administrator, for security reason. 
+The user <code>root</code> is not allowed connect from remote. 
+
+* <code>mysql --version</code>
+* <code>select host, user, password from mysql.user;</code>
+* <code>mysql> create user 'mysqladmin'@'localhost' identified by 'password';</code>
+* <code></code>
+
+<pre>
+root@Ubuntu14:~# sudo apt-get update
+root@Ubuntu14:~# mysql --version
+mysql  Ver 14.14 Distrib 5.5.38, for debian-linux-gnu (x86_64) using readline 6.3
+root@Ubuntu14:~# mysql
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 36
+Server version: 5.5.38-0ubuntu0.14.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2014, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> select host, user, password from mysql.user;
++-----------------------------+------------------+----------+
+| host                        | user             | password |
++-----------------------------+------------------+----------+
+| localhost                   | root             |          |
+| df-new-template-1006-064653 | root             |          |
+| 127.0.0.1                   | root             |          |
+| ::1                         | root             |          |
+| localhost                   | debian-sys-maint | *06D3DD3 |
++-----------------------------+------------------+----------+
+5 rows in set (0.00 sec)
+
+mysql>
+mysql> create user 'mysqladmin'@'localhost' identified by 'password';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant all privileges on *.* to 'mysqladmin'@'localhost' with grant option;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> create user 'mysqladmin'@'%' identified by 'password';
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> grant all privileges on *.* to 'mysqladmin'@'%' with grant option;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select host, user, password from mysql.user;
++-----------------------------+------------------+----------+
+| host                        | user             | password |
++-----------------------------+------------------+----------+
+| localhost                   | root             |          |
+| df-new-template-1006-064653 | root             |          |
+| 127.0.0.1                   | root             |          |
+| ::1                         | root             |          |
+| localhost                   | debian-sys-maint | *06D3DD3 |
+| localhost                   | mysqladmin       | *FDE6F10 |
+| %                           | mysqladmin       | *FDE6F10 |
++-----------------------------+------------------+----------+
+7 rows in set (0.00 sec)
+
+mysql> exit
+Bye
+root@Ubuntu14:~# sudo service mysql restart
+mysql stop/waiting
+mysql start/running, process 1676
+root@Ubuntu14:~#
+</pre>
