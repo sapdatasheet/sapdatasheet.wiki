@@ -1,0 +1,182 @@
+Virtual Machine Versions History
+
+= Initial 0 =
+
+* Installed SAP ECC6 EhP7
+* Installed SLT DMIS to latest version
+
+= Version 1 done =
+
+* Installed SAINT/SPAM 7.40 0054
+* Installed BI_CONTENT
+* Installed BI_CONTENT_EXT
+
+= Version 2 done =
+
+* Upgrade SAP_BW to 740 SP0007  --> Workprocess broken --> fixed --> broken again
+**    with SAP_BASIS
+**    with PI_BASIS
+**    etc
+* Upgrade SAP_UI      to 740 SP0010
+* Upgrade SAP_AP      to 700 SP0031
+* Upgrade WEBCUIF     to 747 SP0005
+* Upgrade SAP_BS_FND  to 747 SP0005
+* Upgrade SAP_FIN     to 617 SP0005
+* Upgrade MDG_FND     to 617 SP0005
+* Upgrade (not finished, BASIS 740  SP0008 cannot install)
+* Installing GRCFND_A to V1100      SP0006
+* Installing GRCPINW  to V1100_731  SP0006
+* Installing SLL-LEG  to 901        SP0013
+* Installing SLL-NFE  to 900        SP0018
+* Installing DMIS_CNT to 2011_1_731 SP0007
+* Installing FCCO     to 200        SP0004
+
+ - stop VM
+ --> delete v2.5 because of the work process is limited
+
+== Version 2.5 deleted ==
+
+Start from Version 2 again
+* Installed  GRCFND_A to V1100      SP0006
+* Installed  GRCPINW  to V1100_731  SP0006
+* Installed  SLL-LEG  to 901        SP0013
+* Installed  SLL-NFE  to 900        SP0018
+* Installed  DMIS_CNT to 2011_1_731 SP0007
+* Installing FCCO     to 200        SP0004
+
+* failed
+* delete
+
+== Version 2.6 deleted ==
+
+Start from Version 2 again again
+
+* Installing GRCFND_A to V1100      SP0006
+
+* external disk cable not stable
+** failed
+** delete
+
+== Version 2.7 deleted ==
+
+Start from Version 2 again again again
+* Installed  GRCFND_A to V1100      SP0006
+* Installed  GRCPINW  to V1100_731  SP0006
+* Installed  GRCPIERP to V1100_700  SP0006
+* Installed  SLL-LEG  to 901        SP0013
+* Installed  SLL-NFE  to 900        SP0018
+* Installed  DMIS_CNT to 2011_1_731 SP0007
+* Installed  FCCO     to 200        SP0004
+
+= Version 3 done =
+
+Start from Version 3
+* Installed  ST-A/PI  to 01R_731    SP0000
+* Installed  AIN      to 710        SP0013
+* Installed  MRSS_NW  to 900        SP0002
+* Installed  SLL_PI   to 900_604    SP0021
+* Installed  TDAGBCA  to 200_600    SP0005
+* Installed  CPRXRPM  to 600_740    SP0005
+
+= Version 4 done =
+
+Start from Version 4
+* Installing SCMUI    to 713        SP00
+* Installing SCM_BASISto 713        SP00
+* Installing SCMAPO   to 713        SP00
+** The installation of SCMUI rel. 713 must be configured with a Stack XML
+** The installation of SCM_BASIS rel. 713 must be configured with a Stack XML
+** The installation of SCMAPO rel. 713 must be configured with a Stack XML
+* Installing IS-PRA-XT to 200       SP00
+** OCS package SAPK-200AGINISPRAXT does not match the current software component vector
+* IS-PRA,617 Add-on IS-PRA Release 617 is not installed 
+* Installing IW_BEP    to 200       SP00
+** Component IW_BEP is already retrofitted into component version SAP_GWFND rel.740
+* Installing RTLWFM    to 400       SP00
+** OCS package SAPK-400AGINRTLWFM does not match the current software component vector
+* IW_BEP,200 Add-on IW_BEP Release 200 is not installed 
+* WEBCUIF,731 Non-permitted release of add-on WEBCUIF installed 
+
+* Installing ESOADOCU  to 100       SP00
+** OCS package SAPK-100AGINESOADOCU does not match the current software component vector
+** ST,400 Add-on ST Release 400 is not installed 
+
+* Installing BARISK    to 600       SP00
+** OCS package SAPK-600AGINBARISK does not match the current software component vector
+** FSAPPL,200 Add-on FSAPPL Release 200 is not installed 
+** SAP_ABA,710 Component SAP_ABA,710 has to be installed 
+** SAP_BASIS,710 Component SAP_BASIS,710 has to be installed 
+
+* Installing FRMBI     to 100       SP00
+* Installing FRMCM     to 100       SP00
+** OCS package SAPK-100AGINFRMBI does not match the current software component vector
+** BI_CONT,747 Non-permitted release of add-on BI_CONT installed 
+** OCS package SAPK-100AGINFRMCM does not match the current software component vector
+** BBPCRM,702 Component BBPCRM,702 has to be installed 
+
+* Insalled Solution Manager 7.1
+** SLD sync to LMDB failed.
+** Cannot apply support packages.
+** Delete
+
+== Version 4.5 deleted ==
+
+Starting from version 4 again
+
+* Install Support Packages for SAP_GWFND 740: SP 0008 - done
+* Install Support Packages for SAP_UI 740: SP 0010 - done
+
+== Version 4.1 done ==
+
+* Install Support Packages for SAP_BASIS 740: SP 0007 - failed
+** Work process died after upgrade
+
+== Version 4.6 deleted ==
+
+Starting from version 4.1 again
+
+* Install Support Packages for SAP_BASIS 740: SP 0006 - done
+* Copied SUM to /usr/sap/AS1/SUM
+
+== Version 4.2 done ==
+
+* Install Support Packages for SAP_BASIS 740: SP 0007 - failed
+** Work process died after upgrade
+* Conclusion: Cannot install SAP_BASIS 740: SP 0007
+
+== Version 4.7 deleted ==
+
+Starting from version 4.2 again
+
+* Install Support Packages for SAP_ABA 740 SP006 - done
+* Install Language Pack for NetWeaver for
+** Chinese
+** Chinese trad.
+** French
+** Italian
+** Japanese
+** Korean
+** Portuguese
+** Spanish
+
+== Version 4.3 done ==
+
+* Install the Support Package for SAP_ABA 740 SP006
+* Install Languages until LT (not included)
+* Save as version 4.3
+
+== Version 4.4 done ==
+
+* Install Languages the rest
+* Save as version 4.4
+
+= Version 5 done =
+
+* Apply the Extractor ABAP Code
+* Test for table DOKTL
+* Save as version 5
+
+Next Steps
+
+* Install the ABAP programs
+* Export the table contents
