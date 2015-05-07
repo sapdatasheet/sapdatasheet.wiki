@@ -221,8 +221,7 @@ root@Ubuntu14:~#
 
 = phpMyAdmin =
 
-Reference
-* [https://help.ubuntu.com/14.04/serverguide/phpmyadmin.html]
+* Reference [https://help.ubuntu.com/14.04/serverguide/phpmyadmin.html]
 
 Install 
 * <code>sudo apt-get install phpmyadmin</code>
@@ -261,6 +260,5 @@ root@Ubuntu14:~#
 
 = Munin =
 
-Reference
-* [https://help.ubuntu.com/14.04/serverguide/munin.html]
+* Reference [https://help.ubuntu.com/14.04/serverguide/munin.html]
 
