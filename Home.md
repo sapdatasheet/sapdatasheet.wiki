@@ -18,5 +18,5 @@ The Best Run SAP run SAP Datasheet
  * 2015.02.13 Google Adsense activated, and get the 1st dollar
 
 * Next Steps
- * Add new function - Analytics UI
  * Upgrade the Server - https://github.com/sapdatasheet/sapdatasheet/issues/6
+ * Create new site www.sapdatasheet.com for TCode Analytics 
