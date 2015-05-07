@@ -1,5 +1,8 @@
 
 = MySQL =
+
+* Reference: [https://help.ubuntu.com/14.04/serverguide/mysql.html]
+
 == New Admin ==
 Create another administrator<code>mysqladmin</code>, for security reason. 
 The user <code>root</code> is not allowed connect from remote. 
@@ -218,10 +221,13 @@ root@Ubuntu14:~#
 
 = phpMyAdmin =
 
+Reference
+* [https://help.ubuntu.com/14.04/serverguide/phpmyadmin.html]
+
+Install 
 * <code>sudo apt-get install phpmyadmin</code>
 
 Command Log:
-
 <pre>
 root@Ubuntu14:~# sudo apt-get install phpmyadmin
 Reading package lists... Done
@@ -252,4 +258,9 @@ root@Ubuntu14:~#
 
 * Test Result
 ** [http://ip-address/phpmyadmin/]
+
+= Munin =
+
+Reference
+* [https://help.ubuntu.com/14.04/serverguide/munin.html]
 
