@@ -141,7 +141,6 @@ mysql>
 
 * <code>sudo apt-get install mysqltuner</code>
 * <code>mysqltuner</code>
-* <code></code>
 
 Command log
 
