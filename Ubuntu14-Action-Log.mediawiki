@@ -3,10 +3,11 @@ Ubuntu Server Guide [https://help.ubuntu.com/14.04/serverguide/index.html]
 = Exclude List =
 
 Do not use the following packages
-* Zentyal [https://help.ubuntu.com/14.04/serverguide/zentyal.html] - Not stable, Too big
-
-
-
+* Zentyal - Not stable, Too big, [https://help.ubuntu.com/14.04/serverguide/zentyal.html]
+* Nagios - Report is not clear, [https://help.ubuntu.com/12.04/serverguide/nagios.html]
+* Cron - Not needed, Lead to server reboot, [https://help.ubuntu.com/community/CronHowto]
+* Squid3 - Security issue, [https://help.ubuntu.com/12.04/serverguide/squid.html]
+* GUI Tools - Not needed
 
 
 = MySQL =
@@ -271,4 +272,3 @@ root@Ubuntu14:~#
 = Munin =
 
 * Reference [https://help.ubuntu.com/14.04/serverguide/munin.html]
-
