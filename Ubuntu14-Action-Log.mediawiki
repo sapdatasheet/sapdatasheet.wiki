@@ -9,14 +9,16 @@ Do not use the following packages
 * Squid3 - Security issue, [https://help.ubuntu.com/12.04/serverguide/squid.html]
 * GUI Tools - Not needed
 
+= Update Packages =
+
+* <code>sudo apt-get update</code>
 
 = MySQL =
 
 * Reference: [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 
-== Update Package & MySQL Version ==
+== MySQL Version ==
 
-* <code>sudo apt-get update</code>
 * <code>mysql --version</code>
 
 Command log
