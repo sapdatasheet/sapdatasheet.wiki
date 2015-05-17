@@ -219,6 +219,11 @@ root@Ubuntu14:~#
 
 Install 
 * <code>sudo apt-get install phpmyadmin</code>
+Test Result
+* [http://ip-address/phpmyadmin/]
+
+Open Issue
+* The mcrypt extension is missing. Please check your PHP configuration.
 
 Command Log:
 <pre>
@@ -333,8 +338,6 @@ apache2_invoke: Enable configuration phpmyadmin
 root@Ubuntu14:~#
 </pre>
 
-* Test Result
-** [http://ip-address/phpmyadmin/]
 
 = Munin =
 
@@ -343,4 +346,3 @@ root@Ubuntu14:~#
 = AWStats =
 
 = Apache =
-
