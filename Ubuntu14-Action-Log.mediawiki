@@ -14,7 +14,74 @@ Do not use the following packages
 
 * Reference: [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 
+== Update Package & MySQL Version ==
+
+* <code>sudo apt-get update</code>
+* <code>mysql --version</code>
+
+Command log
+
+<pre>
+root@Ubuntu14:~# mysql --version
+mysql  Ver 14.14 Distrib 5.5.38, for debian-linux-gnu (x86_64) using readline 6.                                      </pre>
+
+
+== Set password for <code>root</code> ==
+
+* <code>sudo dpkg-reconfigure mysql-server-5.5</code>
+** In pop-up window, input the new password
+* <code>mysql --user=root --password=password</code>
+
+Command log
+
+<pre>
+root@Ubuntu14:~# sudo dpkg-reconfigure mysql-server-5.5
+mysql stop/waiting
+150517 15:04:13 [Warning] Using unique option prefix myisam-recover instea                                      d of myisam-recover-options is deprecated and will be removed in a future releas                                      e. Please use the full name instead.
+150517 15:04:13 [Note] Plugin 'FEDERATED' is disabled.
+150517 15:04:13 InnoDB: The InnoDB memory heap is disabled
+150517 15:04:13 InnoDB: Mutexes and rw_locks use GCC atomic builtins
+150517 15:04:13 InnoDB: Compressed tables use zlib 1.2.8
+150517 15:04:13 InnoDB: Using Linux native AIO
+150517 15:04:13 InnoDB: Initializing buffer pool, size = 128.0M
+150517 15:04:13 InnoDB: Completed initialization of buffer pool
+150517 15:04:13 InnoDB: highest supported file format is Barracuda.
+150517 15:04:13  InnoDB: Waiting for the background threads to start
+150517 15:04:14 InnoDB: 5.5.38 started; log sequence number 1595916
+150517 15:04:14 [Warning] 'user' entry 'root@df-new-template-1006-064653' ignore                                      d in --skip-name-resolve mode.
+150517 15:04:14 [Warning] 'proxies_priv' entry '@ root@df-new-template-1006-0646                                      53' ignored in --skip-name-resolve mode.
+150517 15:04:14  InnoDB: Starting shutdown...
+150517 15:04:14  InnoDB: Shutdown completed; log sequence number 1595916
+mysql start/running, process 1952
+root@Ubuntu14:~#
+root@Ubuntu14:~# mysql --user=root --password=password
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 37
+Server version: 5.5.38-0ubuntu0.14.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2014, Oracle and/or its affiliates. All rights reserved.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> select host, user, password from mysql.user;
++-----------------------------+------------------+----------------+
+| host                        | user             | password       |
++-----------------------------+------------------+----------------+
+| localhost                   | root             | *6954913C71... |
+| df-new-template-1006-064653 | root             | *6954913C71... |
+| 127.0.0.1                   | root             | *6954913C71... |
+| ::1                         | root             | *6954913C71... |
+| localhost                   | debian-sys-maint | *06D3DD31AB... |
++-----------------------------+------------------+----------------+
+5 rows in set (0.00 sec)
+</pre>
+
 == New Admin ==
+
 Create another administrator<code>mysqladmin</code>, for security reason. 
 The user <code>root</code> is not allowed connect from remote. 
 
@@ -94,63 +161,6 @@ mysql start/running, process 1676
 root@Ubuntu14:~#
 </pre>
 
-== Set password for <code>root</code> ==
-
-* <code>sudo dpkg-reconfigure mysql-server-5.5</code>
-* <code>mysql --user=root --password=password</code>
-
-Command log
-
-<pre>
-root@Ubuntu14:~# sudo dpkg-reconfigure mysql-server-5.5
-mysql stop/waiting
-150507  5:06:18 [Warning] Using unique option prefix myisam-recover instead of myisam-recover-options is deprecated and will be removed in a future release. Please use the full name instead.
-150507  5:06:18 [Note] Plugin 'FEDERATED' is disabled.
-150507  5:06:18 InnoDB: The InnoDB memory heap is disabled
-150507  5:06:18 InnoDB: Mutexes and rw_locks use GCC atomic builtins
-150507  5:06:18 InnoDB: Compressed tables use zlib 1.2.8
-150507  5:06:18 InnoDB: Using Linux native AIO
-150507  5:06:18 InnoDB: Initializing buffer pool, size = 128.0M
-150507  5:06:18 InnoDB: Completed initialization of buffer pool
-150507  5:06:18 InnoDB: highest supported file format is Barracuda.
-150507  5:06:18  InnoDB: Waiting for the background threads to start
-150507  5:06:19 InnoDB: 5.5.38 started; log sequence number 1595916
-150507  5:06:19 [Warning] 'user' entry 'root@df-new-template-1006-064653' ignored in --skip-name-resolve mode.
-150507  5:06:19 [Warning] 'proxies_priv' entry '@ root@df-new-template-1006-064653' ignored in --skip-name-resolve mode.
-150507  5:06:19  InnoDB: Starting shutdown...
-150507  5:06:20  InnoDB: Shutdown completed; log sequence number 1595916
-mysql start/running, process 2461
-root@Ubuntu14:~# mysql
-ERROR 1045 (28000): Access denied for user 'root'@'localhost' (using password: NO)
-root@Ubuntu14:~# mysql --user=root --password=password
-Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 37
-Server version: 5.5.38-0ubuntu0.14.04.1 (Ubuntu)
-
-Copyright (c) 2000, 2014, Oracle and/or its affiliates. All rights reserved.
-
-Oracle is a registered trademark of Oracle Corporation and/or its
-affiliates. Other names may be trademarks of their respective
-owners.
-
-Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
-
-mysql> select host, user, password from mysql.user;
-+-----------------------------+------------------+----------+
-| host                        | user             | password |
-+-----------------------------+------------------+----------+
-| localhost                   | root             | *F3DD342 |
-| df-new-template-1006-064653 | root             | *F3DD342 |
-| 127.0.0.1                   | root             | *F3DD342 |
-| ::1                         | root             | *F3DD342 |
-| localhost                   | debian-sys-maint | *06D3DD3 |
-| localhost                   | mysqladmin       | *FDE6F10 |
-| %                           | mysqladmin       | *FDE6F10 |
-+-----------------------------+------------------+----------+
-7 rows in set (0.00 sec)
-
-mysql>
-</pre>
 
 == MySQL Tuner ==
 
