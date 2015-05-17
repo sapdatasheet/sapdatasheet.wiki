@@ -144,17 +144,18 @@ root@Ubuntu14:~#
 Command log
 
 <pre>
+root@Ubuntu14:~#
 root@Ubuntu14:~# sudo apt-get install mysqltuner
 Reading package lists... Done
 Building dependency tree
 Reading state information... Done
 The following NEW packages will be installed:
   mysqltuner
-0 upgraded, 1 newly installed, 0 to remove and 173 not upgraded.
+0 upgraded, 1 newly installed, 0 to remove and 177 not upgraded.
 Need to get 14.9 kB of archives.
 After this operation, 80.9 kB of additional disk space will be used.
 Get:1 http://us.archive.ubuntu.com/ubuntu/ trusty/universe mysqltuner all 1.2.0-1 [14.9 kB]
-Fetched 14.9 kB in 0s (83.2 kB/s)
+Fetched 14.9 kB in 0s (199 kB/s)
 Selecting previously unselected package mysqltuner.
 (Reading database ... 66003 files and directories currently installed.)
 Preparing to unpack .../mysqltuner_1.2.0-1_all.deb ...
@@ -162,13 +163,13 @@ Unpacking mysqltuner (1.2.0-1) ...
 Processing triggers for man-db (2.6.7.1-1) ...
 Setting up mysqltuner (1.2.0-1) ...
 root@Ubuntu14:~#
-root@Ubuntu14:~#
 root@Ubuntu14:~# mysqltuner
 
  >>  MySQLTuner 1.1.1 - Major Hayden <major@mhtx.net>
  >>  Bug reports, feature requests, and downloads at http://mysqltuner.com/
  >>  Run with '--help' for additional options and output filtering
-[!!] Successfully authenticated with no password - SECURITY RISK!
+Please enter your MySQL administrative login: root
+Please enter your MySQL administrative password:
 
 -------- General Statistics --------------------------------------------------
 [--] Skipped version check for MySQLTuner script
@@ -182,26 +183,23 @@ root@Ubuntu14:~# mysqltuner
 [OK] Total fragmented tables: 0
 
 -------- Security Recommendations  -------------------------------------------
-[!!] User 'root@127.0.0.1' has no password set.
-[!!] User 'root@::1' has no password set.
-[!!] User 'root@df-new-template-1006-064653' has no password set.
-[!!] User 'root@localhost' has no password set.
+[OK] All database users have passwords assigned
 
 -------- Performance Metrics -------------------------------------------------
-[--] Up for: 15m 54s (178 q [0.187 qps], 44 conn, TX: 63K, RX: 10K)
+[--] Up for: 21m 9s (112 q [0.088 qps], 41 conn, TX: 19K, RX: 7K)
 [--] Reads / Writes: 100% / 0%
 [--] Total buffers: 240.0M global + 2.7M per thread (151 max threads)
 [!!] Maximum possible memory usage: 645.8M (87% of installed RAM)
-[OK] Slow queries: 0% (0/178)
+[OK] Slow queries: 0% (0/112)
 [OK] Highest usage of available connections: 1% (2/151)
 [OK] Key buffer size / total MyISAM indexes: 8.0M/97.0K
-[!!] Query cache efficiency: 0.0% (0 cached / 80 selects)
+[!!] Query cache efficiency: 0.0% (0 cached / 71 selects)
 [OK] Query cache prunes per day: 0
-[OK] Temporary tables created on disk: 24% (83 on disk / 339 total)
-[OK] Thread cache hit rate: 95% (2 created / 44 connections)
+[OK] Temporary tables created on disk: 20% (54 on disk / 267 total)
+[OK] Thread cache hit rate: 95% (2 created / 41 connections)
 [OK] Table cache hit rate: 23% (41 open / 171 opened)
 [OK] Open file limit used: 2% (48/2K)
-[OK] Table locks acquired immediately: 100% (67 immediate / 67 locks)
+[OK] Table locks acquired immediately: 100% (62 immediate / 62 locks)
 
 -------- Recommendations -----------------------------------------------------
 General recommendations:
@@ -212,7 +210,7 @@ General recommendations:
 Variables to adjust:
     query_cache_limit (> 1M, or use smaller result sets)
 
-root@Ubuntu14:~#
+root@Ubuntu14:~# 
 </pre>
 
 = phpMyAdmin =
