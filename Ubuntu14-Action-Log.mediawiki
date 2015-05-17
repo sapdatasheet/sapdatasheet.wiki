@@ -18,6 +18,7 @@ Do not use the following packages
 Create another administrator<code>mysqladmin</code>, for security reason. 
 The user <code>root</code> is not allowed connect from remote. 
 
+* <code>sudo apt-get update</code>
 * <code>mysql --version</code>
 * <code>mysql> select host, user, password from mysql.user;</code>
 * <code>mysql> create user 'mysqladmin'@'localhost' identified by 'password';</code>
