@@ -39,7 +39,9 @@ Command log
 <pre>
 root@Ubuntu14:~# sudo dpkg-reconfigure mysql-server-5.5
 mysql stop/waiting
-150517 15:04:13 [Warning] Using unique option prefix myisam-recover instea                                      d of myisam-recover-options is deprecated and will be removed in a future releas                                      e. Please use the full name instead.
+150517 15:04:13 [Warning] Using unique option prefix myisam-recover instead of 
+myisam-recover-options is deprecated and will be removed in a future release. 
+Please use the full name instead.
 150517 15:04:13 [Note] Plugin 'FEDERATED' is disabled.
 150517 15:04:13 InnoDB: The InnoDB memory heap is disabled
 150517 15:04:13 InnoDB: Mutexes and rw_locks use GCC atomic builtins
@@ -50,8 +52,10 @@ mysql stop/waiting
 150517 15:04:13 InnoDB: highest supported file format is Barracuda.
 150517 15:04:13  InnoDB: Waiting for the background threads to start
 150517 15:04:14 InnoDB: 5.5.38 started; log sequence number 1595916
-150517 15:04:14 [Warning] 'user' entry 'root@df-new-template-1006-064653' ignore                                      d in --skip-name-resolve mode.
-150517 15:04:14 [Warning] 'proxies_priv' entry '@ root@df-new-template-1006-0646                                      53' ignored in --skip-name-resolve mode.
+150517 15:04:14 [Warning] 'user' entry 'root@df-new-template-1006-064653' 
+ignored in --skip-name-resolve mode.
+150517 15:04:14 [Warning] 'proxies_priv' entry '@ root@df-new-template-1006-064653' 
+ignored in --skip-name-resolve mode.
 150517 15:04:14  InnoDB: Starting shutdown...
 150517 15:04:14  InnoDB: Shutdown completed; log sequence number 1595916
 mysql start/running, process 1952
@@ -82,7 +86,7 @@ mysql> select host, user, password from mysql.user;
 5 rows in set (0.00 sec)
 </pre>
 
-== New Admin ==
+== New Admin <code>mysqladmin</code> ==
 
 Create another administrator<code>mysqladmin</code>, for security reason. 
 The user <code>root</code> is not allowed connect from remote. 
