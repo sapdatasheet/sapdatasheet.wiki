@@ -292,6 +292,16 @@ root@Ubuntu14:/etc/apache2/sites-enabled# sudo service apache2 restart
 root@Ubuntu14:/etc/apache2/sites-enabled#
 </pre>
 
+== Server Info & Status ==
+
+* Add link in <code>/etc/apache2/mods-enabled</code>
+** <code>info.conf</code>
+** <code>info.load</code>
+* Edit the files in <code>/etc/apache2/mods-available</code>
+** <code>info.conf</code>
+** <code>status.conf</code>
+
+
 = PHP =
 
 * Reference
