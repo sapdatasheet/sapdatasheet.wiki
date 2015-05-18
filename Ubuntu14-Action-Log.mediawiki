@@ -583,6 +583,16 @@ root@Ubuntu14:/var/cache/munin#
 Installation
 * <code>sudo apt-get install awstats</code>
 Configuration
+* Copy <code>/etc/awstats/awstats.conf</code> as 
+** <code>awstats.www.sapdatasheet.com.conf</code>
+** <code>awstats.www.sapdatasheet.org.conf</code>
+* Edit the file <code>awstats.www.sapdatasheet.com.conf</code> (do the same for <code>.org</code>)
+<pre>
+LogFile="/var/log/apache2/access.log"
+SiteDomain="www.sapdatasheet.com"
+HostAliases="localhost 127.0.0.1 www.sapdatasheet.com sapdatasheet.com"
+</pre>
+
 
 Command History
 <pre>
