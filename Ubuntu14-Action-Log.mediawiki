@@ -549,6 +549,9 @@ root@Ubuntu14:/var/cache/munin#
 
 = Apache =
 
+* Reference [https://help.ubuntu.com/14.04/serverguide/httpd.html]
+
+
 
 = AWStats =
 
@@ -558,3 +561,35 @@ Installation
 * <code>sudo apt-get install awstats</code>
 Configuration
 
+Command History
+<pre>
+root@Ubuntu14:~#
+root@Ubuntu14:~# sudo apt-get install awstats
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following extra packages will be installed:
+  libnet-xwhois-perl
+Suggested packages:
+  libnet-dns-perl libnet-ip-perl libgeo-ipfree-perl
+The following NEW packages will be installed:
+  awstats libnet-xwhois-perl
+0 upgraded, 2 newly installed, 0 to remove and 177 not upgraded.
+Need to get 799 kB of archives.
+After this operation, 3,311 kB of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Get:1 http://us.archive.ubuntu.com/ubuntu/ trusty/main awstats all 7.2+dfsg-1 [778 kB]
+Get:2 http://us.archive.ubuntu.com/ubuntu/ trusty/main libnet-xwhois-perl all 0.90-4 [21.0 kB]
+Fetched 799 kB in 2s (397 kB/s)
+Selecting previously unselected package awstats.
+(Reading database ... 70063 files and directories currently installed.)
+Preparing to unpack .../awstats_7.2+dfsg-1_all.deb ...
+Unpacking awstats (7.2+dfsg-1) ...
+Selecting previously unselected package libnet-xwhois-perl.
+Preparing to unpack .../libnet-xwhois-perl_0.90-4_all.deb ...
+Unpacking libnet-xwhois-perl (0.90-4) ...
+Processing triggers for man-db (2.6.7.1-1) ...
+Setting up awstats (7.2+dfsg-1) ...
+Setting up libnet-xwhois-perl (0.90-4) ...
+root@Ubuntu14:~#
+</pre>
