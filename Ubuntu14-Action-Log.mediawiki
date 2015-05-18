@@ -660,21 +660,72 @@ forwarders {
 </pre>
 * <code>sudo service bind9 restart</code>
 
-Configuration - Primary Master
+Configuration - Primary Master - <code>COM</code>
 * Copy <code>/etc/bind/db.local</code> as <code>db.sapdatasheet.com</code>
 * Edit <code>db.sapdatasheet.com</code>
 <pre>
-
+$TTL	604800
+@	IN	SOA	ns.sapdatasheet.com. root.ns.sapdatasheet.com. (
+			      2		; Serial
+			 604800		; Refresh
+			  86400		; Retry
+			2419200		; Expire
+			 604800 )	; Negative Cache TTL
+;
+@	IN	NS	ns.sapdatasheet.com.
+@	IN	A	166.63.125.80
+@	IN	AAAA	::1
+ns	IN	A	166.63.125.80
+ns1	IN	A	166.63.125.80
+ns2	IN	A	166.63.125.80
+www	IN	A	166.63.125.80
 </pre>
 
 * Copy <code>/etc/bind/db.127</code> as <code>db.166</code>
 * Edit <code>db.166</code>
 <pre>
-
+;
+; BIND reverse data file for local loopback interface
+;
+$TTL	604800
+@	IN	SOA	ns.sapdatasheet.com. root.ns.sapdatasheet.com. (
+			      1		; Serial
+			 604800		; Refresh
+			  86400		; Retry
+			2419200		; Expire
+			 604800 )	; Negative Cache TTL
+;
+@	IN	NS	ns.
+80	IN	PTR	ns.sapdatasheet.com.
+80	IN	PTR	www.sapdatasheet.com.
 </pre>
 
+* Edit <code>/etc/bind/named.conf.local</code>
+<pre>
+// Forward zone
+zone "sapdatasheet.com" {
+    type master;
+    file "/etc/bind/db.sapdatasheet.com";
+};
 
+//reverse zone
+zone "125.63.166.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.166";
+};
+</pre>
 
+Do the same for <code>ORG</code>
+
+Test Result
+* <code>sudo service bind9 restart</code>
+* <code>nslookup www.sapdatasheet.com</code>
+* <code>nslookup 166.63.125.80</code>
+* <code>ping www.sapdatasheet.com</code>
+* <code>ping sapdatasheet.com</code>
+* <code>ping ns.sapdatasheet.com</code>
+* <code>ping ns1.sapdatasheet.com</code>
+* <code>ping ns2.sapdatasheet.com</code>
 
 
 Command Log
