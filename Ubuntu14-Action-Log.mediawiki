@@ -608,6 +608,9 @@ root@Ubuntu14:~#
 ** <code>sudo a2ensite www.sapdatasheet.com</code>
 ** <code>sudo service apache2 reload</code>
 ** <code>sudo service apache2 restart</code>
+* Test
+** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
+** Open the browser and test your domain
 
 Command History
 <pre>
