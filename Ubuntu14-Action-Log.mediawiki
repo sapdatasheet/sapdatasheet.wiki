@@ -667,7 +667,13 @@ Configuration - Primary Master
 
 </pre>
 
-Configuration - Secondary Master
+* Copy <code>/etc/bind/db.127</code> as <code>db.166</code>
+* Edit <code>db.166</code>
+<pre>
+
+</pre>
+
+
 
 
 
