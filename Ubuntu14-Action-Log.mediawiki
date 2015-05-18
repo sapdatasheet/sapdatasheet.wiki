@@ -551,6 +551,14 @@ root@Ubuntu14:/var/cache/munin#
 
 * Reference [https://help.ubuntu.com/14.04/serverguide/httpd.html]
 
+Add new Folder for new Site
+* \var\www\vhosts\www.sapdatasheet.com
+* \var\www\vhosts\www.sapdatasheet.org
+Add Site Available file
+* \etc\apache2\sites-available\www.sapdatasheet.com.conf
+* \etc\apache2\sites-available\www.sapdatasheet.org.conf
+
+
 
 
 = AWStats =
