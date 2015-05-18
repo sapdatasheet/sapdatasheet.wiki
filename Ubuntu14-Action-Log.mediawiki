@@ -504,7 +504,6 @@ Installation
 * <code>root@Ubuntu14:/var/cache/munin# chmod -R 777 www/</code>
 Configuration
 * Edit the file <code>\etc\munin\apache.conf</code>
-* https://github.com/sapdatasheet/sapdatasheet/blob/master/Ubuntu14/etc/munin/apache.conf
 Test Result
 * <code>sudo service munin-node restart</code>
 * <code>sudo service apache2 restart</code>
