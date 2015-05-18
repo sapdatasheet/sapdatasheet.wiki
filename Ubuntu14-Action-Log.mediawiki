@@ -444,8 +444,10 @@ Zend Engine v2.6.0, Copyright (c) 1998-2015 Zend Technologies
 
 * Reference [https://help.ubuntu.com/14.04/serverguide/phpmyadmin.html]
 
-Install 
+Installation 
 * <code>sudo apt-get install phpmyadmin</code>
+Configuration
+* Edit the file <code>\etc\phpmyadmin\apache.conf</code>
 Test Result
 * [http://ip-address/phpmyadmin/]
 
