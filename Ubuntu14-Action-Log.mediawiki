@@ -88,6 +88,10 @@ The user <code>root</code> is not allowed connect from remote.
 * <code>mysql> select host, user, password from mysql.user;</code>
 * <code>sudo service mysql restart</code>
 
+If the password is not working, we may reset it
+* <code>set password for 'mysqladmin'@'localhost' = PASSWORD('password');</code>
+* <code>set password for 'mysqladmin'@'%' = PASSWORD('password');</code>
+
 Command Log:
 
 <pre>
