@@ -603,7 +603,9 @@ ScriptAlias /admin/awstats /usr/lib/cgi-bin/awstats.pl
 Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
 </pre>
 
+Test Result
 * <code>sudo service apache2 restart</code>
+* [http://ip-address/awstats]
 
 Command History
 <pre>
