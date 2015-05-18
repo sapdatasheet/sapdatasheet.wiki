@@ -302,6 +302,20 @@ root@Ubuntu14:/etc/apache2/sites-enabled# sudo service apache2 restart
 root@Ubuntu14:/etc/apache2/sites-enabled#
 </pre>
 
+= PHP =
+
+* Reference
+** [https://help.ubuntu.com/14.04/serverguide/php5.html]
+** [http://www.dev-metal.com/install-setup-php-5-6-ubuntu-14-04-lts/]
+
+Installation
+* <code>sudo apt-get install php5 libapache2-mod-php5</code>
+* <code>sudo apt-get install php5-cli</code>
+* <code>sudo apt-get install php5-cgi</code>
+* <code>sudo apt-get install php5-mysql</code>
+
+* <code></code>
+
 
 = phpMyAdmin =
 
