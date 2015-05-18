@@ -596,11 +596,11 @@ HostAliases="localhost 127.0.0.1 www.sapdatasheet.com sapdatasheet.com"
 
 * Edit the file <code>/etc/apache2/sites-available/www.sapdatasheet.com.conf</code> (do the same for <code>.org</code>)
 <pre>
-	Alias /awstatsclasses "/usr/share/awstats/lib/"
-	Alias /awstats-icon "/usr/share/awstats/icon/"
-	Alias /awstatscss "/usr/share/doc/awstats/examples/css"
-	ScriptAlias /admin/awstats /usr/lib/cgi-bin/awstats.pl
-	Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
+Alias /awstatsclasses "/usr/share/awstats/lib/"
+Alias /awstats-icon "/usr/share/awstats/icon/"
+Alias /awstatscss "/usr/share/doc/awstats/examples/css"
+ScriptAlias /admin/awstats /usr/lib/cgi-bin/awstats.pl
+Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
 </pre>
 
 * <code>sudo service apache2 restart</code>
