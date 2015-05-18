@@ -639,3 +639,18 @@ Setting up awstats (7.2+dfsg-1) ...
 Setting up libnet-xwhois-perl (0.90-4) ...
 root@Ubuntu14:~#
 </pre>
+
+= DNS =
+
+* Reference
+** [https://help.ubuntu.com/14.04/serverguide/dns.html]
+** [http://www.krizna.com/ubuntu/configure-dns-server-ubuntu-14-04/]
+
+Installation
+* <code>sudo apt-get install bind9</code>
+* <code>sudo apt-get install dnsutils</code>
+
+
+
+
+
