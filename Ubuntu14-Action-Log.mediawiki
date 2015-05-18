@@ -213,6 +213,96 @@ Variables to adjust:
 root@Ubuntu14:~# 
 </pre>
 
+= Apache =
+
+* Reference [https://help.ubuntu.com/14.04/serverguide/httpd.html]
+
+== Apache Installation ==
+* <code>sudo apt-get install apache2</code>
+
+<pre>
+root@Ubuntu14:~#
+root@Ubuntu14:~# sudo apt-get install apache2
+Reading package lists... Done
+Building dependency tree
+Reading state information... Done
+The following extra packages will be installed:
+  apache2-bin apache2-data
+Suggested packages:
+  apache2-doc apache2-suexec-pristine apache2-suexec-custom apache2-utils
+The following packages will be upgraded:
+  apache2 apache2-bin apache2-data
+3 upgraded, 0 newly installed, 0 to remove and 174 not upgraded.
+Need to get 1,090 kB of archives.
+After this operation, 0 B of additional disk space will be used.
+Do you want to continue? [Y/n] Y
+Get:1 http://us.archive.ubuntu.com/ubuntu/ trusty-updates/main apache2 amd64 2.4.7-1ubuntu4.4 [87.4 kB]
+Get:2 http://us.archive.ubuntu.com/ubuntu/ trusty-updates/main apache2-bin amd64 2.4.7-1ubuntu4.4 [843 kB]
+Get:3 http://us.archive.ubuntu.com/ubuntu/ trusty-updates/main apache2-data all 2.4.7-1ubuntu4.4 [160 kB]
+Fetched 1,090 kB in 2s (389 kB/s)
+(Reading database ... 70887 files and directories currently installed.)
+Preparing to unpack .../apache2_2.4.7-1ubuntu4.4_amd64.deb ...
+Unpacking apache2 (2.4.7-1ubuntu4.4) over (2.4.7-1ubuntu4.1) ...
+Preparing to unpack .../apache2-bin_2.4.7-1ubuntu4.4_amd64.deb ...
+Unpacking apache2-bin (2.4.7-1ubuntu4.4) over (2.4.7-1ubuntu4.1) ...
+Preparing to unpack .../apache2-data_2.4.7-1ubuntu4.4_all.deb ...
+Unpacking apache2-data (2.4.7-1ubuntu4.4) over (2.4.7-1ubuntu4.1) ...
+Processing triggers for ureadahead (0.100.0-16) ...
+Processing triggers for ufw (0.34~rc-0ubuntu2) ...
+Processing triggers for man-db (2.6.7.1-1) ...
+Setting up apache2-bin (2.4.7-1ubuntu4.4) ...
+Setting up apache2-data (2.4.7-1ubuntu4.4) ...
+Setting up apache2 (2.4.7-1ubuntu4.4) ...
+ * Restarting web server apache2                                                                                      ^[[28~AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 166.63.125.80. Set the 'ServerName' directive globally to suppress this message
+[ OK ]
+root@Ubuntu14:~#
+</pre>
+
+== Apache Configuration ==
+* Add new Folder for new Site
+** /var/www/vhosts/www.sapdatasheet.com
+** /var/www/vhosts/www.sapdatasheet.org
+* Add Site Available file
+** /etc/apache2/sites-available/www.sapdatasheet.com.conf
+** /etc/apache2/sites-available/www.sapdatasheet.org.conf
+* Add Site Enabled symbolic links
+** Delete the symbolic link 000-default.conf 
+** /etc/apache2/sites-enabled/www.sapdatasheet.com
+** /etc/apache2/sites-enabled/www.sapdatasheet.org
+* Enable the new Virtual Host
+** <code>sudo a2ensite www.sapdatasheet.org</code>
+** <code>sudo a2ensite www.sapdatasheet.com</code>
+** <code>sudo service apache2 reload</code>
+** <code>sudo service apache2 restart</code>
+* Test
+** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
+** Open the browser and test your domain
+
+Command History
+<pre>
+root@Ubuntu14:/etc/apache2/sites-enabled# ls
+000-default.conf
+root@Ubuntu14:/etc/apache2/sites-enabled# ls
+www.sapdatasheet.com  www.sapdatasheet.org
+
+root@Ubuntu14:/etc/apache2/sites-enabled# sudo a2ensite www.sapdatasheet.org
+Enabling site www.sapdatasheet.org.
+To activate the new configuration, you need to run:
+  service apache2 reload
+root@Ubuntu14:/etc/apache2/sites-enabled# sudo a2ensite www.sapdatasheet.com
+Enabling site www.sapdatasheet.com.
+To activate the new configuration, you need to run:
+  service apache2 reload
+root@Ubuntu14:/etc/apache2/sites-enabled# sudo service apache2 reload
+ * Reloading web server apache2
+root@Ubuntu14:/etc/apache2/sites-enabled# sudo service apache2 restart
+ * Restarting web server apache2
+   AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 166.63.125.80. Set the 'ServerName' directive globally to suppress this message
+
+root@Ubuntu14:/etc/apache2/sites-enabled#
+</pre>
+
+
 = phpMyAdmin =
 
 * Reference [https://help.ubuntu.com/14.04/serverguide/phpmyadmin.html]
@@ -546,96 +636,6 @@ root@Ubuntu14:~#
 root@Ubuntu14:/var/cache/munin# chmod -R 777 www/
 root@Ubuntu14:/var/cache/munin# 
 </pre>
-
-= Apache =
-
-* Reference [https://help.ubuntu.com/14.04/serverguide/httpd.html]
-
-== Apache Installation ==
-* <code>sudo apt-get install apache2</code>
-
-<pre>
-root@Ubuntu14:~#
-root@Ubuntu14:~# sudo apt-get install apache2
-Reading package lists... Done
-Building dependency tree
-Reading state information... Done
-The following extra packages will be installed:
-  apache2-bin apache2-data
-Suggested packages:
-  apache2-doc apache2-suexec-pristine apache2-suexec-custom apache2-utils
-The following packages will be upgraded:
-  apache2 apache2-bin apache2-data
-3 upgraded, 0 newly installed, 0 to remove and 174 not upgraded.
-Need to get 1,090 kB of archives.
-After this operation, 0 B of additional disk space will be used.
-Do you want to continue? [Y/n] Y
-Get:1 http://us.archive.ubuntu.com/ubuntu/ trusty-updates/main apache2 amd64 2.4.7-1ubuntu4.4 [87.4 kB]
-Get:2 http://us.archive.ubuntu.com/ubuntu/ trusty-updates/main apache2-bin amd64 2.4.7-1ubuntu4.4 [843 kB]
-Get:3 http://us.archive.ubuntu.com/ubuntu/ trusty-updates/main apache2-data all 2.4.7-1ubuntu4.4 [160 kB]
-Fetched 1,090 kB in 2s (389 kB/s)
-(Reading database ... 70887 files and directories currently installed.)
-Preparing to unpack .../apache2_2.4.7-1ubuntu4.4_amd64.deb ...
-Unpacking apache2 (2.4.7-1ubuntu4.4) over (2.4.7-1ubuntu4.1) ...
-Preparing to unpack .../apache2-bin_2.4.7-1ubuntu4.4_amd64.deb ...
-Unpacking apache2-bin (2.4.7-1ubuntu4.4) over (2.4.7-1ubuntu4.1) ...
-Preparing to unpack .../apache2-data_2.4.7-1ubuntu4.4_all.deb ...
-Unpacking apache2-data (2.4.7-1ubuntu4.4) over (2.4.7-1ubuntu4.1) ...
-Processing triggers for ureadahead (0.100.0-16) ...
-Processing triggers for ufw (0.34~rc-0ubuntu2) ...
-Processing triggers for man-db (2.6.7.1-1) ...
-Setting up apache2-bin (2.4.7-1ubuntu4.4) ...
-Setting up apache2-data (2.4.7-1ubuntu4.4) ...
-Setting up apache2 (2.4.7-1ubuntu4.4) ...
- * Restarting web server apache2                                                                                      ^[[28~AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 166.63.125.80. Set the 'ServerName' directive globally to suppress this message
-[ OK ]
-root@Ubuntu14:~#
-</pre>
-
-== Apache Configuration ==
-* Add new Folder for new Site
-** /var/www/vhosts/www.sapdatasheet.com
-** /var/www/vhosts/www.sapdatasheet.org
-* Add Site Available file
-** /etc/apache2/sites-available/www.sapdatasheet.com.conf
-** /etc/apache2/sites-available/www.sapdatasheet.org.conf
-* Add Site Enabled symbolic links
-** Delete the symbolic link 000-default.conf 
-** /etc/apache2/sites-enabled/www.sapdatasheet.com
-** /etc/apache2/sites-enabled/www.sapdatasheet.org
-* Enable the new Virtual Host
-** <code>sudo a2ensite www.sapdatasheet.org</code>
-** <code>sudo a2ensite www.sapdatasheet.com</code>
-** <code>sudo service apache2 reload</code>
-** <code>sudo service apache2 restart</code>
-* Test
-** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
-** Open the browser and test your domain
-
-Command History
-<pre>
-root@Ubuntu14:/etc/apache2/sites-enabled# ls
-000-default.conf
-root@Ubuntu14:/etc/apache2/sites-enabled# ls
-www.sapdatasheet.com  www.sapdatasheet.org
-
-root@Ubuntu14:/etc/apache2/sites-enabled# sudo a2ensite www.sapdatasheet.org
-Enabling site www.sapdatasheet.org.
-To activate the new configuration, you need to run:
-  service apache2 reload
-root@Ubuntu14:/etc/apache2/sites-enabled# sudo a2ensite www.sapdatasheet.com
-Enabling site www.sapdatasheet.com.
-To activate the new configuration, you need to run:
-  service apache2 reload
-root@Ubuntu14:/etc/apache2/sites-enabled# sudo service apache2 reload
- * Reloading web server apache2
-root@Ubuntu14:/etc/apache2/sites-enabled# sudo service apache2 restart
- * Restarting web server apache2
-   AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 166.63.125.80. Set the 'ServerName' directive globally to suppress this message
-
-root@Ubuntu14:/etc/apache2/sites-enabled#
-</pre>
-
 
 = AWStats =
 
