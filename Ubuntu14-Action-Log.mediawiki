@@ -547,6 +547,14 @@ root@Ubuntu14:/var/cache/munin# chmod -R 777 www/
 root@Ubuntu14:/var/cache/munin# 
 </pre>
 
+= Apache =
+
+
 = AWStats =
 
-= Apache =
+* Reference [https://help.ubuntu.com/community/AWStats]
+
+Installation
+* <code>sudo apt-get install awstats</code>
+Configuration
+
