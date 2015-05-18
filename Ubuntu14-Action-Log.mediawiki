@@ -650,7 +650,47 @@ Installation
 * <code>sudo apt-get install bind9</code>
 * <code>sudo apt-get install dnsutils</code>
 
+Configuration - Caching Nameserver
+* Edit <code>/etc/bind/named.conf.options</code>
+<pre>
+forwarders {
+    8.8.8.8;
+    8.8.4.4;
+};
+</pre>
+* <code>sudo service bind9 restart</code>
+
+Configuration - Primary Master
+* Copy <code>/etc/bind/db.local</code> as <code>db.sapdatasheet.com</code>
+* Edit <code>db.sapdatasheet.com</code>
+<pre>
+
+</pre>
+
+Configuration - Secondary Master
 
 
 
-
+Command Log
+<pre>
+root@Ubuntu14:~#
+root@Ubuntu14:~# sudo apt-get install bind9
+The following extra packages will be installed:
+  bind9-host bind9utils dnsutils libbind9-90 libdns100 libisc95 libisccc90
+  libisccfg90 liblwres90
+Suggested packages:
+  bind9-doc rblcheck
+The following NEW packages will be installed:
+  bind9 bind9utils
+The following packages will be upgraded:
+  bind9-host dnsutils libbind9-90 libdns100 libisc95 libisccc90 libisccfg90
+  liblwres90
+8 upgraded, 2 newly installed, 0 to remove and 171 not upgraded.
+...
+ * Starting domain name service... bind9                                        [ OK ]
+root@Ubuntu14:~#
+root@Ubuntu14:~# sudo apt-get install dnsutils
+dnsutils is already the newest version.
+0 upgraded, 0 newly installed, 0 to remove and 171 not upgraded.
+root@Ubuntu14:~#
+</pre>
