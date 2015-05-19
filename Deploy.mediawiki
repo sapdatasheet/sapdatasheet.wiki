@@ -11,8 +11,6 @@ In the remote MySQL Database instance
 
 = Verify Collate =
 
-== test ==
-
 Before the data uploading process, make sure the table columns created in server side is using collate </code>utf8_bin</code>.
 
 * Use the following script to generate the table column collation change commands
