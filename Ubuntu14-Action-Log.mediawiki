@@ -654,6 +654,26 @@ Setting up libnet-xwhois-perl (0.90-4) ...
 root@Ubuntu14:~#
 </pre>
 
+= Resolvconf =
+
+* References
+** [http://askubuntu.com/questions/130452/how-do-i-add-a-dns-server-via-resolv-conf]
+** [https://wiki.debian.org/NetworkConfiguration#The_resolvconf_program]
+** [https://help.ubuntu.com/14.04/serverguide/network-configuration.html#name-resolution]
+** [http://unix.stackexchange.com/questions/128220/how-do-i-set-my-dns-on-ubuntu-14-04]
+
+Configuration
+* None of the reference links above works in our server
+* After testing, edit the file <code>/etc/resolvconf/resolv.conf.d</code> works:
+<pre>
+nameserver 127.0.0.1
+</pre>
+
+Test Result
+* After server reboot, the name server 127.0.0.1 was added to 
+** <code>/run/resolvconf/resolv.conf</code> (linked by <code>/etc/resolv.conf</code>)
+
+
 = DNS =
 
 * Reference
