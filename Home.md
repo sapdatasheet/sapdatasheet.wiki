@@ -19,10 +19,9 @@ The Best Run SAP run SAP Datasheet
 
 * Milestone - 2
  * 2015.05.20 Cloud Server Upgrade - OS to Ubuntu LTS 14.04
- * Database content Upgrade
-  * CRM 7 EhP 3
-  * SRM 
-  * Solution Manager
+ * Database content Upgrade: add CRM 7 EhP 3
+ * Database content Upgrade: add SRM
+ * Database content Upgrade: add Solution Manager
 
 * Next Steps
  * Upgrade the Server - https://github.com/sapdatasheet/sapdatasheet/issues/6
