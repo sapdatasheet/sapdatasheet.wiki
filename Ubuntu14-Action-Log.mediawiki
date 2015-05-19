@@ -768,6 +768,18 @@ root@Ubuntu14:~#
 
 = Log Rotate =
 
+* Reference [https://www.digitalocean.com/community/tutorials/how-to-manage-log-files-with-logrotate-on-ubuntu-12-10]
+
+Install
+* <code>sudo apt-get update</code>
+* <code>sudo apt-get install logrotate</code>
+* <code>logrotate -v</code>
+
+Configuration
+* Configurations and default options for the logrotate utility are present in
+** <code>/etc/logrotate.conf</code>
+Application-specific log file information (to override the defaults) are kept at
+** <code>/etc/logrotate.d/</code>
 * Edit file <code>/etc/logrotate.d/apache2</code>
 * Add the section
 <pre>
@@ -784,4 +796,3 @@ create 777 root adm
 
 * Reference [http://www.awstats.org/docs/awstats_upgrade.html]
 * Located at <code>/var/lib/awstats/</code>
-
