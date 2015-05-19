@@ -672,7 +672,7 @@ nameserver 127.0.0.1
 Test Result
 * After server reboot, the name server 127.0.0.1 was added to 
 ** <code>/run/resolvconf/resolv.conf</code> (linked by <code>/etc/resolv.conf</code>)
-
+* <code>ping www.sapdatasheet.com</code> works
 
 = DNS =
 
