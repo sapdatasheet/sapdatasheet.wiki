@@ -38,3 +38,6 @@ Use the <code>Migration Wizard</code> to upload the data.
 * Choose menu item <code>Database</code> then <code>Migration Wizard...</code>
 * Follow the guide in the screen
 
+= Verify Data =
+
+Check every table, to verify the record count is correct.
