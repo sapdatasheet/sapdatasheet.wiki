@@ -782,5 +782,6 @@ create 777 root adm
 
 == AWStats Data Files ==
 
+* Reference [http://www.awstats.org/docs/awstats_upgrade.html]
 * Located at <code>/var/lib/awstats/</code>
 
