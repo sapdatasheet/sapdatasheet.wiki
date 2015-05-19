@@ -765,3 +765,22 @@ dnsutils is already the newest version.
 0 upgraded, 0 newly installed, 0 to remove and 171 not upgraded.
 root@Ubuntu14:~#
 </pre>
+
+= Log Rotate =
+
+* Edit file <code>/etc/logrotate.d/apache2</code>
+* Add the section
+<pre>
+create 777 root adm
+</pre>
+
+= Migrate =
+
+== Apache Logs ==
+
+* Located at <code>/var/log/apache2/</code>
+
+== AWStats Data Files ==
+
+* Located at <code>/var/lib/awstats/</code>
+
