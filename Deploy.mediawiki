@@ -9,7 +9,7 @@ In the Local Instance of MySQL Workbench
 In the remote MySQL Database instance
 * Execute the generated SQL statements
 
-= Verify Collate =
+= Verify Table Collate =
 
 Before the data uploading process, make sure the table columns created in server side is using collate </code>utf8_bin</code>.
 
