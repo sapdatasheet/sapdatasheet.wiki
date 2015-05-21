@@ -32,6 +32,9 @@
 == SUSE Configuration ==
 
 * Install Guest Additions CD
-
+** reboot
+* Yast - Network - Homename and Domain Name
+** sles11sap
+** site
 
 
