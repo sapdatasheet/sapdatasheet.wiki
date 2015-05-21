@@ -18,5 +18,15 @@
 * Partition
 ** Swap size 64 GB (2 times of RAM size)
 ** Root size (all of the rest)
+* User: admin / 123456
+** Check: Use this password for system administrator
+** Automatic Login
+* Installation Settings
+** Software Selection
+*** SAP NetWeaver Server Base
+*** SAP Application Server Base
+*** C/C++ Compiler and Tools
+
+
 
 
