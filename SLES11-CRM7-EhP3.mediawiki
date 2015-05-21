@@ -26,6 +26,8 @@
 *** SAP NetWeaver Server Base
 *** SAP Application Server Base
 *** C/C++ Compiler and Tools
+* Firewall and SSH
+** Firewall will be disabled
 
 
 
