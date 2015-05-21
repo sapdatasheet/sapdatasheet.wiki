@@ -1,2 +1,22 @@
 
 = Virtual Machine =
+
+== VM Settings ==
+
+* Change your BIOS settings, ensure the visualization is enabled.
+* Download and install the latest version of Visual Box.
+* Create an new VM with the following settings
+** Disk Format - Use the .vmdk file format, split into 2GB files
+** RAM - 12GB, or based on your hardware
+** Hard Drive - 1 TB, or based on your requirement
+** CPU - 4, or based on your hardware.
+** Display Video Memory - 128 MB
+** Share folder: temp to C:\temp
+
+== SUSE Installation ==
+
+* Partition
+** Swap size 64 GB (2 times of RAM size)
+** Root size (all of the rest)
+
+
