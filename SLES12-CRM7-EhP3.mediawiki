@@ -29,6 +29,9 @@
 * Firewall and SSH
 ** Firewall will be disabled
 
+== SUSE Configuration ==
+
+* Install Guest Additions CD
 
 
 
