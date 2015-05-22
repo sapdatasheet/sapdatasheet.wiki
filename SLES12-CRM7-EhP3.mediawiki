@@ -33,8 +33,19 @@
 
 * Install Guest Additions CD
 ** reboot
-* Yast - Network - Homename and Domain Name
-** sles11sap
+* YaST2 - Network Settings - Hostname/DNS
+** sles12sap
 ** site
-
-
+* YaST2 - Languages
+** Install all other '''Secondary Settings'''
+* Edit <code>resolve.conf</code> via gedit to add two nameservers
+** <code>gnomesu gedit</code>
+<pre>
+nameserver 192.168.1.254
+nameserver 4.2.2.1
+nameserver 8.8.8.8
+</pre>
+** Use the following command to enable Virtual Box dns
+<pre>
+VBoxManage modifyvm "SLES12SAP" --natdnshostresolver1 on
+</pre>
