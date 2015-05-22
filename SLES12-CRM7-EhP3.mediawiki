@@ -45,7 +45,50 @@ nameserver 192.168.1.254
 nameserver 4.2.2.1
 nameserver 8.8.8.8
 </pre>
+
 ** Use the following command to enable Virtual Box dns
 <pre>
 VBoxManage modifyvm "SLES12SAP" --natdnshostresolver1 on
 </pre>
+
+== Host Settings ==
+
+* Get current network settings
+** IP address: 10.0.2.15
+** Mask: 255.255.255.0
+** Default gateway: 10.0.2.2
+<pre>
+admin@sles12sap:~> su
+Password: 
+sles12sap:/home/admin # ifconfig
+eth0      Link encap:Ethernet  HWaddr 08:00:27:7C:87:70  
+          inet addr:10.0.2.15  Bcast:10.0.2.255  Mask:255.255.255.0
+          inet6 addr: fe80::a00:27ff:fe7c:8770/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:1 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:13 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:590 (590.0 b)  TX bytes:1234 (1.2 Kb)
+
+lo        Link encap:Local Loopback  
+          inet addr:127.0.0.1  Mask:255.0.0.0
+          inet6 addr: ::1/128 Scope:Host
+          UP LOOPBACK RUNNING  MTU:65536  Metric:1
+          RX packets:8 errors:0 dropped:0 overruns:0 frame:0
+          TX packets:8 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:0 
+          RX bytes:480 (480.0 b)  TX bytes:480 (480.0 b)
+
+sles12sap:/home/admin # route
+Kernel IP routing table
+Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
+default         10.0.2.2        0.0.0.0         UG    0      0        0 eth0
+10.0.2.0        *               255.255.255.0   U     0      0        0 eth0
+</pre>
+
+* Use YaST 'Network Settings'
+** Disable DHCP
+** Choose 'Statically assigned IP Address', using the settings above
+** Choose 'Routing' to set 'Default Gateway'
+** reboot to take effect
+
