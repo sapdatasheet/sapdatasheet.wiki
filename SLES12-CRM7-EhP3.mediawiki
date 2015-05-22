@@ -92,3 +92,30 @@ default         10.0.2.2        0.0.0.0         UG    0      0        0 eth0
 ** Choose 'Routing' to set 'Default Gateway'
 ** reboot to take effect
 
+= CRM 7.0 EhP3 Installation =
+== Prepare ==
+
+* Use '''WinSCP''' to transfer files
+* Folder Structure
+<pre>
+ /user/sap
+   - SUM
+   - trans/EPS/in
+ /tmp/sapdvd
+   - SWPM
+   - other packages
+</pre>
+
+== Start Installer ==
+
+<pre>
+admin@sles12sap:~> su 
+Password: 
+sles12sap:/tmp # chmod -R 777 sapdvd/
+sles12sap:/tmp # cd sapdvd
+sles12sap:/tmp/sapdvd # ls
+SWPM
+sles12sap:/tmp/sapdvd/SWPM # su root
+sles12sap:/tmp/sapdvd/SWPM # ./sapinst
+</pre>
+
