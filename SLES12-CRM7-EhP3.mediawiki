@@ -108,6 +108,7 @@ default         10.0.2.2        0.0.0.0         UG    0      0        0 eth0
 
 == Start Installer ==
 
+* Use the following commands to start SAP installer
 <pre>
 admin@sles12sap:~> su 
 Password: 
@@ -118,4 +119,7 @@ SWPM
 sles12sap:/tmp/sapdvd/SWPM # su root
 sles12sap:/tmp/sapdvd/SWPM # ./sapinst
 </pre>
+
+* Choose the option in the installer
+
 
