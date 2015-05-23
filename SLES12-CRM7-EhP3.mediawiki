@@ -154,6 +154,19 @@ Start Server
 
 </pre>
 
+== SAP GUI ==
+
+VM Port Forwarding
+* Setup VM Port forwarding: Enqueue Server Port 00 - TCP - 3200 
+SAP GUI Settings
+* Create a system connection
+** Host: 127.0.0.1
+** Instance: 00
+** SID: AS1
+* Logon
+** Client: 000
+** Username: DDIC
+** Password: as above (qwer1234)
 
 == ABAP Server Settings ==
 
