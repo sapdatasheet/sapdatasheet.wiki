@@ -291,11 +291,12 @@ B1  @0S@ Client 001
 B1  User / Pass = ddic / qwer1234
 B1  User / Pass = develop / qwer1234
 </pre>
-
+** Save and Activate it
 
 SAP License
 * Get Valid SAP License
-* Install it via 000/admin
+* Install it via user 000/ddic, t-code <code>SLICENSE</code>
+
 
 DB2 Database License
 * [https://service.sap.com/sap/support/notes/816773]
