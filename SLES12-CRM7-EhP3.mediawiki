@@ -147,21 +147,28 @@ In the Installer
 ** Start from 01:46
 
 Start Server
+* <code>su - as1adm</code>
+* <code>startsap</code>
+* <code>stopsap</code>
+<pre>
+
+</pre>
+
 
 == ABAP Server Settings ==
 
 Create another user
 * admin / '''qwer1234''''
 
-SGEN
-* STC01
-* SGEN
-
 SAP License
 * Get Valid SAP License
 
 DB2 Database License
 * [https://service.sap.com/sap/support/notes/816773]
+
+SGEN
+* STC01
+* SGEN
 
 Profile Settings
 * RZ11
