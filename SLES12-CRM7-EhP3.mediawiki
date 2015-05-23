@@ -227,7 +227,7 @@ SAP GUI Settings
 ** Username: DDIC
 ** Password: as above (qwer1234)
 
-== Issues ==
+== Issues at First SAP GUI logon ==
 
 <pre>
 SAP System Check
