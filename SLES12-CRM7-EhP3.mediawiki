@@ -131,7 +131,7 @@ In the Installer
 * Define Parameters
 ** SID: AS1
 ** Medium: UC Kernel NW740 SR2 = /tmp/sapdvd/NW74/51049350_5
-** Password for All Users: qwer1234
+** Password for All Users: '''qwer1234'''
 ** Database ID (DBSID): AS1
 ** Medium: Installation Export 1 CRM 700 EhP3 SR2 = /tmp/sapdvd/CRM7-EhP3/51049205-EXP
 ** Medium: RDBMS IBM DB2 for Linux, UNIX and Windows = /tmp/sapdvd/NW74/51049472_2/DB2_LUW_10.5_FP5_RDBMS_LINUX_
@@ -145,8 +145,49 @@ In the Installer
 Start Server
 
 == ABAP Server Settings ==
+
+Create another user
+* admin / '''qwer1234''''
+
+SGEN
+* STC01
+* SGEN
+
+SAP License
+* Get Valid SAP License
+
+DB2 Database License
+* [https://service.sap.com/sap/support/notes/816773]
+
+Profile Settings
+* RZ11
+** Default Client 000
+** Instance Profile - Work Processes
+** Instance Profile - Memory Settings
+
+
 == Install Language Packages ==
+
+* I18N - add a new language
+* SMLT - Import language
+* [http://scn.sap.com/community/netweaver-administrator/blog/2012/12/10/installation-of-languages-on-sap-systems]
+
+
 = DB Data Transfer =
 == Export from DB2 ==
+
+Test DB2
+* <code>su - db2as1</code>
+* <code>db2 "select * from sapas1.cvers"</code>
+<pre>
+Command log
+</pre>
+
+Export from Database
+<pre>
+
+</pre>
+
+
 == Create Table in MySQL ==
 == Import to MySQL ==
