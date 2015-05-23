@@ -158,7 +158,7 @@ Start Server
 == ABAP Server Settings ==
 
 Create another user
-* admin / '''qwer1234''''
+* admin / '''qwer1234'''
 
 SAP License
 * Get Valid SAP License
