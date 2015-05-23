@@ -96,7 +96,9 @@ default         10.0.2.2        0.0.0.0         UG    0      0        0 eth0
 = CRM 7.0 EhP3 Installation =
 == Prepare ==
 
-* Use '''WinSCP''' to transfer files
+VM Port Forwarding - 22
+* Setup VM Port forwarding: SFTP - TCP - 22
+Use '''WinSCP''' to transfer files
 * Folder Structure
 <pre>
  /user/sap
@@ -148,7 +150,8 @@ In the Installer
 ** Started at 01:46
 ** Ended at 10:49 (already ended, less than 9 hours)
 
-Start Server
+== Start & Stop Server ==
+
 * <code>su - as1adm</code>
 * <code>startsap</code>
 * <code>stopsap</code>
@@ -212,7 +215,7 @@ sles12sap:as1adm 4>
 
 == SAP GUI ==
 
-VM Port Forwarding
+VM Port Forwarding - 3200
 * Setup VM Port forwarding: Enqueue Server Port 00 - TCP - 3200 
 SAP GUI Settings
 * Create a system connection
@@ -224,22 +227,40 @@ SAP GUI Settings
 ** Username: DDIC
 ** Password: as above (qwer1234)
 
+== Issues ==
+
+<pre>
+SAP System Check
+
+The UUID daemon (uuidd) is not active (code 30256). Check SAP note 1391070.
+
+Severe problems were detected during initial system check.
+Please, do not use that system before fixing these problems.
+</pre>
+
+
+
 == ABAP Server Settings ==
 
-Create another user
-* admin / '''qwer1234'''
+Create another users
+* 000 / admin / '''qwer1234'''
+* 001 / develop / '''qwer1234'''
+
+Setup the Logon Screen with User Info
+* 
 
 SAP License
 * Get Valid SAP License
+* Install it via 000/admin
 
 DB2 Database License
 * [https://service.sap.com/sap/support/notes/816773]
 
-SGEN
+SGEN via 000/admin
 * STC01
 * SGEN
 
-Profile Settings
+Profile Settings via 000/admin
 * RZ11
 ** Default Client 000
 ** Instance Profile - Work Processes
@@ -248,11 +269,14 @@ Profile Settings
 
 == Install Language Packages ==
 
+Process I18N via 000/admin
 * I18N - add a new language
 * SMLT - Import language
 * [http://scn.sap.com/community/netweaver-administrator/blog/2012/12/10/installation-of-languages-on-sap-systems]
 
 == Install ABAP Scripts and Generate Data ==
+
+Finish it via 001/develop
 
 
 = DB Data Transfer =
