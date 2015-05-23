@@ -291,7 +291,7 @@ B1  @0S@ Client 001
 B1  User / Pass = ddic / qwer1234
 B1  User / Pass = develop / qwer1234
 </pre>
-** Save and Activate it
+* Save and Activate it
 
 SAP License
 * Get Valid SAP License
