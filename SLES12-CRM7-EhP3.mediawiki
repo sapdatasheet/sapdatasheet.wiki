@@ -271,11 +271,27 @@ The Solution
 == ABAP Server Settings ==
 
 Create another users
-* 000 / admin / '''qwer1234'''
-* 001 / develop / '''qwer1234'''
+* In t-code <code>SU01</code>, copy user <code>DDIC</code> to a new one:
+** 000 / admin / '''qwer1234'''
+** 001 / develop / '''qwer1234'''
+* Note. Need to create a new company when creating a user in the client
 
 Setup the Logon Screen with User Info
-* 
+* In t-code <code>SU01</code>, choose
+** Document Class: General text
+** Language: English
+** Name: ZLOGIN_SCREEN_INFO
+** Click button Create
+<pre>
+B1  @0S@ Client 000
+B1  User / Pass = ddic / qwer1234
+B1  User / Pass = admin / qwer1234
+B1	                                                                        
+B1  @0S@ Client 001
+B1  User / Pass = ddic / qwer1234
+B1  User / Pass = develop / qwer1234
+</pre>
+
 
 SAP License
 * Get Valid SAP License
