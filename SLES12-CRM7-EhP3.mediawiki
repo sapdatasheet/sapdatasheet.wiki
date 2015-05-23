@@ -130,7 +130,8 @@ In the Installer
 ** Standard System
 * Define Parameters
 ** SID: AS1
-** Medium: UC Kernel NW740 SR2 = /tmp/sapdvd/NW74/51049350_5
+** Medium: UC Kernel NW740 SR2 =
+*** /tmp/sapdvd/NW74/51049350_5
 ** Password for All Users: '''qwer1234'''
 ** Database ID (DBSID): AS1
 ** Medium: Installation Export 1 CRM 700 EhP3 SR2 = /tmp/sapdvd/CRM7-EhP3/51049205-EXP
