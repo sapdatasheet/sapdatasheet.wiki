@@ -152,6 +152,10 @@ In the Installer
 
 == Start & Stop Server ==
 
+Start uuidd Service first
+* <code>su</code>
+* <code>service uuidd start</code>
+Start and Stop SAP
 * <code>su - as1adm</code>
 * <code>startsap</code>
 * <code>stopsap</code>
@@ -229,6 +233,7 @@ SAP GUI Settings
 
 == Issues at First SAP GUI logon ==
 
+The Issue
 <pre>
 SAP System Check
 
@@ -237,6 +242,9 @@ The UUID daemon (uuidd) is not active (code 30256). Check SAP note 1391070.
 Severe problems were detected during initial system check.
 Please, do not use that system before fixing these problems.
 </pre>
+
+The Solution
+* <code>service uuidd start</code>
 
 
 
