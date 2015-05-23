@@ -93,6 +93,18 @@ default         10.0.2.2        0.0.0.0         UG    0      0        0 eth0
 ** Choose 'Routing' to set 'Default Gateway'
 ** reboot to take effect
 
+* Use YaST 'Services Manager'
+** Enable and Activate the service <code>sapinit</code>
+
+== Usage Hint: System Monitor ==
+
+Start System Monitor 
+* Choose <code>Processes</code> tab
+* Choose the top right upper Settings Icon
+** Choose menu item <code>All Processes</code>
+** Choose menu item <code>Dependencies</code>
+
+
 = CRM 7.0 EhP3 Installation =
 == Prepare ==
 
@@ -244,6 +256,7 @@ Please, do not use that system before fixing these problems.
 </pre>
 
 The Solution
+* In YaST2, Enable and Activate the service <code>sapinit</code>
 * <code>service uuidd start</code>
 
 
