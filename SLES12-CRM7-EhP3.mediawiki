@@ -142,7 +142,11 @@ In the Installer
 * Execute
 ** Start from 01:46
 
+Start Server
 
-
-
-
+== ABAP Server Settings ==
+== Install Language Packages ==
+= DB Data Transfer =
+== Export from DB2 ==
+== Create Table in MySQL ==
+== Import to MySQL ==
