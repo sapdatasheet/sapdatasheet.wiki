@@ -96,6 +96,13 @@ default         10.0.2.2        0.0.0.0         UG    0      0        0 eth0
 * Use YaST 'Services Manager'
 ** Enable and Activate the service <code>sapinit</code>
 
+== Power Options ==
+
+Disable the screen saver
+* Click the Power icon at the Right Bottom 
+* Choose Options
+* In the Power Saving - Blank screen option, choose: Never
+
 == Usage Hint: System Monitor ==
 
 Start System Monitor 
