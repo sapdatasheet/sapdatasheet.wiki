@@ -120,6 +120,19 @@ sles12sap:/tmp/sapdvd/SWPM # su root
 sles12sap:/tmp/sapdvd/SWPM # ./sapinst
 </pre>
 
-* Choose the option in the installer
+In the Installer
+* Choose Option
+** SAP Business Suite 7i 2014 Support Release 2
+** IBM DB2 for Linux, UNIX, and Windows
+** SAP Systems
+** Application Server ABAP
+** Standard System
+** Standard System
+* Define Parameters
+** SID: AS1
+** Medium: UC Kernel NW740 SR2
+
+
+
 
 
