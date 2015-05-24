@@ -267,7 +267,6 @@ The Solution
 * <code>service uuidd start</code>
 
 
-
 == ABAP Server Settings ==
 
 Create another users
@@ -300,10 +299,33 @@ SAP License
 
 DB2 Database License
 * [https://service.sap.com/sap/support/notes/816773]
+** <code>su - db2as1</code>
+** <code>db2licm -a db2aese_c.lic</code>
+** <code>db2licm -l</code>
+<pre>
+admin@sles12sap:~> su - db2as1
+Password: 
+sles12sap:db2as1 4> ls
+db2aese_c.lic  README OEM License.txt  sam32.lic
+sles12sap:db2as1 5> db2licm -a db2aese_c.lic 
 
-SGEN via 000/admin
-* STC01
-* SGEN
+LIC1402I  License added successfully.
+
+LIC1426I  This product is now licensed for use as outlined in your License Agreement.  USE OF THE PRODUCT CONSTITUTES ACCEPTANCE OF THE TERMS OF THE IBM LICENSE AGREEMENT, LOCATED IN THE FOLLOWING DIRECTORY: "/db2/db2as1/db2_software/license/en_US.iso88591"
+sles12sap:db2as1 6> db2licm -l
+Product name:                     "DB2 Advanced Enterprise Server Edition"
+License type:                     "CPU Option"
+Expiry date:                      "Permanent"
+Product identifier:               "db2aese"
+Version information:              "10.5"
+Enforcement policy:               "Soft Stop"
+
+sles12sap:db2as1 7>
+</pre>
+
+
+SGEN via 000/ddic
+* SGEN - All software components
 
 Profile Settings via 000/admin
 * RZ11
