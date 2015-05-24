@@ -43,4 +43,7 @@ Use the <code>Migration Wizard</code> to upload the data.
 
 Check every table, to verify the record count is correct.
 
+= Download Apache Log =
+
+* Located at <code>/var/log/apache2/</code>
 
