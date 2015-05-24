@@ -791,6 +791,7 @@ root@Ubuntu14:~#
 = DNS =
 
 * Reference
+** [http://en.wikipedia.org/wiki/Zone_file]
 ** [https://help.ubuntu.com/14.04/serverguide/dns.html]
 ** [http://www.krizna.com/ubuntu/configure-dns-server-ubuntu-14-04/]
 ** [https://help.ubuntu.com/community/BIND9ServerHowto]
