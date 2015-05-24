@@ -610,6 +610,7 @@ root@Ubuntu14:/var/cache/munin#
 
 Installation
 * <code>sudo apt-get install awstats</code>
+* Storage file located at <code>/var/lib/awstats/</code>
 
 Configuration
 * Copy <code>/etc/awstats/awstats.conf</code> as 
@@ -922,17 +923,6 @@ Application-specific log file information (to override the defaults) are kept at
 <pre>
 create 777 root adm
 </pre>
-
-= Migrate =
-
-== Apache Logs ==
-
-* Located at <code>/var/log/apache2/</code>
-
-== AWStats Data Files ==
-
-* Reference [http://www.awstats.org/docs/awstats_upgrade.html]
-* Located at <code>/var/lib/awstats/</code>
 
 
 = Other Useful Commands =
