@@ -330,10 +330,13 @@ SGEN via 000/ddic
 Profile Settings via 000/admin
 * RZ10
 ** Choose menu item: <code>Utilities</code> - <code>Import profiles</code> - <code>Of active servers</code>
-* RZ11
+* RZ11 - Default Profile
 ** DEFAULT Profile - login/system_client: change from <code>001</code> to <code>000</code>
-** Instance Profile - No. of work processes...
-** Instance Profile - Buffer sizes for...
+* RZ11 - Instance Profile - No. of work processes
+** Reference [http://www.cloud-lab.info/?p=4491]
+** Add a new variable <code>rdisp/wp_max_no</code> as <code>60</code>
+** Add a new variable <code>rdisp/configurable_wp_no</code> as <code>55</code>
+
 <pre>
 Type               Original  New Value
 Dialog                   10        20
@@ -346,6 +349,8 @@ Spool                     1
 Config'able WPs           2
 Max. No. WPs              7
 </pre>
+
+* RZ11 - Instance Profile - Buffer sizes
 
 <pre>
 Type                Original Value   New Value
