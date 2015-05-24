@@ -348,6 +348,13 @@ Max. No. WPs              7
 </pre>
 
 <pre>
+Type                Original Value   New Value
+ABAP Programs          1069056  KB
+Nametab                 229202  KB
+Generic key tables      710636  KB
+Single key tables        71064  KB
+CUA Information           3000  KB
+Screens                   4297  KB
 </pre>
 
 
