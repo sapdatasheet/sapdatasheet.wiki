@@ -328,6 +328,8 @@ SGEN via 000/ddic
 * SGEN - All software components
 
 Profile Settings via 000/admin
+* RZ10
+** Choose menu item: <code>Utilities</code> - <code>Import profiles</code> - <code>Of active servers</code>
 * RZ11
 ** Default Client 000
 ** Instance Profile - Work Processes
