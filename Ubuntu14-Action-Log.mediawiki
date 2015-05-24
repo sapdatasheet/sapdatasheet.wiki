@@ -938,7 +938,9 @@ Tool
 
 Changes
 {|
-! Parameter name  ! Installation Default ! New Latest Value
+! Parameter name  
+! Installation Default 
+! New Latest Value
 |-
 |  query_cache_limit    ||    1 M ||   10 M
 |-
