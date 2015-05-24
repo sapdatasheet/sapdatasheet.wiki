@@ -1,6 +1,8 @@
 Ubuntu Server Guide [https://help.ubuntu.com/14.04/serverguide/index.html]
 
-= Exclude List =
+= Installation =
+
+== Exclude List ==
 
 Do not use the following packages
 * Zentyal - Not stable, Too big, [https://help.ubuntu.com/14.04/serverguide/zentyal.html]
@@ -9,15 +11,15 @@ Do not use the following packages
 * Squid3 - Security issue, [https://help.ubuntu.com/14.04/serverguide/squid.html]
 * GUI Tools - Not needed
 
-= Update Packages =
+== Update Packages ==
 
 * <code>sudo apt-get update</code>
 
-= MySQL =
+== MySQL ==
 
 * Reference: [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 
-== MySQL Version ==
+=== MySQL Version ===
 
 * <code>mysql --version</code>
 
@@ -28,7 +30,7 @@ root@Ubuntu14:~# mysql --version
 mysql  Ver 14.14 Distrib 5.5.38, for debian-linux-gnu (x86_64) using readline 6.3                                      </pre>
 
 
-== Set password for <code>root</code> ==
+=== Set password for <code>root</code> ===
 
 * <code>sudo dpkg-reconfigure mysql-server-5.5</code>
 ** In pop-up window, input the new password
@@ -76,7 +78,7 @@ mysql> select host, user, password from mysql.user;
 5 rows in set (0.00 sec)
 </pre>
 
-== New Admin <code>mysqladmin</code> ==
+=== New Admin <code>mysqladmin</code> ===
 
 Create another administrator<code>mysqladmin</code>, for security reason. 
 The user <code>root</code> is not allowed connect from remote. 
@@ -129,7 +131,7 @@ mysql start/running, process 2128
 root@Ubuntu14:~#
 </pre>
 
-== New Read-only User ==
+=== New Read-only User ===
 
 <pre>
 CREATE USER 'readuser'@'localhost' IDENTIFIED BY 'password';
@@ -143,7 +145,7 @@ Time      Action     Message    Duration / Fetch
 </pre>
 
 
-== MySQL Tuner ==
+=== MySQL Tuner ===
 
 * <code>sudo apt-get install mysqltuner</code>
 * <code>mysqltuner</code>
@@ -220,11 +222,11 @@ Variables to adjust:
 root@Ubuntu14:~# 
 </pre>
 
-= Apache =
+== Apache ==
 
 * Reference [https://help.ubuntu.com/14.04/serverguide/httpd.html]
 
-== Apache Installation ==
+=== Apache Installation ===
 * <code>sudo apt-get install apache2</code>
 
 <pre>
@@ -265,7 +267,7 @@ Setting up apache2 (2.4.7-1ubuntu4.4) ...
 root@Ubuntu14:~#
 </pre>
 
-== Apache Configuration ==
+=== Apache Configuration ===
 * Add new Folder for new Site
 ** /var/www/vhosts/www.sapdatasheet.com
 ** /var/www/vhosts/www.sapdatasheet.org
@@ -309,7 +311,7 @@ root@Ubuntu14:/etc/apache2/sites-enabled# sudo service apache2 restart
 root@Ubuntu14:/etc/apache2/sites-enabled#
 </pre>
 
-== Server Info & Status ==
+=== Server Info & Status ===
 
 * Add link in <code>/etc/apache2/mods-enabled</code>
 ** <code>info.conf</code>
@@ -319,13 +321,13 @@ root@Ubuntu14:/etc/apache2/sites-enabled#
 ** <code>status.conf</code>
 
 
-= PHP =
+== PHP ==
 
 * Reference
 ** [https://help.ubuntu.com/14.04/serverguide/php5.html]
 ** [http://www.dev-metal.com/install-setup-php-5-6-ubuntu-14-04-lts/]
 
-== PHP Installation ==
+=== PHP Installation ===
 * <code>php5 -v</code>
 * <code>sudo apt-get install php5 libapache2-mod-php5</code>
 * <code>sudo apt-get install php5-cli</code>
@@ -385,7 +387,7 @@ Zend Engine v2.5.0, Copyright (c) 1998-2014 Zend Technologies
 root@Ubuntu14:~#
 </pre>
 
-== PHP Upgrade ==
+=== PHP Upgrade ===
 
 * <code>sudo add-apt-repository ppa:ondrej/php5-5.6</code>
 * <code>sudo apt-get update</code>
@@ -467,7 +469,7 @@ Zend Engine v2.6.0, Copyright (c) 1998-2015 Zend Technologies
     with Zend OPcache v7.0.4-dev, Copyright (c) 1999-2015, by Zend Technologies
 </pre>
 
-= phpMyAdmin =
+== phpMyAdmin ==
 
 * Reference [https://help.ubuntu.com/14.04/serverguide/phpmyadmin.html]
 
@@ -523,10 +525,9 @@ root@Ubuntu14:~#
 </pre>
 
 
-= Munin =
+== Munin ==
 
 * Reference [https://help.ubuntu.com/14.04/serverguide/munin.html]
-
 
 Installation 
 * <code>sudo apt-get install munin</code>
@@ -603,7 +604,7 @@ root@Ubuntu14:/var/cache/munin# chmod -R 777 www/
 root@Ubuntu14:/var/cache/munin# 
 </pre>
 
-= AWStats =
+== AWStats ==
 
 * Reference [https://help.ubuntu.com/community/AWStats]
 
@@ -667,7 +668,7 @@ Setting up libnet-xwhois-perl (0.90-4) ...
 root@Ubuntu14:~#
 </pre>
 
-= Resolvconf =
+== Resolvconf ==
 
 * References
 ** [http://askubuntu.com/questions/130452/how-do-i-add-a-dns-server-via-resolv-conf]
@@ -687,7 +688,7 @@ Test Result
 ** <code>/run/resolvconf/resolv.conf</code> (linked by <code>/etc/resolv.conf</code>)
 * <code>ping www.sapdatasheet.com</code> works
 
-= IP Tables =
+== IP Tables ==
 
 * Reference [http://sharadchhetri.com/2014/02/16/save-iptables-permanently-on-ubuntu/]
 
@@ -788,7 +789,7 @@ root@Ubuntu14:~# sudo service iptables-persistent restart
 root@Ubuntu14:~#
  </pre>
 
-= DNS =
+== DNS ==
 
 * Reference
 ** [http://en.wikipedia.org/wiki/Zone_file]
@@ -902,7 +903,7 @@ dnsutils is already the newest version.
 root@Ubuntu14:~#
 </pre>
 
-= Log Rotate =
+== Log Rotate ==
 
 * Reference [https://www.digitalocean.com/community/tutorials/how-to-manage-log-files-with-logrotate-on-ubuntu-12-10]
 
