@@ -933,7 +933,23 @@ create 777 root adm
 
 == MySQL Settings Turning ==
 
+Tool
 * <code>mysqltuner</code>
+
+Changes
+{|
+! Parameter name  ! Installation Default ! New Latest Value
+|-
+|  query_cache_limit    ||    1 M ||   10 M
+|-
+|  tmp_table_size       ||   16 M ||   32 M
+|-
+|  max_heap_table_size  ||   16 M ||   32 M
+|-
+|  innodb_buffer_pool_size  || Not Set, Default 128 M ||  512 M
+|}
+
+
 <pre>
 root@Ubuntu14:~# mysqltuner
 
@@ -998,4 +1014,3 @@ root@Ubuntu14:~#
 == MySQL Table Index ==
 
 * Create table index based on PHP Source Code
-
