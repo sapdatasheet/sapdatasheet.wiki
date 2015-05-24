@@ -382,14 +382,14 @@ AS1  ccms  hostctrl  sapservices  sapservices.1  tmp  trans
 Setup Transport Management System
 * STMS
 
-* SMLT - Import language
+Import Language
+* SMLT
 ** [http://scn.sap.com/community/netweaver-administrator/blog/2012/12/10/installation-of-languages-on-sap-systems]
 
 
 == Install ABAP Scripts and Generate Data ==
 
 Finish it via 001/develop
-
 
 = DB Data Transfer =
 == Export from DB2 ==
