@@ -365,10 +365,15 @@ Screens                   4297  KB     42970  KB   10 times
 
 == Install Language Packages ==
 
+Extract 
 Process I18N via 000/admin
 * I18N - add a new language
+** <code>I18N Menu</code> - <code>I18N Customizing</code> - <code>I18N System Configuration</code>
+** Enter Languages
+** Click Activate button
 * SMLT - Import language
-* [http://scn.sap.com/community/netweaver-administrator/blog/2012/12/10/installation-of-languages-on-sap-systems]
+** [http://scn.sap.com/community/netweaver-administrator/blog/2012/12/10/installation-of-languages-on-sap-systems]
+
 
 == Install ABAP Scripts and Generate Data ==
 
