@@ -993,3 +993,9 @@ Variables to adjust:
 
 root@Ubuntu14:~#
 </pre>
+
+
+== MySQL Table Index ==
+
+* Create table index based on PHP Source Code
+
