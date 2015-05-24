@@ -1,0 +1,108 @@
+
+
+= Upload Database to MySQL = 
+== Create Tables ==
+
+In the Local Instance of MySQL Workbench
+* Choose all the tables
+* Choose menu item <code>Send to SQL Editor</code> then choose <code>Create Statement</code>
+
+In the remote MySQL Database instance
+* Execute the generated SQL statements
+
+== Verify Table Collate ==
+
+Before the data uploading process, make sure the table columns created in server side is using collate </code>utf8_bin</code>.
+
+* Use the following script to generate the table column collation change commands
+
+<pre>
+SELECT CONCAT( 
+     'ALTER TABLE `', TABLE_SCHEMA, '`.`', TABLE_NAME,
+     '` CHANGE `', COLUMN_NAME, '` `', COLUMN_NAME, '` ',
+     COLUMN_TYPE, ' CHARACTER SET ', CHARACTER_SET_NAME,
+     ' COLLATE utf8_bin;'
+   )
+  FROM information_schema.COLUMNS
+  where TABLE_SCHEMA   = 'abap'
+    and COLLATION_NAME = 'utf8_general_ci'
+    and COLUMN_KEY = 'PRI'
+  order by TABLE_NAME, COLUMN_NAME;
+</pre>
+
+* Run the generated SQL commands before triggering the data transfer process
+
+
+== Upload Data ==
+
+Use the <code>Migration Wizard</code> to upload the data.
+* Choose menu item <code>Database</code> then <code>Migration Wizard...</code>
+* Follow the guide in the screen
+
+== Verify Data ==
+
+Check every table, to verify the record count is correct.
+
+
+= MySQL Settings Turning =
+
+* <code>mysqltuner</code>
+<pre>
+root@Ubuntu14:~# mysqltuner
+
+ >>  MySQLTuner 1.1.1 - Major Hayden <major@mhtx.net>
+ >>  Bug reports, feature requests, and downloads at http://mysqltuner.com/
+ >>  Run with '--help' for additional options and output filtering
+Please enter your MySQL administrative login: root
+Please enter your MySQL administrative password:
+
+-------- General Statistics --------------------------------------------------
+[--] Skipped version check for MySQLTuner script
+[OK] Currently running supported MySQL version 5.5.43-0ubuntu0.14.04.1
+[OK] Operating on 64-bit architecture
+
+-------- Storage Engine Statistics -------------------------------------------
+[--] Status: +Archive -BDB -Federated +InnoDB -ISAM -NDBCluster
+[--] Data in MyISAM tables: 120B (Tables: 12)
+[--] Data in PERFORMANCE_SCHEMA tables: 0B (Tables: 17)
+[--] Data in InnoDB tables: 4G (Tables: 59)
+[!!] Total fragmented tables: 50
+
+-------- Security Recommendations  -------------------------------------------
+[OK] All database users have passwords assigned
+
+-------- Performance Metrics -------------------------------------------------
+[--] Up for: 3d 3h 9m 45s (685 q [0.003 qps], 397 conn, TX: 461K, RX: 59K)
+[--] Reads / Writes: 99% / 1%
+[--] Total buffers: 240.0M global + 2.7M per thread (151 max threads)
+[OK] Maximum possible memory usage: 645.8M (32% of installed RAM)
+[OK] Slow queries: 1% (8/685)
+[OK] Highest usage of available connections: 1% (3/151)
+[OK] Key buffer size / total MyISAM indexes: 8.0M/130.0K
+[!!] Key buffer hit rate: 94.0% (482 cached / 29 reads)
+[!!] Query cache efficiency: 3.0% (8 cached / 263 selects)
+[OK] Query cache prunes per day: 0
+[OK] Sorts requiring temporary tables: 0% (0 temp sorts / 4 sorts)
+[!!] Temporary tables created on disk: 28% (152 on disk / 530 total)
+[OK] Thread cache hit rate: 99% (3 created / 397 connections)
+[OK] Table cache hit rate: 94% (112 open / 119 opened)
+[OK] Open file limit used: 3% (72/2K)
+[OK] Table locks acquired immediately: 100% (724 immediate / 724 locks)
+[!!] Connections aborted: 78%
+[!!] InnoDB data size / buffer pool: 4.6G/128.0M
+
+-------- Recommendations -----------------------------------------------------
+General recommendations:
+    Run OPTIMIZE TABLE to defragment tables for better performance
+    Enable the slow query log to troubleshoot bad queries
+    When making adjustments, make tmp_table_size/max_heap_table_size equal
+    Reduce your SELECT DISTINCT queries without LIMIT clauses
+    Your applications are not closing MySQL connections properly
+Variables to adjust:
+    query_cache_limit (> 1M, or use smaller result sets)
+    tmp_table_size (> 16M)
+    max_heap_table_size (> 16M)
+    innodb_buffer_pool_size (>= 4G)
+
+root@Ubuntu14:~#
+</pre>
