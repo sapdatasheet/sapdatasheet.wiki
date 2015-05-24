@@ -387,6 +387,7 @@ Import Language
 ** [http://scn.sap.com/community/netweaver-administrator/blog/2012/12/10/installation-of-languages-on-sap-systems]
 ** SM37 Job Log: <u>Control passed to tp/R3trans (see long text) </u>
 *** The Job will transfer the task to '''R3trans''' at the OS level, Use linux '''System Monitor''' can find the <code>r3trans</code> processes
+*** We can view the activities of the transport programs in transaction STMS (Transport Management System)
 ** It is suggested to run at most 2 language import jobs at one time, too many parallel jobs (say > 5) may lead to Database error.
 
 
