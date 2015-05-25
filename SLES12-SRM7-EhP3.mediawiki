@@ -1,5 +1,8 @@
 Installation log for <u>SAP SRM 7.0 EHP3 SR2</u>
+It is similar to CRM7 EhP3: https://github.com/sapdatasheet/sapdatasheet/wiki/SLES12-CRM7-EhP3
+Here we just record the points which are different.
 
+= SRM 7.0 EhP3 Installation =
 
 In the Installer
 * Choose Option
@@ -10,4 +13,14 @@ In the Installer
 ** Application Server ABAP
 ** Standard System
 ** Standard System
-
+* Define Parameters
+** Medium: UC Kernel NW740 SR2 =
+*** /tmp/sapdvd/51049350_5
+** Medium: Installation Export 1 SRM 700 EhP3 SR2
+*** /tmp/sapdvd/51049206_1
+** Medium: RDBMS IBM DB2 for Linux, UNIX and Windows
+*** /tmp/sapdvd/51049472_2/DB2_LUW_10.5_FP5_RDBMS_LINUX_
+** Medium: CLI/JDBC-Driver IBM DB2 for Linux, Unix and Windows
+*** /tmp/sapdvd/51049474
+* Execute
+** Started at 22:56
