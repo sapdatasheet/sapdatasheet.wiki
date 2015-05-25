@@ -7,7 +7,9 @@ Installation Log for <u>SAP CRM 7.0 EHP3 SR2 Installation</u>.
 * Change your BIOS settings, ensure the visualization is enabled.
 * Download and install the latest version of Visual Box.
 * Create an new VM with the following settings
-** Disk Format - Use the .vmdk file format, split into 2GB files
+** Disk Format
+*** Option 1. Use the .vmdk file format, split into 2GB files
+*** Option 2. Use the .vdi file format, if your hard drive is fast
 ** RAM - 10GB, or based on your hardware
 ** Hard Drive - 1 TB, or based on your requirement
 ** CPU - 4, or based on your hardware.
