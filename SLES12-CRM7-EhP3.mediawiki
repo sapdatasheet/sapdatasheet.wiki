@@ -1,4 +1,7 @@
-Installation Log for <u>SAP CRM 7.0 EHP3 SR2 Installation</u>.
+Installation Log for
+* <u>SAP CRM 7.0 EHP3 SR2</u>, and
+* <u>SAP SRM 7.0 EHP3 SR2</u>, and
+* <u>SAP SOLUTION MANAGER 7.1 Support Package 13</u>
 
 = Virtual Machine =
 
@@ -128,6 +131,8 @@ Use '''WinSCP''' to transfer files
 
 == Start Installer ==
 
+=== For <u>SAP CRM 7.0 EHP3 SR2</u> ===
+
 * Use the following commands to start SAP installer
 <pre>
 admin@sles12sap:~> su 
@@ -148,7 +153,8 @@ In the Installer
 ** Application Server ABAP
 ** Standard System
 ** Standard System
-* Define Parameters
+
+* Define Parameters - <u>SAP CRM 7.0 EHP3 SR2</u>
 ** SID: AS1
 ** Medium: UC Kernel NW740 SR2 =
 *** /tmp/sapdvd/NW74/51049350_5
@@ -163,12 +169,39 @@ In the Installer
 ** Medium: CLI/JDBC-Driver IBM DB2 for Linux, Unix and Windows
 *** /tmp/sapdvd/NW74/51049474
 ** Secure Storage Indvidual Key Information: Default Key
+
 * Execute
 ** Started at 01:46
 ** Ended at 10:49 (already ended, less than 9 hours)
 * Use YaST 'Services Manager'
 ** Enable and Activate the service <code>sapinit</code>, if it is not activated
 * Reboot the VM after installation
+
+=== For <u>SAP SRM 7.0 EHP3 SR2</u> ===
+
+Here we record different values from above only
+
+In the Installer
+* Choose Option
+** SAP Business Suite 7i 2013 Support Release 2
+** EHP3 for SAP SRM 7.0 ABAP Support Release 2
+** IBM DB2 for Linux, UNIX, and Windows
+** SAP Systems
+** Application Server ABAP
+** Standard System
+** Standard System
+
+* Define Parameters
+** Medium: UC Kernel NW740 SR2 =
+*** /tmp/sapdvd/51049350_5
+** Medium: Installation Export 1 SRM 700 EhP3 SR2
+*** /tmp/sapdvd/51049206_1
+** Medium: RDBMS IBM DB2 for Linux, UNIX and Windows
+*** /tmp/sapdvd/51049472_2/DB2_LUW_10.5_FP5_RDBMS_LINUX_
+** Medium: CLI/JDBC-Driver IBM DB2 for Linux, Unix and Windows
+*** /tmp/sapdvd/51049474
+
+=== For <u>SAP SOLUTION MANAGER 7.1 Support Package 13</u> ===
 
 == Start & Stop Server ==
 
@@ -270,6 +303,8 @@ The Solution
 
 == ABAP Server Settings ==
 
+=== For <u>SAP CRM 7.0 EHP3 SR2</u> ===
+
 Create another users
 * In t-code <code>SU01</code>, copy user <code>DDIC</code> to a new one:
 ** 000 / admin / '''qwer1234'''
@@ -364,6 +399,24 @@ Screens                   4297  KB     42970  KB   10 times
 
 SGEN via 000/ddic
 * SGEN - All software components
+
+=== For <u>SAP SRM 7.0 EHP3 SR2</u> ===
+
+Here we record different values from above only
+
+* RZ10 - Instance Profile - Buffer sizes
+<pre>
+Type                Original Value     New Value   Logic
+ABAP Programs          634,880  KB   1269760  KB    2 times
+Nametab                135,833  KB    135833  KB   No change
+Generic key tables     421,120  KB    842240  KB    2 times
+Single key tables       42,112  KB    168448  KB    4 times
+CUA Information          3,000  KB     15000  KB    5 times
+Screens                  4,297  KB     42970  KB   10 times
+</pre>
+
+=== For <u>SAP SOLUTION MANAGER 7.1 Support Package 13</u> ===
+
 
 == Install Language Packages ==
 
