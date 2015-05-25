@@ -169,6 +169,7 @@ In the Installer
 * Execute
 ** Started at 01:46
 ** Ended at 10:49 (already ended, less than 9 hours)
+* Reboot the VM after installation
 
 == Start & Stop Server ==
 
