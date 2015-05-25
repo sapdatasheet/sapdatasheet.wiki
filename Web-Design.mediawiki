@@ -93,3 +93,58 @@ Example
  * Add comment
  * Sorted by Visit Rank / Name
  * Favorite
+
+= Web Icon =
+== Object Types ==
+{|
+! OType 
+!  Name                  
+!  Icon                        
+!
+|-
+| CVERS || Software Component    || ICON_WAREHOUSE              ||
+|-
+| BMFR  || Application Component || ICON_WD_COMPONENT_INTERFACE ||
+|-
+| DEVC  || Package               || ICON_PACKAGE_STANDARD       ||
+|-
+| TRAN  || Transaction Code      || ICON_MOVING_DATA_ACT        ||
+|-
+| PROG  || Program               || ICON_EXECUTE_OBJECT         ||
+|-
+| FUNC  || Function Module       || ICON_BW_APD                 ||
+|-
+| TABL  || Table                 || ICON_WD_TABLE_COLUMN        ||
+|-
+| SQLT  || Table Cluster/Pool    || ICON_WD_TABLE               ||
+|-
+| VIEW  || View                  || ICON_BIW_REPORT_VIEW, ICON_CONVERT_ALL ||
+|-
+| DTEL  || Data Element          || ICON_ELEMENT                ||
+|-
+| DOMA  || Domain                || ICON_ACTIVITY_TYPE          ||
+|-
+| DEFAULT || Default             || ICON_SAP                    ||
+|}
+
+== Other ==
+
+{|
+| CSV File  || ICON_WD_TEXT_EDIT   || 
+|-
+| XML File  || ICON_XML_DOC        || 
+|-
+| XLS File  || ICON_XLS            ||
+|-
+| XLSX File || ICON_XXL            ||
+|-
+| Export    || ICON_EXPORT         || 
+|-
+| Save      || ICON_SYSTEM_SAVE    || 
+|}
+
+== Implementation ==
+
+* Use a function to do the mapping
+** For unknown type, assign a default icon
+
