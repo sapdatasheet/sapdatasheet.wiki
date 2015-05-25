@@ -26,5 +26,4 @@ The Best Run SAP run SAP Datasheet
  * Database content Upgrade: add Solution Manager
 
 * Next Steps
- * Upgrade the Server - https://github.com/sapdatasheet/sapdatasheet/issues/6
  * Create new site www.sapdatasheet.com for TCode Analytics 
