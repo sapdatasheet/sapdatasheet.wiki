@@ -360,6 +360,7 @@ CUA Information           3000  KB     15000  KB    5 times
 Screens                   4297  KB     42970  KB   10 times
 </pre>
 
+* Restart SAP Server after profile change
 
 SGEN via 000/ddic
 * SGEN - All software components
