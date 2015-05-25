@@ -277,7 +277,7 @@ Create another users
 * Note. Need to create a new company when creating a user in the client
 
 Setup the Logon Screen with User Info
-* In t-code <code>SU01</code>, choose
+* In t-code <code>SE61</code>, choose
 ** Document Class: General text
 ** Language: English
 ** Name: ZLOGIN_SCREEN_INFO
