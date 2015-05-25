@@ -320,6 +320,29 @@ root@Ubuntu14:/etc/apache2/sites-enabled#
 ** <code>info.conf</code>
 ** <code>status.conf</code>
 
+== Log Rotate ==
+
+* Reference [https://www.digitalocean.com/community/tutorials/how-to-manage-log-files-with-logrotate-on-ubuntu-12-10]
+
+Install
+* <code>sudo apt-get update</code>
+* <code>sudo apt-get install logrotate</code>
+* <code>logrotate -v</code>
+
+Configuration
+* Configurations and default options for the logrotate utility are present in
+** <code>/etc/logrotate.conf</code>
+Application-specific log file information (to override the defaults) are kept at
+** <code>/etc/logrotate.d/</code>
+* Edit file <code>/etc/logrotate.d/apache2</code>
+* Add the section
+<pre>
+create 777 root adm
+</pre>
+
+Check Apache2 log file Location
+* Located at <code>/var/log/apache2/</code>
+
 
 == PHP ==
 
@@ -902,26 +925,6 @@ root@Ubuntu14:~# sudo apt-get install dnsutils
 dnsutils is already the newest version.
 0 upgraded, 0 newly installed, 0 to remove and 171 not upgraded.
 root@Ubuntu14:~#
-</pre>
-
-== Log Rotate ==
-
-* Reference [https://www.digitalocean.com/community/tutorials/how-to-manage-log-files-with-logrotate-on-ubuntu-12-10]
-
-Install
-* <code>sudo apt-get update</code>
-* <code>sudo apt-get install logrotate</code>
-* <code>logrotate -v</code>
-
-Configuration
-* Configurations and default options for the logrotate utility are present in
-** <code>/etc/logrotate.conf</code>
-Application-specific log file information (to override the defaults) are kept at
-** <code>/etc/logrotate.d/</code>
-* Edit file <code>/etc/logrotate.d/apache2</code>
-* Add the section
-<pre>
-create 777 root adm
 </pre>
 
 
