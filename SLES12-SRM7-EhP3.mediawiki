@@ -1,6 +1,6 @@
 Installation log for <u>SAP SRM 7.0 EHP3 SR2</u>
-It is similar to CRM7 EhP3: https://github.com/sapdatasheet/sapdatasheet/wiki/SLES12-CRM7-EhP3
-Here we just record the points which are different.
+* It is similar to CRM7 EhP3: https://github.com/sapdatasheet/sapdatasheet/wiki/SLES12-CRM7-EhP3
+* Here we just record the points which are different.
 
 = SRM 7.0 EhP3 Installation =
 
