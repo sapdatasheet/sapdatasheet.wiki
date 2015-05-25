@@ -325,9 +325,6 @@ sles12sap:db2as1 7>
 </pre>
 
 
-SGEN via 000/ddic
-* SGEN - All software components
-
 Profile Settings via 000/admin
 * RZ10
 ** Choose menu item: <code>Utilities</code> - <code>Import profiles</code> - <code>Of active servers</code>
@@ -363,6 +360,9 @@ CUA Information           3000  KB     15000  KB    5 times
 Screens                   4297  KB     42970  KB   10 times
 </pre>
 
+
+SGEN via 000/ddic
+* SGEN - All software components
 
 == Install Language Packages ==
 
