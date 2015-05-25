@@ -342,7 +342,7 @@ Reserved DIA WPs          0
 Update (V1)               1         5
 Update (V2)               1         3
 Enqueue                   0
-Background                3        10
+Background                3        20
 Spool                     1
 Config'able WPs           2        55
 Max. No. WPs              7        60
