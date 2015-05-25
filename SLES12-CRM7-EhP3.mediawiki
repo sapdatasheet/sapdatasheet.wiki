@@ -19,7 +19,7 @@ Installation Log for <u>SAP CRM 7.0 EHP3 SR2 Installation</u>.
 
 * Partition
 ** Swap size 64 GB (2 times of RAM size)
-** Root size (all of the rest)
+** Root size (all of the rest, '''BtrFS''' format)
 * User: admin / 123456
 ** Check: Use this password for system administrator
 ** Automatic Login
