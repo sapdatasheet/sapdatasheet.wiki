@@ -14,7 +14,6 @@ Installation Log for <u>SAP CRM 7.0 EHP3 SR2 Installation</u>.
 ** Hard Drive - 1 TB, or based on your requirement
 ** CPU - 4, or based on your hardware.
 ** Display Video Memory - 128 MB
-** Share folder: temp to C:\temp
 
 == SUSE Installation ==
 
