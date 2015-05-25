@@ -1,10 +1,13 @@
 Installation log for <u>SAP SRM 7.0 EHP3 SR2</u>
 
-= Virtual Machine =
 
-* See [https://github.com/sapdatasheet/sapdatasheet/wiki/SLES12-CRM7-EhP3#Virtual_Machine]
-
-= SRM 7.0 EhP3 Installation =
-
-== Start Installer ==
+In the Installer
+* Choose Option
+** SAP Business Suite 7i 2013 Support Release 2
+** EHP3 for SAP SRM 7.0 ABAP Support Release 2
+** IBM DB2 for Linux, UNIX, and Windows
+** SAP Systems
+** Application Server ABAP
+** Standard System
+** Standard System
 
