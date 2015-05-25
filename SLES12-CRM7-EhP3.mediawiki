@@ -94,9 +94,6 @@ default         10.0.2.2        0.0.0.0         UG    0      0        0 eth0
 ** Choose 'Routing' to set 'Default Gateway'
 ** reboot to take effect
 
-* Use YaST 'Services Manager'
-** Enable and Activate the service <code>sapinit</code>
-
 == Power Options ==
 
 Disable the screen saver
@@ -169,6 +166,8 @@ In the Installer
 * Execute
 ** Started at 01:46
 ** Ended at 10:49 (already ended, less than 9 hours)
+* Use YaST 'Services Manager'
+** Enable and Activate the service <code>sapinit</code>, if it is not activated
 * Reboot the VM after installation
 
 == Start & Stop Server ==
