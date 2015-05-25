@@ -1,4 +1,4 @@
-Steps to setup local Apache+PHP+MySQL Server
+Steps to setup Apache+PHP+MySQL Server on Windows
 
 = Step 1. Apache =
 
