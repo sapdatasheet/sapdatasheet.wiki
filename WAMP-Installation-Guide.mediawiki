@@ -70,10 +70,11 @@ Allow from all
 
 == PHP Download and Install ==
 
-* http://windows.php.net/download/
-** php-5.3.10-Win32-VC9-x86.zip
+* [http://windows.php.net/download/]
+** [http://windows.php.net/downloads/releases/archives/]
+** php-5.6.8-Win32-VC11-x64.zip
 * Extract this file to
-** C:\Programs\php-5.3.10-Win32-VC9-x86
+** C:\App\php-5.6.8-Win32-VC11-x64
 
 == PHP Setup php.ini ==
 
@@ -95,13 +96,6 @@ extension=php_mysqli.dll
 == Apache Setup httpd.conf ==
 
 * Add the following section to the end of httpd.conf
-** Example: PHP 5.3
-<pre>
-PHPIniDir "C:\Programs\php-5.3.10-Win32-VC9-x86" 
-LoadFile  "C:\Programs\php-5.3.10-Win32-VC9-x86\php5ts.dll" 
-LoadModule php5_module "C:\Programs\php-5.3.10-Win32-VC9-x86\php5apache2_2.dll" 
-AddType application/x-httpd-php .php 
-</pre>
 
 ** Example: PHP 5.4
 <pre>
@@ -111,14 +105,12 @@ LoadModule php5_module "C:\Programs\php-5.4.26-Win32-VC9-x86\php5apache2_2.dll"
 AddType application/x-httpd-php .php 
 </pre>
 
-
 * Enhancement for Permalink
 ** Edit the <code>httpd.conf</code> (localhost) or <code>.htaccess</code> (web hosting)
 
 <code>
 FallbackResource /dispatcher.php
 </code>
-
 
 
 == Test ==
@@ -143,13 +135,6 @@ phpinfo();
 ** C:\ProgramData\MySQL\MySQL Server 5.6\
 
 == PHP Setup php.ini ==
-
-* Example: PHP 5.2
-
-<pre>
-extension_dir = "C:\Programs\php-5.2.16-Win32-VC6-x86\ext"
-extension=php_mysqli.dll
-</pre>
 
 * Example: PHP 5.4
 <pre>
