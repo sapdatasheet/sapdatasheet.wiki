@@ -938,6 +938,7 @@ root@Ubuntu14:~#
 
 Tool
 * <code>mysqltuner</code>
+* <code>phpMyAdmin</code> - Status - Advisor
 
 Changes
 {|
@@ -945,7 +946,7 @@ Changes
 ! Installation Default 
 ! New Latest Value
 |-
-|  query_cache_limit    ||    1 M ||   10 M
+|  query_cache_limit    ||    1 M ||   30 M
 |-
 |  tmp_table_size       ||   16 M ||   32 M
 |-
