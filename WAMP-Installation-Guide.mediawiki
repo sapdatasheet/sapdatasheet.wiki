@@ -238,15 +238,15 @@ See
 
 * Download the package
 ** [http://www.phpmyadmin.net/]
-** phpMyAdmin-4.3.9-all-languages.zip
+** phpMyAdmin-4.4.7-all-languages.zip
 * Extract this file to
-** C:\Programs\phpMyAdmin-4.3.9-all-languages
+** C:\App\phpMyAdmin-4.4.7-all-languages
 
 == MySQL Setup create_tables.sql ==
 
 * Open the MySQL Workbench
 * Run the following script
-** ...\phpMyAdmin-4.3.9-all-languages\examples\create_tables.sql
+** ...\phpMyAdmin-4.4.7-all-languages\examples\create_tables.sql
 
 == PHP Setup config.inc.php ==
 
