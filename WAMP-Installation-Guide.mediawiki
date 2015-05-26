@@ -5,7 +5,8 @@ Steps to setup Apache+PHP+MySQL Server on Windows
 == Apache download and Install ==
 
 * [http://httpd.apache.org/download.cgi]
-** httpd-2.2.25-win32-x86-no_ssl.msi
+** [http://www.apachelounge.com/download/]
+** httpd-2.4.12-win64-VC11.zip
 
 * Test
 ** Open [http://localhost/]
