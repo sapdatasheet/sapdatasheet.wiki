@@ -5,7 +5,8 @@ Ubuntu Server Guide [https://help.ubuntu.com/14.04/serverguide/index.html]
 Max available:
 * CPU / RAM
 {|
-| CPU || RAM
+! CPU 
+! RAM
 |-
 | 1 ||  256M
 |-
