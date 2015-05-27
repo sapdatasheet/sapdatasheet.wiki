@@ -203,6 +203,21 @@ In the Installer
 
 === For <u>SAP SOLUTION MANAGER 7.1 Support Package 13</u> ===
 
+Here we record different values from above only
+
+In the Installer
+* Choose Option
+** SAP Solution Manager 7.1 Support Release 1
+** SAP Systems
+** IBM DB2 for Linux, UNIX, and Windows
+** Central System
+** Central System
+
+* Define Parameters
+** Medium: 
+*** /tmp/sapdvd/
+
+
 == Start & Stop Server ==
 
 Start uuidd Service first
