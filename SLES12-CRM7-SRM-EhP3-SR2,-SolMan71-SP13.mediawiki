@@ -1,7 +1,7 @@
 Installation Log for
 * <u>SAP CRM 7.0 EHP3 SR2</u>, and
 * <u>SAP SRM 7.0 EHP3 SR2</u>, and
-* <u>SAP SOLUTION MANAGER 7.1 Support Package 13</u>
+* <u>SAP Solution Manager 7.1 Support Release 1</u>
 
 = Virtual Machine =
 
@@ -201,7 +201,7 @@ In the Installer
 ** Medium: CLI/JDBC-Driver IBM DB2 for Linux, Unix and Windows
 *** /tmp/sapdvd/51049474
 
-=== For <u>SAP SOLUTION MANAGER 7.1 Support Package 13</u> ===
+=== For <u>SAP Solution Manager 7.1 Support Release 1</u> ===
 
 Here we record different values from above only
 
@@ -430,7 +430,7 @@ CUA Information          3,000  KB     15000  KB    5 times
 Screens                  4,297  KB     42970  KB   10 times
 </pre>
 
-=== For <u>SAP SOLUTION MANAGER 7.1 Support Package 13</u> ===
+=== For <u>SAP Solution Manager 7.1 Support Release 1</u> ===
 
 
 == Install Language Packages ==
