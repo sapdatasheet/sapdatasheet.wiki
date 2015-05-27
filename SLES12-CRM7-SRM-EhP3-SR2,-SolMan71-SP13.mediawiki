@@ -451,6 +451,13 @@ Import Language
 Finish it via 001/develop
 
 = DB Data Transfer =
+
+DB2 Useful commans
+* <code>db2 get db cfg for as1</code> - show database config 
+** DB2CODEPAGE=1208 (UTF-8)
+** [http://stackoverflow.com/questions/15335303/db2-how-to-set-encoding-for-db2clp-under-windows]
+
+
 == Export from DB2 ==
 
 Test DB2
