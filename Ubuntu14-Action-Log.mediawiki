@@ -47,6 +47,7 @@ Max available:
 ! Type
 ! Size
 ! Type
+! Type
 |-
 | SATA || 10 G || SSD Auto-Tiered || SAS
 |-
