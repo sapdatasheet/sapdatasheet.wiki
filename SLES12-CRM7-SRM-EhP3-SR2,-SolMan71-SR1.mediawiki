@@ -453,6 +453,17 @@ Screens                  4,297  KB     42970  KB   10 times
 * There is no parameter '''rdisp/configurable_wp_no''', just ignore it
 ** Since SAP_BASIS is 7.02 SP09
 
+* RZ10 - Instance Profile - Buffer sizes
+<pre>
+Type                Original Value     New Value   Logic
+ABAP Programs          300,000  KB    600000  KB    2 times
+Nametab                357,522  KB    357521  KB   No change
+Generic key tables      29,297  KB     60000  KB    2 times
+Single key tables       10,000  KB     40000  KB    4 times
+CUA Information          3,000  KB     15000  KB    5 times
+Screens                  4,297  KB     42970  KB   10 times
+</pre>
+
 == Install Language Packages ==
 
 Process I18N via 000/admin
