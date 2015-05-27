@@ -38,9 +38,6 @@ Installation Log for
 
 * Install Guest Additions CD
 ** reboot
-* YaST2 - Network Settings - Hostname/DNS
-** sles12sap
-** site
 * YaST2 - Languages
 ** Install all other '''Secondary Settings'''
 * Edit <code>resolve.conf</code> via gedit to add two nameservers
@@ -96,6 +93,9 @@ default         10.0.2.2        0.0.0.0         UG    0      0        0 eth0
 ** Choose 'Statically assigned IP Address', using the settings above
 ** Choose 'Routing' to set 'Default Gateway'
 ** reboot to take effect
+* YaST2 - Network Settings - Hostname/DNS
+** sles12sap
+** site
 
 == Power Options ==
 
