@@ -228,6 +228,12 @@ In the Installer
 *** /tmp/sapdvd/
 ** Registration in System Landscape Directory
 *** Choose: Configure a local SLD
+** Local SLD
+*** Object Server Name = SAPTEST
+*** SLD Data Supplier User = SLDDSUSER
+*** Password of SLD Data Supplier User = qwer1234
+*** SLD ABAP API User = SLDAPIUSER
+*** Password of SLD ABAP API User = qwer1234
 
 
 == Start & Stop Server ==
