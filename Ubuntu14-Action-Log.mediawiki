@@ -931,6 +931,7 @@ root@Ubuntu14:~#
 = Other Useful Commands =
 
 * <code>sudo netstat -a -n</code> 
+* <code>zip squash.zip file1 file2 file3</code> 
 
 = Performance Turning =
 
