@@ -404,16 +404,16 @@ Profile Settings via 000/admin
 ** Add a new variable <code>rdisp/configurable_wp_no</code> as <code>55</code>
 
 <pre>
-Type               Original  New Value
-Dialog                   10        20
+Type               Original  New Value  Technical ID
+Dialog                   10        20   rdisp/wp_no_dia
 Reserved DIA WPs          0
-Update (V1)               1         5
-Update (V2)               1         3
+Update (V1)               1         5   rdisp/wp_no_vb
+Update (V2)               1         3   rdisp/wp_no_vb2
 Enqueue                   0
-Background                3        20
+Background                3        20   rdisp/wp_no_btc
 Spool                     1
 Config'able WPs           2        55
-Max. No. WPs              7        60
+Max. No. WPs              7        60   rdisp/wp_max_no
 </pre>
 
 * RZ10 - Instance Profile - Buffer sizes
