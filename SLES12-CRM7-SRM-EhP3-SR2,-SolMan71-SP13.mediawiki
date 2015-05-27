@@ -217,7 +217,17 @@ In the Installer
 ** Medium: Kernel NW 7.20 / 7.21
 *** /tmp/sapdvd/51049438_4/Krnl_7.21_EXT_LNX_x86_64__PPC64_SP08_
 ** Medium: Installation Export SOLMAN 7.1SR1 (1/2), folder EXP1
+*** /tmp/sapdvd/51042607_1
+** Medium: Installation Export SOLMAN 7.1SR1 (2/2), folder EXP4
+*** /tmp/sapdvd/51042607_2
+** Medium: RDBMS IBM DB2 for Linux, UNIX, and Windows
+*** /tmp/sapdvd/51049472_2/DB2_LUW_10.5_FP5_RDBMS_LINUX_
+** Medium: CLI/JDBC-Driver IBM DB2 for Linux, Unix and Windows
+*** /tmp/sapdvd/51049474
+** Medium: Java Component SOLMAN 7.1SR1
 *** /tmp/sapdvd/
+** Registration in System Landscape Directory
+*** Choose: Configure a local SLD
 
 
 == Start & Stop Server ==
