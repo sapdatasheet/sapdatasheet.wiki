@@ -21,9 +21,10 @@ The Best Run SAP run SAP Datasheet
 * Milestone - 2
 
  * 2015.05.24 Cloud Server Upgrade - OS to Ubuntu LTS 14.04
- * Database content Upgrade: add CRM 7 EhP 3
- * Database content Upgrade: add SRM
- * Database content Upgrade: add Solution Manager
+ * Database content Upgrade: add CRM 7.0 EhP 3
+ * Database content Upgrade: add SRM 7.0 EHP3 SR2
+ * Database content Upgrade: add Solution Manager 7.1 SR1
+ * Add I18N Support
 
 * Next Steps
  * Create new site www.sapdatasheet.com for TCode Analytics 
