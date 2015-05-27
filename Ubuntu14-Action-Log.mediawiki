@@ -43,6 +43,83 @@ Max available:
 
 * Disk: 
 
+{|
+! Type
+! Size
+! Type
+|-
+| SATA || 10 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 20 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 30 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 40 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 50 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 60 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 70 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 80 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 90 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 100 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 110 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 120 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 130 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 140 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 150 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 160 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 170 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 180 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 190 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 200 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 250 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 300 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 350 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 400 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 450 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 500 G || SSD Auto-Tiered || SAS
+|-
+| SATA || 600 G || SSD Auto-Tiered
+|-
+| SATA || 700 G || SSD Auto-Tiered
+|-
+| SATA || 800 G || SSD Auto-Tiered
+|-
+| SATA || 900 G || SSD Auto-Tiered
+|-
+| SATA || 1,000 G || SSD Auto-Tiered
+|-
+| SATA || 1,250 G
+|-
+| SATA || 1,500 G
+|-
+| SATA || 1,750 G
+|-
+| SATA || 2,000 G
+|}
+
+
 = Installation =
 
 == Exclude List ==
