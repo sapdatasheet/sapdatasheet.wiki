@@ -451,7 +451,7 @@ Screens                  4,297  KB     42970  KB   10 times
 === For <u>SAP Solution Manager 7.1 Support Release 1</u> ===
 
 * There is no parameter '''rdisp/configurable_wp_no''', just ignore it
-** Since SAP_BASIS is 7.02 SP09
+** Since SAP_BASIS is 7.02 SP09 (too old)
 
 * RZ10 - Instance Profile - Buffer sizes
 <pre>
