@@ -225,7 +225,7 @@ In the Installer
 ** Medium: CLI/JDBC-Driver IBM DB2 for Linux, Unix and Windows
 *** /tmp/sapdvd/51049474
 ** Medium: Java Component SOLMAN 7.1SR1
-*** /tmp/sapdvd/
+*** /tmp/sapdvd/51042609
 ** Registration in System Landscape Directory
 *** Choose: Configure a local SLD
 ** Local SLD
