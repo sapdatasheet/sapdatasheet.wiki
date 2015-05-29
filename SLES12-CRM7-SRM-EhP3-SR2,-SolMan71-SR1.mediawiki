@@ -704,11 +704,16 @@ sles12sap:db2as1 29>
 == Steps ==
 === Export from DB2 ===
 
-Test DB2
-* <code>su - db2as1</code>
-* <code>db2 "select * from sapas1.cvers"</code>
+Prepare SQL Statements
 <pre>
-Command log
+select CONCAT(
+  'db2 export to ', table_name,
+  '.txt of DEL modified by CODEPAGE=1208 messages ', table_name,
+  '.log "select * from sapas1.', table_name, '"'
+  )
+from information_schema.TABLES
+where table_schema = 'abap'
+order by TABLE_NAME
 </pre>
 
 Export from Database
