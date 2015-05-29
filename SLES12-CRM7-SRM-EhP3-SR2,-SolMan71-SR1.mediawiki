@@ -705,20 +705,25 @@ sles12sap:db2as1 29>
 === Export from DB2 ===
 
 Prepare SQL Statements
+* Run the following SQL in MySQL Workbench
 <pre>
 select CONCAT(
-  'db2 export to ', table_name,
+  'export to ', table_name,
   '.txt of DEL modified by CODEPAGE=1208 messages ', table_name,
-  '.log "select * from sapas1.', table_name, '"'
+  '.log select * from sapas1.', table_name, ';'
   )
 from information_schema.TABLES
 where table_schema = 'abap'
 order by TABLE_NAME
 </pre>
 
-Export from Database
-<pre>
+* Choose all lines of the command above
+* <code>Right click</code>, choose menu item <code>Copy Row (unquoted)</code>
+* Save the result to a text file, saved as <code>export_script.sql</code>
 
+Export from Database
+* <code>db2 -tvmf export_script.sql</code>
+<pre>
 </pre>
 
 
