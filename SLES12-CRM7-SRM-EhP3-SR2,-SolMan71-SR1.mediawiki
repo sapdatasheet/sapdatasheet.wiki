@@ -723,6 +723,7 @@ order by TABLE_NAME
 * Save the result to a text file, saved as <code>export_script.sql</code>
 
 Export from Database
+* <code>chmod -R 777 export_script.sql</code>
 * <code>db2 -tvmf export_script.sql</code>
 <pre>
 </pre>
