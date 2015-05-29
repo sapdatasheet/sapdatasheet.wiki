@@ -498,13 +498,14 @@ Finish it via 001/develop
 
 = DB Data Transfer =
 
-DB2 Useful commans
+== DB2 Useful commands ==
 
 * <code>su - db2as1</code>
 * <code>db2 get db cfg for as1</code> - show database config 
 ** DB2CODEPAGE=1208 (UTF-8)
 ** [http://stackoverflow.com/questions/15335303/db2-how-to-set-encoding-for-db2clp-under-windows]
-* <code>db2 export to cvers_ref.txt of DEL modified by CODEPAGE=1208 "select * from sapas1.cvers_ref"</code>
+* <code>db2 "select * from sapas1.cvers"</code>
+* <code>db2 export to cvers_ref.txt of DEL modified by CODEPAGE=1208 messages cvers_ref.log "select * from sapas1.cvers_ref"</code>
 
 Command Log
 <pre>
@@ -700,8 +701,8 @@ Number of rows exported: 348
 sles12sap:db2as1 29>
 </pre>
 
-
-== Export from DB2 ==
+== Steps ==
+=== Export from DB2 ===
 
 Test DB2
 * <code>su - db2as1</code>
@@ -716,5 +717,5 @@ Export from Database
 </pre>
 
 
-== Create Table in MySQL ==
-== Import to MySQL ==
+=== Create Table in MySQL ===
+=== Import to MySQL ===
