@@ -706,6 +706,7 @@ sles12sap:db2as1 29>
 
 Prepare SQL Statements
 * Run the following SQL in MySQL Workbench
+** Where <code>saperpehp7</code> is the sample db, which could be different in different systems
 <pre>
 select CONCAT(
   'export to ', table_name,
@@ -713,7 +714,7 @@ select CONCAT(
   '.log select * from sapas1.', table_name, ';'
   )
 from information_schema.TABLES
-where table_schema = 'abap'
+where table_schema = 'saperpehp7'
 order by TABLE_NAME
 </pre>
 
