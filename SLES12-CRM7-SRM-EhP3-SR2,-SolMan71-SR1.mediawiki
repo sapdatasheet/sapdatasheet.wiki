@@ -742,3 +742,14 @@ Export from Database
 
 
 === Import to MySQL ===
+
+Prepare SQL Statements
+* Run the following SQL in MySQL Workbench
+** Where <code>saperp6ehp7</code> is the db schema name we want to import into
+<pre>
+select CONCAT('mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\\""  --fields-terminated-by=,  saperp6ehp7 ', table_name, '.txt') 
+  from information_schema.TABLES
+  where TABLE_SCHEMA = 'saperp6ehp7'
+  order by TABLE_NAME;
+</pre>
+
