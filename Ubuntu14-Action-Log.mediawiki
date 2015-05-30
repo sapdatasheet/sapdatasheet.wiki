@@ -349,6 +349,7 @@ root@Ubuntu14:~#
 
 === Apache Installation ===
 * <code>sudo apt-get install apache2</code>
+* <code>apache2 -v</code>
 
 <pre>
 root@Ubuntu14:~#
