@@ -498,12 +498,16 @@ Finish it via 001/develop
 
 == DB2 Useful commands ==
 
+Reference [http://www.mysqlab.net/knowledge/kb/detail/topic/db2/id/4974]
+
 * <code>su - db2as1</code>
 * <code>db2 get db cfg for as1</code> - show database config 
 ** DB2CODEPAGE=1208 (UTF-8)
 ** [http://stackoverflow.com/questions/15335303/db2-how-to-set-encoding-for-db2clp-under-windows]
 * <code>db2 "select * from sapas1.cvers"</code>
 * <code>db2 export to cvers_ref.txt of DEL modified by CODEPAGE=1208 messages cvers_ref.log "select * from sapas1.cvers_ref"</code>
+* <code>sles11sap:db2as1 66> db2 export to zzdb2exp.ixf of ixf messages zzdb2expmsg.log "select* from sapas1.cvers"</code>
+
 
 Command Log
 <pre>
