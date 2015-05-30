@@ -85,12 +85,11 @@ LoadModule status_module modules/mod_status.so
 ** Set to <code>SYSTEM PATH</code>, instead of <code>USER PAHT</code>
 * Copy the <code>php.ini-production</code> as <code>php.ini</code>
 * Edit <code>php.ini</code>
-** Example: C:\Programs\php-5.3.10-Win32-VC9-x86
+** Example: <code>C:\App\php-5.6.8-Win32-VC11-x64</code>
 <pre>
 max_execution_time = 300    ; old value: 30 seconds
 display_errors = On
-log_errors = On
-error_log = C:\Data\Business\SAPDatasheet\Runtime\php-log\php.log
+error_log = C:\Data\Business\SAPDatasheet\Runtime\php-log\php_errors.log
 extension_dir = "C:\Programs\php-5.3.10-Win32-VC9-x86\ext"
 extension=php_mysqli.dll
 </pre>
@@ -109,10 +108,10 @@ AddType application/x-httpd-php .php
 </pre>
 
 * Enhancement for Permalink
-** Edit the <code>httpd.conf</code> (localhost) or <code>.htaccess</code> (web hosting)
+** Edit the <code>httpd.conf</code>
 
 <code>
-FallbackResource /dispatcher.php
+  FallbackResource /dispatcher.php
 </code>
 
 
