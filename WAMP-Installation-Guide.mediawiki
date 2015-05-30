@@ -7,7 +7,10 @@ Steps to setup Apache+PHP+MySQL Server on Windows
 * [http://httpd.apache.org/download.cgi]
 ** [http://www.apachelounge.com/download/]
 ** httpd-2.4.12-win64-VC11.zip
-
+* Install Apache as Windows Service
+** <code>httpd.exe -k install</code>
+** <code>httpd.exe -k uninstall</code>
+* Update the <code>httpd.conf</code>
 * Test
 ** Open [http://localhost/]
 ** It says: <code>It works</code>
