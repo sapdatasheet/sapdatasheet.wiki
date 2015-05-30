@@ -1140,12 +1140,15 @@ root@Ubuntu14:~#
 
 = Useful Commands =
 
-* <code>sudo netstat -a -n</code> 
+Zip file
 * <code>zip squash.zip file1 file2 file3</code> 
-* <code>service --status-all</code> 
 Keep Packages Update
 * <code>sudo apt-get update</code> 
 * <code>sudo apt-get upgrade</code> 
+Service
+* <code>sudo service --status-all</code> 
+* <code>sudo service mysql stop</code> 
+* <code>sudo sudo service mysql start</code> 
 CPU Usage
 * <code>top</code> 
 * <code>vmstat</code> 
@@ -1174,9 +1177,11 @@ Swap size
 * <code>cat /proc/swaps</code> 
 * <code>cat /proc/sys/vm/swappiness</code> 
 * [http://askubuntu.com/questions/157793/why-is-swap-being-used-even-though-i-have-plenty-of-free-ram]
+Network
+* <code>sudo netstat -a -n</code> 
+* <code>netstat -tln</code>  Network listing ports
+* <code>netstat -a</code>    List listening ports
+* <code>netstat -an</code>   List listening ports, in number
+* <code>route -n</code>      Gateway
 
-* <code></code> 
-* <code></code> 
-* <code></code> 
-* <code></code> 
-* <code></code> 
+
