@@ -54,14 +54,14 @@ LoadModule info_module modules/mod_info.so
 LoadModule status_module modules/mod_status.so
 
 <Location /admin/server-info>
-SetHandler server-info
+  SetHandler server-info
 </Location>
 
 <Location /admin/server-status>
-SetHandler server-status
-
-Order Deny,Allow
-Allow from all
+  SetHandler server-status
+  Require all granted
+# Order Deny,Allow        -- Apache 2.2
+# Allow from all          -- Apache 2.2
 </Location> 
 </pre>
 
