@@ -90,7 +90,7 @@ LoadModule status_module modules/mod_status.so
 max_execution_time = 300    ; old value: 30 seconds
 display_errors = On
 error_log = C:\Data\Business\SAPDatasheet\Runtime\php-log\php_errors.log
-extension_dir = "C:\Programs\php-5.3.10-Win32-VC9-x86\ext"
+extension_dir = "ext"
 extension=php_mysqli.dll
 </pre>
 
@@ -101,14 +101,14 @@ extension=php_mysqli.dll
 
 ** Example: PHP 5.4
 <pre>
-PHPIniDir "C:\Programs\php-5.4.26-Win32-VC9-x86" 
-LoadFile  "C:\Programs\php-5.4.26-Win32-VC9-x86\php5ts.dll" 
-LoadModule php5_module "C:\Programs\php-5.4.26-Win32-VC9-x86\php5apache2_2.dll" 
-AddType application/x-httpd-php .php 
+PHPIniDir "C:\App\php-5.6.8-Win32-VC11-x64" 
+LoadFile  "C:\App\php-5.6.8-Win32-VC11-x64\php5ts.dll" 
+LoadModule php5_module "C:\App\php-5.6.8-Win32-VC11-x64\php5apache2_4.dll" 
+AddType application/x-httpd-php .php
 </pre>
 
 * Enhancement for Permalink
-** Edit the <code>httpd.conf</code>
+** Edit the <code>httpd.conf</code>, inside the Directory 
 
 <code>
   FallbackResource /dispatcher.php
