@@ -728,4 +728,13 @@ Export from Database
 
 
 === Create Table in MySQL ===
+
+* Run the ABAP Report <code>YDDIC2MYSQL</code>
+** Save the result as text
+* In MySQL Workbench, Create a schema
+** Input name: example <code>sapsrm7ehp3sr2</code>
+** Collation: <code>utf8 - utf8_bin</code>
+* Click Apply
+
+
 === Import to MySQL ===
