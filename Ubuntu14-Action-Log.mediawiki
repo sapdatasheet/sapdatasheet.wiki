@@ -1048,14 +1048,7 @@ dnsutils is already the newest version.
 root@Ubuntu14:~#
 </pre>
 
-
-= Other Useful Commands =
-
-* <code>sudo netstat -a -n</code> 
-* <code>zip squash.zip file1 file2 file3</code> 
-
 = Performance Turning =
-
 == MySQL Settings Turning ==
 
 Tool
@@ -1142,3 +1135,11 @@ root@Ubuntu14:~#
 == MySQL Table Index ==
 
 * Create table index based on PHP Source Code
+
+
+= Useful Commands =
+
+* <code>sudo netstat -a -n</code> 
+* <code>zip squash.zip file1 file2 file3</code> 
+
+
