@@ -13,7 +13,7 @@ Installation Log for
 ** Disk Format
 *** Option 1. Use the .vmdk file format, split into 2GB files
 *** Option 2. Use the .vdi file format, if your hard drive is fast
-** RAM - 10GB, or based on your hardware
+** RAM - 6 GB, or based on your hardware
 ** Hard Drive - 1 TB, or based on your requirement
 ** CPU - 4, or based on your hardware.
 ** Display Video Memory - 128 MB
@@ -38,8 +38,6 @@ Installation Log for
 
 * Install Guest Additions CD
 ** reboot
-* YaST2 - Languages
-** Install all other '''Secondary Settings'''
 * Edit <code>resolve.conf</code> via gedit to add two nameservers
 ** <code>gnomesu gedit</code>
 <pre>
