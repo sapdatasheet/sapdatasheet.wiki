@@ -135,25 +135,11 @@ phpinfo();
 * [http://dev.mysql.com/downloads/]
 * MySQL is installed to
 ** C:\ProgramData\MySQL\MySQL Server 5.6\
+** Verify <code>mysqli</code> section exists
 
 == PHP Setup php.ini ==
 
-* Example: PHP 5.4
-<pre>
-; On windows:
-extension_dir = "ext"
-
-; Windows Extensions
-extension=php_mysql.dll
-extension=php_mysqli.dll
-</pre>
-
-== Test 1. Verify Modules ==
-
-* [http://localhost/phpinfo.php]
-** <code>mysqli</code> section exists
-
-== Test 2. Code Test ==
+== Test 1. Code Test ==
 
 * Add the <code>mysql.php</code> file to 
 ** C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
