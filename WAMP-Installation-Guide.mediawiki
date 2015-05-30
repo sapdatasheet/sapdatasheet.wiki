@@ -137,59 +137,51 @@ phpinfo();
 ** C:\ProgramData\MySQL\MySQL Server 5.6\
 ** Verify <code>mysqli</code> section exists
 
-== Test 1. Code Test ==
+== PHP Code Test ==
 
 * Add the <code>mysql.php</code> file to 
 ** C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
 
 <pre>
 
-<html>
-<title>MySQL Test</title>
-<body>
-
 <h1>MySQL Test</h1>
-<p>Start</p>
+<p>Test Start</p>
 
-// PHP Start
+<?php
 
 error_reporting(E_ALL);
 ini_set('display_errors',1);
 
 var_dump(function_exists('mysqli_connect'));
 
-echo "<h4>Connection action started</h4>";
-$con = mysqli_connect("127.0.0.1", "root", "123456", "sakila") or die("Error " . mysqli_error($con));
-echo "<h4>Connection action finished</h4>";
+$con = mysqli_connect("127.0.0.1", "root", "123456", "information_schema") or die("Error " . mysqli_error($con));
 
 // Check connection
-if (mysqli_connect_errno())
-{
-  echo "Failed to connect to MySQL: " . mysqli_connect_error();
-} 
-else 
-{
-  echo "Succeed to connect to MySQL.";
+if (mysqli_connect_errno()) {
+  echo "<h5>Failed to connect to MySQL: </h5>" . mysqli_connect_error();
+} else {
+  echo "<h5>Succeed to connect to MySQL. </h5></br>";
 }
 
-$result = mysqli_query($con, "SELECT * FROM actor");
+$result = mysqli_query($con, "SELECT * FROM ENGINES");
 while($row = mysqli_fetch_array($result))
 {
-  echo $row['first_name'] . " " . $row['last_name'];
+  echo $row['ENGINE'] . " - " . $row['COMMENT'];
   echo "<br>";
 }
 
 mysqli_close($con);
+?>
 
-// PHP End
-
-<p>End</p>
+<p>Test End</p>
 </body>
 </html>
 
 </pre>
 
-* The first name and last name from database is shown
+* Test
+** http://localhost/mysql.php
+** Engine and Comment will start
 
 == Relocate MySQL data Folder ==
 
