@@ -94,12 +94,19 @@ extension_dir = "ext"
 extension=php_mysqli.dll
 </pre>
 
+* Other Options
+<pre>
+extension=php_mbstring.dll
+extension=php_pdo_mysql.dll
+extension=php_soap.dll
+extension=php_xmlrpc.dll
+extension=php_xsl.dll
+</pre>
 
 == Apache Setup httpd.conf ==
 
 * Add the following section to the end of httpd.conf
 
-** Example: PHP 5.4
 <pre>
 PHPIniDir "C:\App\php-5.6.8-Win32-VC11-x64" 
 LoadFile  "C:\App\php-5.6.8-Win32-VC11-x64\php5ts.dll" 
@@ -210,7 +217,7 @@ See
 * [http://dev.mysql.com/doc/refman/5.6/en/windows-installation-layout.html]
 
 
-= Step 4. phpMyAdmin =
+= Step 4. phpMyAdmin (Optional) =
 
 == Download and Install ==
 
@@ -230,7 +237,6 @@ See
 
 <pre>
 extension=php_mbstring.dll
-extension=php_zip.dll
 </pre>
 
 == phpMyAdmin php.ini ==
