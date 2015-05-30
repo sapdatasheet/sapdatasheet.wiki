@@ -137,8 +137,6 @@ phpinfo();
 ** C:\ProgramData\MySQL\MySQL Server 5.6\
 ** Verify <code>mysqli</code> section exists
 
-== PHP Setup php.ini ==
-
 == Test 1. Code Test ==
 
 * Add the <code>mysql.php</code> file to 
