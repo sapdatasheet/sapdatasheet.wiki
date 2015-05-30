@@ -726,6 +726,7 @@ order by TABLE_NAME
 
 Export from Database
 * <code>chmod -R 777 export_script.sql</code>
+* <code>su - db2as1</code>
 * <code>db2 -tvmf export_script.sql</code>
 <pre>
 </pre>
