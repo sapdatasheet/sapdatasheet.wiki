@@ -1141,5 +1141,41 @@ root@Ubuntu14:~#
 
 * <code>sudo netstat -a -n</code> 
 * <code>zip squash.zip file1 file2 file3</code> 
+* <code>service --status-all</code> 
+Keep Packages Update
+* <code>sudo apt-get update</code> 
+* <code>sudo apt-get upgrade</code> 
+CPU Usage
+* <code>top</code> 
+* <code>vmstat</code> 
+* <code>vmstat 2 10</code> 
+Memory Usage, by MB
+* <code>free -m</code> 
+** look at the row that says "-/+ buffers/cache" in the column that says "free"
+** See [http://www.linuxatemyram.com/]
+** Sample Result
+<pre>
+             total       used       free     shared    buffers     cached
+Mem:          1995       1873        121          0         58       1227
+-/+ buffers/cache:        588       1407
+Swap:         1952          2       1950
+</pre>
 
+Disk Usage
+* <code>df --help</code> 
+* <code>df -a</code>  All, include dummy file systems
+* <code>df -h</code>  Print sizes in human readable format (1K, 2G)
+Process RAM Size
+* <code>ps aux</code> 
+* <code>ps aux --sort -rss</code> 
+* <code>ps aux | sort -rn -k 5,6</code> 
+Swap size
+* <code>cat /proc/swaps</code> 
+* <code>cat /proc/sys/vm/swappiness</code> 
+* [http://askubuntu.com/questions/157793/why-is-swap-being-used-even-though-i-have-plenty-of-free-ram]
 
+* <code></code> 
+* <code></code> 
+* <code></code> 
+* <code></code> 
+* <code></code> 
