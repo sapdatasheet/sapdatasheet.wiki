@@ -128,8 +128,11 @@ AddType application/x-httpd-php .php
 ** C:\Program Files (x86)\Apache Software Foundation\Apache2.2\htdocs
 
 <pre>
+<?php
 // Show all information, defaults to INFO_ALL
 phpinfo();
+echo "======================="
+?>
 </pre>
 
 * Open the link [http://localhost/phpinfo.php]
