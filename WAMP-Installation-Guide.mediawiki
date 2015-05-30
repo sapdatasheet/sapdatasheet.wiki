@@ -298,16 +298,3 @@ Alias /admin/phpmyadmin C:\Programs\phpMyAdmin-4.3.9-all-languages
 == Test ==
 
 * [http://localhost/admin/phpmyadmin/]
-
-= Deploy or Re-deploy the Web Site Content =
-
-* Run the following commands
-** deploy.cmd
-** bufferfile-clean.cmd
-** bufferfile-generate.cmd
-* Test the XML files in sitemap folder
-** C:\Data\Business\SAPDatasheet\Runtime\www-root\sitemap
-* Upload the www-root to the production server
-
-Done.
-
