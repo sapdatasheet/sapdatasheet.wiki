@@ -22,7 +22,7 @@ Installation Log for
 
 * Partition
 ** Swap size 64 GB (2 times of RAM size)
-** Root size (all of the rest, '''BtrFS''' format)
+** Root size (all of the rest, do NOT use '''BtrFS''' format)
 * User: admin / 123456
 ** Check: Use this password for system administrator
 ** Check: Automatic Login
