@@ -231,13 +231,13 @@ See
 * Extract this file to
 ** C:\App\phpMyAdmin-4.4.7-all-languages
 
-== MySQL Setup create_tables.sql ==
-
-* Open the MySQL Workbench
-* Run the following script
-** ...\phpMyAdmin-4.4.7-all-languages\examples\create_tables.sql
 
 == phpMyAdmin Setup  ==
+
+Create <code>phpMyAdmin</code> tables
+* Open the MySQL Workbench
+* Run the following script
+** C:\App\phpMyAdmin-4.4.7-all-languages\sql\create_tables.sql
 
 In phpMyAdmin folder
 * Copy <code>config.sample.inc.php</code> as <code>config.inc.php</code>
