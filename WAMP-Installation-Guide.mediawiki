@@ -237,14 +237,10 @@ See
 * Run the following script
 ** ...\phpMyAdmin-4.4.7-all-languages\examples\create_tables.sql
 
-== PHP Setup config.inc.php ==
+== phpMyAdmin Setup  ==
 
-<pre>
-extension=php_mbstring.dll
-</pre>
-
-== phpMyAdmin php.ini ==
-
+In phpMyAdmin folder
+* Copy <code>config.sample.inc.php</code> as <code>config.inc.php</code>
 <pre>
 $cfg['blowfish_secret'] = 'qwertyuiop1234567890';
 
@@ -278,12 +274,21 @@ $cfg['Servers'][$i]['central_columns'] = 'pma__central_columns';
 
 </pre>
 
-== Apache Setup httpd.conf ==
+
+In PHP folder
+* Edit <code>php.ini</code>
+<pre>
+extension=php_mbstring.dll
+</pre>
+
+
+In Apache folder
+* Edit file <code>httpd.conf</code>
 
 <pre>
-Alias /admin/phpmyadmin C:\Programs\phpMyAdmin-4.3.9-all-languages
+Alias /admin/phpmyadmin C:\App\phpMyAdmin-4.4.7-all-languages
 
-<Directory "C:\Programs\phpMyAdmin-4.3.9-all-languages">
+<Directory "C:\App\phpMyAdmin-4.4.7-all-languages">
     Allow from all
     Deny from None
     Order Allow,Deny
