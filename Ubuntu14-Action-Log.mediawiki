@@ -1273,3 +1273,6 @@ Log files from the system and various programs/services, especially login (/var/
 See 
 * [http://superuser.com/questions/565927/differences-in-var-log-syslog-dmesg-messages-log-files]
 
+=== Clear Logs ===
+
+* <code>sudo cat /dev/null > /var/log/btmp</code> - Zero the btmp log file
