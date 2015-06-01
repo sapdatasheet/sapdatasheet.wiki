@@ -42,7 +42,7 @@ Use the <code>Migration Wizard</code> to upload the data.
 
 === File Transfer Method ===
 
-* Generate the SQL Scripts
+* In MysQL Workbench, run the following SQL statement
 <pre>
 select CONCAT(
   'SELECT * INTO OUTFILE \'E:/MySQL-export/', table_name, 
@@ -53,7 +53,11 @@ from information_schema.TABLES
 where table_schema = 'abap'
 order by TABLE_NAME;
 </pre>
-
+* Choose all result lines of the command above
+** <code>Right click</code>, choose menu item <code>Copy Row (unquoted)</code>
+** Past it to SQL window, and run them to get the exported CSV files
+* Zip the files and Upload to Server
+* Import the files via Commands
 
 == Verify Data ==
 
@@ -70,5 +74,4 @@ Check every table, to verify the record count is correct.
 * Upload the www-root to the production server
 
 Done.
-
 
