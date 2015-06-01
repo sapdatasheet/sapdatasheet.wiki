@@ -1142,7 +1142,9 @@ root@Ubuntu14:~#
 ==  Useful Commands ==
 
 Zip file
-* <code>zip squash.zip file1 file2 file3</code> 
+* <code>zip   file.zip file1 file2 file3</code> 
+* <code>unzip file.zip</code> 
+* <code>unzip file.zip -d destination_folder</code> 
 Keep Packages Update
 * <code>sudo apt-get update</code> 
 * <code>sudo apt-get upgrade</code> 
