@@ -42,6 +42,18 @@ Use the <code>Migration Wizard</code> to upload the data.
 
 === File Transfer Method ===
 
+* Generate the SQL Scripts
+<pre>
+select CONCAT(
+  'SELECT * INTO OUTFILE \'E:/MySQL-export/', table_name, 
+  '.csv\' FIELDS TERMINATED BY \',\' OPTIONALLY ENCLOSED BY \'"\' LINES TERMINATED BY \'\\n\' FROM abap.', table_name,
+  ';'
+  )
+from information_schema.TABLES
+where table_schema = 'abap'
+order by TABLE_NAME;
+</pre>
+
 
 == Verify Data ==
 
