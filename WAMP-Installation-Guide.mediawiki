@@ -89,7 +89,7 @@ LoadModule status_module modules/mod_status.so
 ** Example: <code>C:\App\php-5.6.8-Win32-VC11-x64</code>
 <pre>
 max_execution_time = 300    ; old value: 30 seconds
-memory_limit = 2048M        ; old value: 128M
+memory_limit = 2048M        ; old value: 128M, generate Index need huge RAM
 display_errors = On
 error_log = C:\Data\Business\SAPDatasheet\Runtime\php-log\php_errors.log
 extension_dir = "ext"
