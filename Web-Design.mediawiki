@@ -176,5 +176,18 @@ From Jan 01 to Jun 01.
 
 == Languages ==
 
-
+# Chinese
+# Chinese Trad.
+# Dutch
+# English
+# French
+# German
+# Italian
+# Japanese
+# Korean
+# Polish
+# Portuguese
+# Russian
+# Spanish
+# Turkish
 
