@@ -148,3 +148,33 @@ Example
 * Use a function to do the mapping
 ** For unknown type, assign a default icon
 
+= I18N =
+== Top Countries ==
+
+From Jan 01 to Jun 01.
+
+# United States  - English
+# India - English
+# Germany - German
+# China - Chinese
+# Brazil - Portuguese
+# France - French
+# United Kingdom - English
+# Spain - Spanish
+# Italy - Italian
+# Mexico - Spanish
+# Russia - Russian
+# Canada - English, French
+# Netherlands - Dutch
+# Switzerland - German, French, Italian
+# Turkey - Turkish
+# South Korea - Korean
+# Australia - English
+# Japan - Japanese
+# Belgium - Dutch, German, French
+# Poland - Polish
+
+== Languages ==
+
+
+
