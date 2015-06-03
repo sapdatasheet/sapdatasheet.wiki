@@ -103,6 +103,7 @@ extension=php_pdo_mysql.dll
 extension=php_soap.dll
 extension=php_xmlrpc.dll
 extension=php_xsl.dll
+extension=php_intl.dll      ; for Class Locale
 </pre>
 
 == Apache Setup httpd.conf ==
