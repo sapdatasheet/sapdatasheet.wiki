@@ -151,7 +151,7 @@ Example
 = I18N =
 == Top Countries ==
 
-From Jan 01 to Jun 01.
+From Jan 01 to Jun 01, 2015
 
 # United States  - English
 # India - English
