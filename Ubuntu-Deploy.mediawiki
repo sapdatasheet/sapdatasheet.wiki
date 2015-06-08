@@ -35,13 +35,6 @@ SELECT CONCAT(
 
 == Upload Data ==
 
-=== Slow & Un-Stable Method ===
-Use the <code>Migration Wizard</code> to upload the data.
-* Choose menu item <code>Database</code> then <code>Migration Wizard...</code>
-* Follow the guide in the screen
-
-=== File Transfer Method ===
-
 * In MysQL Workbench, run the following SQL statement
 <pre>
 select CONCAT(
