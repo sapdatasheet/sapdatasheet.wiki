@@ -1145,7 +1145,7 @@ Zip file
 * <code>zip   file.zip file1 file2 file3</code> 
 * <code>unzip file.zip</code> 
 * <code>unzip file.zip -d destination_folder</code> 
-* <code>unzip -0 file.zip</code> Overwrite existing file
+* <code>unzip -o file.zip</code> Overwrite existing file
 
 Keep Packages Update
 * <code>sudo apt-get update</code> 
