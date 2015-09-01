@@ -43,6 +43,7 @@ The Best Run SAP run SAP Datasheet
  * Where Used List
   * Domain to Data Element - DDIC
   * Data Element to DB Table - DDIC
+  * DB Table to DB Table - FK, Text Table
   * Authorization Object to TCode and Report
   * DB Table to Report - SELECT / INSERT / DELETE / UPDATE
   * Called Function Module - CALL FUNCTION
