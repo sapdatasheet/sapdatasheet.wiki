@@ -26,7 +26,13 @@ The Best Run SAP run SAP Datasheet
  * 2015.05.31 Database content Upgrade: add Solution Manager 7.1 SR1
  * Add I18N Support
 
-* Next Steps
- * Add object type: SPRO
+## Next Steps
+
+ * Add object type
   * SPRO
+  * BAdI
+  * Enhancement Point
+  * User Exit
+  * RZ10
+  * Authorization Object
  * Create new site www.sapdatasheet.com for TCode Analytics 
