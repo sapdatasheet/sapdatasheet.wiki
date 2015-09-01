@@ -32,6 +32,7 @@ The Best Run SAP run SAP Datasheet
   * SPRO
   * Class / Interface
   * BAdI
+  * IDoc
   * Enhancement Point
   * User Exit
   * RZ10
@@ -45,8 +46,10 @@ The Best Run SAP run SAP Datasheet
   * DB Table to Report - SELECT / INSERT / DELETE / UPDATE
   * Called Function Module - CALL FUNCTION
   * Called class - CALL METHOD
- * Offline Document
+ * Offline PDF Document
+  * SAP Transaction Code Reference
   * SAP RFC Reference
+  * SAP BAdI Reference
   * SAP Function Module Reference
   * SAP Database Table Reference
   * SAP IMG Reference, in different languages
