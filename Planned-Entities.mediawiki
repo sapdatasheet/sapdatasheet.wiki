@@ -1,7 +1,0 @@
-* Report Analysis
-** Called function module - CALL FUNCTION
-** Called class	- CALL METHOD
-* PFCG Roles
-* BTE
-* Class
-* Switch
