@@ -1,13 +1,7 @@
 * Report Analysis
 ** Called function module - CALL FUNCTION
 ** Called class	- CALL METHOD
-* SPRO
-* Authorization Object
 * PFCG Roles
-* BAdI
-* Enhancement Point
-* User Exit
 * BTE
 * Class
-* RZ10
 * Switch
