@@ -30,9 +30,20 @@ The Best Run SAP run SAP Datasheet
 
  * Add object type
   * SPRO
+  * Class / Interface
   * BAdI
   * Enhancement Point
   * User Exit
   * RZ10
   * Authorization Object
+ * Where Used List
+  * Domain to Data Element
+  * Data Element to DB Table
+  * DB Table to Report / Function Module
+  * Function Module to Report / Function Module
+ * Offline Document
+  * SAP RFC Reference
+  * SAP Function Module Reference
+  * SAP Database Table Reference
+  * SAP IMG Reference, in different languages
  * Create new site www.sapdatasheet.com for TCode Analytics 
