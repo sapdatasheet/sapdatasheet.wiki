@@ -36,11 +36,15 @@ The Best Run SAP run SAP Datasheet
   * User Exit
   * RZ10
   * Authorization Object
+  * PFCG Roles
+  * BTE
+  * Switch
  * Where Used List
-  * Domain to Data Element
-  * Data Element to DB Table
-  * DB Table to Report / Function Module
-  * Function Module to Report / Function Module
+  * Domain to Data Element - DDIC
+  * Data Element to DB Table - DDIC
+  * DB Table to Report - SELECT / INSERT / DELETE / UPDATE
+  * Called Function Module - CALL FUNCTION
+  * Called class - CALL METHOD
  * Offline Document
   * SAP RFC Reference
   * SAP Function Module Reference
