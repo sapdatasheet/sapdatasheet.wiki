@@ -27,4 +27,6 @@ The Best Run SAP run SAP Datasheet
  * Add I18N Support
 
 * Next Steps
+ * Add object type: SPRO
+  * SPRO
  * Create new site www.sapdatasheet.com for TCode Analytics 
