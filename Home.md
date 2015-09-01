@@ -43,6 +43,7 @@ The Best Run SAP run SAP Datasheet
  * Where Used List
   * Domain to Data Element - DDIC
   * Data Element to DB Table - DDIC
+  * Authorization Object to TCode and Report
   * DB Table to Report - SELECT / INSERT / DELETE / UPDATE
   * Called Function Module - CALL FUNCTION
   * Called class - CALL METHOD
@@ -53,4 +54,5 @@ The Best Run SAP run SAP Datasheet
   * SAP Function Module Reference
   * SAP Database Table Reference
   * SAP IMG Reference, in different languages
+ * Make web site more mobile friendly
  * Create new site www.sapdatasheet.com for TCode Analytics 
