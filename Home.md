@@ -31,13 +31,13 @@ The Best Run SAP run SAP Datasheet
  * Add object type
   * SPRO
   * Class / Interface
-  * BAdI
-  * IDoc
-  * Enhancement Point
-  * User Exit
-  * RZ10
   * Authorization Object
   * PFCG Roles
+  * BAdI
+  * Enhancement Point
+  * IDoc
+  * User Exit
+  * RZ10
   * BTE
   * Switch
  * Where Used List
@@ -56,5 +56,5 @@ The Best Run SAP run SAP Datasheet
   * SAP Database Table Reference
   * SAP IMG Reference, in different languages
  * Make web site more mobile friendly
- * Analytics web page reports for
+ * Analytic web page reports for
   * Transaction Code
