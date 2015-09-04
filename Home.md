@@ -30,16 +30,18 @@ The Best Run SAP run SAP Datasheet
 
  * Add object type
   * SPRO
+  * Menu
   * Class / Interface
   * Authorization Object
   * PFCG Roles
   * RZ10
-  * User Exit
  * Add object type 2
+  * User Exit
   * BAdI
   * Enhancement Point
-  * IDoc
+  * CMOD, SMOD
   * BTE
+  * IDoc
   * Switch
  * Where Used List
   * Domain to Data Element - DDIC
