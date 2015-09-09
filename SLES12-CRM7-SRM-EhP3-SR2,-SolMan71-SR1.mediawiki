@@ -760,5 +760,12 @@ select CONCAT('mysqlimport --local --delete --user=root --password=123456 --fiel
   order by TABLE_NAME;
 </pre>
 
+Sample result:
+<pre>
+mysqlimport --local --delete --user=root --password=123456
+   --fields-enclosed-by="\""  --fields-terminated-by=,
+   saperp6ehp7 agr_1250.txt
+</pre>
+
 * <code>E:\db2exp\erp6ehp7\datafile>data_import.cmd</code>
 
