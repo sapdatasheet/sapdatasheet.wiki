@@ -720,6 +720,13 @@ where table_schema = 'saperpehp7'
 order by TABLE_NAME
 </pre>
 
+Sample result
+<pre>
+export to cus_actext.txt of DEL modified by CODEPAGE=1208 
+  messages cus_actext.log 
+  select * from sapas1.cus_actext;
+</pre>
+
 * Choose all lines of the command above
 * <code>Right click</code>, choose menu item <code>Copy Row (unquoted)</code>
 * Save the result to a text file, saved as <code>export_script.sql</code>
