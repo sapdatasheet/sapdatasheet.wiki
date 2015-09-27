@@ -3,6 +3,8 @@ The Best Run SAP run SAP Datasheet
 
 ## History
 
+* Start
+
  * 2014.04.01 www.sapdatasheet.org starts to work, with SAP ERP EhP 4
  * 2014.09.01 Google Webmaster Tools is used, to monitor search traffic
  * 2014.09.26 Google Analytics is used, to monitor visitors
