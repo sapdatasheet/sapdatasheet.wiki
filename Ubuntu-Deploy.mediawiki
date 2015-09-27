@@ -7,6 +7,9 @@ In the Local Instance of MySQL Workbench
 * Choose all the tables
 * Choose menu item <code>Send to SQL Editor</code> then choose <code>Create Statement</code>
 
+* Change the generated Script
+** Replace <code>CREATE TABLE</code> as <code>CREATE TABLE if not exists</code>
+
 In the remote MySQL Database instance
 * Execute the generated SQL statements
 
