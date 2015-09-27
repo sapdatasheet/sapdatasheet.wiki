@@ -3,8 +3,6 @@ The Best Run SAP run SAP Datasheet
 
 ## History
 
-* Milestone - 0
-
  * 2014.04.01 www.sapdatasheet.org starts to work, with SAP ERP EhP 4
  * 2014.09.01 Google Webmaster Tools is used, to monitor search traffic
  * 2014.09.26 Google Analytics is used, to monitor visitors
@@ -12,13 +10,13 @@ The Best Run SAP run SAP Datasheet
  * 2014.10.25 Cloud server upgrade - RAM from 1GB to 2GB
  * 2015.01.27 Could server upgrade - RAM from 2GB to 3GB, due to heavier load
 
-* Milestone - 1
+* Milestone - 0
 
  * 2015.02.01 Database Content Upgrade - from ERP EhP 3 to ERP EhP 7
  * 2015.02.08 Setting up the Google Adsense code - initial
  * 2015.02.13 Google Adsense activated, and get the 1st dollar
 
-* Milestone - 2
+* Milestone - 1
 
  * 2015.05.24 Cloud Server Upgrade - OS to Ubuntu LTS 14.04
  * 2015.05.31 Database content Upgrade: add CRM 7.0 EhP3 SR2
@@ -26,10 +24,14 @@ The Best Run SAP run SAP Datasheet
  * 2015.05.31 Database content Upgrade: add Solution Manager 7.1 SR1
  * Add I18N Support
 
+* Milestone - 2
+
+ * 2015.09.26 Add ABAP Type CUS0 - IMG
+
+
 ## Next Steps
 
  * Add object type
-  * SPRO
   * Menu
   * Class / Interface
   * Authorization Object
