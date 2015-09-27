@@ -46,6 +46,13 @@ from information_schema.TABLES
 where table_schema = 'abap'
 order by TABLE_NAME;
 </pre>
+sample result
+<pre>
+SELECT * INTO OUTFILE 'E:/MySQL-export/agr_1250.csv' 
+  FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n'
+  FROM abap.agr_1250;
+</pre>
+
 * Choose all result lines of the command above
 ** <code>Right click</code>, choose menu item <code>Copy Row (unquoted)</code>
 ** Past it to SQL window, and run them to get the exported CSV files
