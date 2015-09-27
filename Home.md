@@ -28,7 +28,7 @@ The Best Run SAP run SAP Datasheet
 
 * Milestone - 2
 
- * 2015.09.26 Add ABAP Type CUS0 - IMG
+ * 2015.09.27 Add ABAP Type CUS0 - IMG
 
 
 ## Next Steps
