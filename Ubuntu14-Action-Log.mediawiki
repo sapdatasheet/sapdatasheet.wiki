@@ -781,6 +781,10 @@ ScriptAlias /admin/awstats /usr/lib/cgi-bin/awstats.pl
 Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
 </pre>
 
+Test: Manually update statics 
+* <code>/usr/share/awstats/tools# ./update.sh</code>
+
+
 Test Result
 * <code>sudo service apache2 restart</code>
 * [http://ip-address/awstats]
