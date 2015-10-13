@@ -1306,4 +1306,5 @@ Remove Old Kernels when <code>/boot</code> is full
 
 = Plans for Next Release =
 
-* https://piwik.org/  Use Piwik for log analysis
+* https://piwik.org/  JavaScript based visitor analysis
+* http://www.w3perl.com/  log based analysis
