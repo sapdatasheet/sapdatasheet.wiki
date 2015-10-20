@@ -34,8 +34,11 @@ The Best Run SAP run SAP Datasheet
 ## Next Steps
 
  * Add object type
+  * Class / Interface - 0.16M - 164,178
+  * T100 Message - 1.4 M - where used list
+  * Search Help  - 0.5 M
+  * Area menu    -       - Part of IMG Node
   * Menu
-  * Class / Interface
   * Authorization Object
   * PFCG Roles
   * RZ10
