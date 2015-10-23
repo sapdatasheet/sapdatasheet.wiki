@@ -1,5 +1,3 @@
-All index pages
-* Add sequence number - easier to find
 
 CUS0
 * Hierarchy page - split into small hierarchies
