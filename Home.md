@@ -33,8 +33,10 @@ The Best Run SAP run SAP Datasheet
 
 ## Next Steps
 
- * Add object type
+ * To Be Published
   * Class / Interface - 0.16M - 164,178
+
+ * Add object type
   * T100 Message - 1.4 M - where used list
   * Search Help  - 0.5 M
   * Area menu    -       - Part of IMG Node
