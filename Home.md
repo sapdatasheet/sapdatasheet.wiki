@@ -36,8 +36,8 @@ The Best Run SAP run SAP Datasheet
  * To Be Published
   * Class / Interface - 0.16M - 164,178
   * T100 Message - 1.4 M - where used list
- * Add object type
   * Search Help  - 0.5 M
+ * Add object type
   * Authorization Object
   * PFCG Roles
   * RZ10
