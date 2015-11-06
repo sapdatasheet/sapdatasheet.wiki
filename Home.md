@@ -28,15 +28,13 @@ The Best Run SAP run SAP Datasheet
 
 * Milestone - 2
 
- * 2015.09.27 Add ABAP Type CUS0 - IMG
-
+ * 2015.09.27 Add ABAP Type IMG (CUS0)
+ * 2015.11.05 Add ABAP Type Class / Interface (CLAS/INTF)
+ * 2015.11.05 Add ABAP Type T100 Message (MSAG)
+ * 2015.11.05 Add ABAP Type Search Help (SHLP)
 
 ## Next Steps
 
- * To Be Published
-  * Class / Interface - 0.16M - 164,178
-  * T100 Message - 1.4 M - where used list
-  * Search Help  - 0.5 M
  * Add object type
   * Authorization Object
   * PFCG Roles
