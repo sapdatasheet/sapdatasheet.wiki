@@ -8,3 +8,4 @@
 * Function Module 
  * AKB_WHERE_USED_LIST 
  * RS_EU_CROSSREF
+ * CHVW_EXPLODE_ALL
