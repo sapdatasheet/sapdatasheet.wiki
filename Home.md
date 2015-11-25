@@ -49,6 +49,7 @@ The Best Run SAP run SAP Datasheet
   * BTE
   * IDoc
   * Switch
+  * BExQuery
  * Where Used List
   * Domain to Data Element - DDIC
   * Data Element to DB Table - DDIC
