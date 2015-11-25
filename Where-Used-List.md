@@ -1,6 +1,6 @@
 * Report
- * SAPRSEUT   Update Object Lists After Transport
  * SAPRSEUB  Generate Where-Used List (For All Programs)
+ * SAPRSEUT   Update Object Lists After Transport
  * SAPRSLOG  Refresh Navigation Indexes and Object Lists
 * Table D010TAB
 * Talbe D010INC
