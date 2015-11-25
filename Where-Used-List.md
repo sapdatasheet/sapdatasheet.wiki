@@ -4,6 +4,8 @@
  * SAPRSLOG  Refresh Navigation Indexes and Object Lists
 * Table D010TAB
 * Talbe D010INC
-* Function Module AKB_WHERE_USED_LIST
+* Function Module 
+ * AKB_WHERE_USED_LIST 
+ * RS_EU_CROSSREF
 
 
