@@ -359,6 +359,8 @@ sles11sap:db2as1 40>
 | Screens              ||      4,297 KB ||           -- ||           -- ||
 |-
 | abap/heap_area_total ||    4000000000 ||   8000000000 ||           -- ||
+|-
+| rdisp/PG_MAXFS       ||         32768 ||       262144 ||           -- ||
 |}
 
 == Create another user ==
