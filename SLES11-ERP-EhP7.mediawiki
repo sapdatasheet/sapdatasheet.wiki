@@ -343,6 +343,7 @@ sles11sap:db2as1 40>
 * [https://help.sap.com/saphelp_nwpi71/helpdata/en/46/c24a5fb8db0e5be10000000a1553f7/content.htm]
 
 == Instance Profile - Memory Settings ==
+
 {|
 | Parameter            ||        Old    ||     New 1    ||     New 2    ||
 |-
@@ -362,6 +363,29 @@ sles11sap:db2as1 40>
 |-
 | rdisp/PG_MAXFS       ||         32768 ||       262144 ||           -- ||
 |}
+
+
+== Additional Memory Settings ==
+
+{|
+| Parameter            ||  Standard Profile  || Current Value  ||     New Value ||
+|-
+| ztta/roll_extension  ||  4,000,000,000 (4 GB)  || 4,000,000,000 (4 GB)  || -- ||
+|-
+| ztta/max_memreq_MB   ||  2047  || 2047   || -- ||
+|-
+| abap/heap_area_total   ||  4,000,000,000 (4 GB)   || 8,000,000,000 (4 GB)  || -- ||
+|-
+| abap/heap_area_dia   ||  2,000,000,000 (2 GB)   ||  2,000,000,000 (2 GB)  || -- ||
+|-
+| abap/heap_area_nondia   ||  2,000,000,000 (2 GB)   ||   2,000,000,000 (2 GB)  || -- ||
+|-
+| em/initial_size_MB   ||  4097  || 4097   || -- ||
+|-
+| abap/shared_objects_size_MB  ||  82  || 82  || -- ||
+|}
+
+
 
 == Create another user ==
 
@@ -755,4 +779,3 @@ Install Path                       Level   Fix Pack   Special Install Number   I
 /db2/db2as1/db2_software         10.5.0.4        4                       1    Fri Oct 24 22:08:34 2014 PDT             0 
 /db2/db2sm1/db2_software         10.1.0.2        2                            Wed Nov 12 00:31:25 2014 PST             0 
 </pre>
-
