@@ -271,7 +271,10 @@ sles11sap:as1adm 53>
 ** to allow SAP GUI in host computer can access the instance from host
 
 <pre>
+ Secure FTP File Copy   - TCP- 127.0.0.1 -   22 - 10.0.2.15 -   22
  Enqueue Server Port 00 - TCP- 127.0.0.1 - 3200 - 10.0.2.15 - 3200
+ Enqueue Server Port 01 - TCP- 127.0.0.1 - 3201 - 10.0.2.15 - 3201
+ DB2                    - TCP- 127.0.0.1 - 5912 - 10.0.2.15 - 5912
 </pre>
 
 === SAP GUI Settings ===
