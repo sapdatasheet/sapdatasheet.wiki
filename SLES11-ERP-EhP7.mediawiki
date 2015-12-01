@@ -379,21 +379,21 @@ To avoid ST22 error
 {|
 | Parameter            ||  Standard Profile  || Current Value  ||     New Value ||
 |-
-| ztta/roll_extension  ||  4,000,000,000 (4 GB)  || 4,000,000,000 (4 GB)  || -- ||
+| ztta/roll_extension  ||  4,000,000,000 (4GB)  || 4,000,000,000 (4GB)  || -- ||
 |-
 | ztta/max_memreq_MB   ||  2047  || 2047   || -- ||
 |-
-| abap/heap_area_total   ||  4,000,000,000 (4 GB)   || 8,000,000,000 (4 GB)  || -- ||
+| abap/heap_area_total   ||  4,000,000,000 (4GB)   || 8,000,000,000 (4GB)  || -- ||
 |-
-| abap/heap_area_dia   ||  2,000,000,000 (2 GB)   ||  2,000,000,000 (2 GB)  || -- ||
+| abap/heap_area_dia   ||  2,000,000,000 (2GB)   ||  2,000,000,000 (2GB)  || -- ||
 |-
-| abap/heap_area_nondia   ||  2,000,000,000 (2 GB)   ||   2,000,000,000 (2 GB)  || -- ||
+| abap/heap_area_nondia   ||  2,000,000,000 (2GB)   ||   2,000,000,000 (2GB)  || -- ||
 |-
 | em/initial_size_MB   ||  4097  || 4097   || -- ||
 |-
 | abap/shared_objects_size_MB  ||  82  || 82  || -- ||
 |-
-| rdisp/PG_MAXFS  ||  --  || --  || -- ||
+| rdisp/PG_MAXFS  ||  32,768  || 262,144 || -- ||
 |}
 
 
