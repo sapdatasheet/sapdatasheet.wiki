@@ -393,11 +393,10 @@ To avoid ST22 error
 |-
 | abap/shared_objects_size_MB  ||  82  || 82  || -- ||
 |-
-| rdisp/PG_MAXFS  ||  32,768  || 262,144 || -- ||
-|}
-
-
-
+| rdisp/PG_SHM    ||  16,384 (128MB) ||  16,384 (128MB) || 131072 (1GB) ||
+|-
+| rdisp/PG_MAXFS  ||  32,768 (256MB) || 262,144 (2GB) || 26214400 (200GB) ||
+|} 
 
 
 == Create another user ==
