@@ -367,6 +367,8 @@ sles11sap:db2as1 40>
 
 == Additional Memory Settings ==
 
+To avoid TSV_LIN_ALLOC_FAILED error in ST22.
+
 {|
 | Parameter            ||  Standard Profile  || Current Value  ||     New Value ||
 |-
