@@ -376,6 +376,10 @@ To avoid ST22 error
 ** http://wiki.scn.sap.com/wiki/display/ABAP/MEMORY_NO_MORE_PAGING
 ** https://scn.sap.com/thread/1523433
 
+Note
+* The settings bellow need the VM has at least 10GB RAM assigned
+** It may have at most 1 Big background job
+
 {|
 | Parameter            ||  Standard Profile  || Current Value  ||     New Value ||
 |-
@@ -383,11 +387,11 @@ To avoid ST22 error
 |-
 | ztta/max_memreq_MB   ||  2047  || 2047   || -- ||
 |-
-| abap/heap_area_total   ||  4,000,000,000 (4GB)   || 8,000,000,000 (4GB)  || -- ||
+| abap/heap_area_total   ||  4,000,000,000 (4GB)   || 8,000,000,000 (8GB)  || -- ||
 |-
 | abap/heap_area_dia   ||  2,000,000,000 (2GB)   ||  2,000,000,000 (2GB)  || -- ||
 |-
-| abap/heap_area_nondia   ||  2,000,000,000 (2GB)   ||   2,000,000,000 (2GB)  || -- ||
+| abap/heap_area_nondia   ||  2,000,000,000 (2GB)   ||   2,000,000,000 (2GB)  || 6000000000 (6GB) ||
 |-
 | em/initial_size_MB   ||  4097  || 4097   || -- ||
 |-
