@@ -367,7 +367,11 @@ sles11sap:db2as1 40>
 
 == Additional Memory Settings ==
 
-To avoid TSV_LIN_ALLOC_FAILED error in ST22.
+To avoid ST22 error
+* TSV_LIN_ALLOC_FAILED
+* MEMORY_NO_MORE_PAGING 
+** http://wiki.scn.sap.com/wiki/display/ABAP/MEMORY_NO_MORE_PAGING
+** https://scn.sap.com/thread/1523433
 
 {|
 | Parameter            ||  Standard Profile  || Current Value  ||     New Value ||
@@ -385,7 +389,11 @@ To avoid TSV_LIN_ALLOC_FAILED error in ST22.
 | em/initial_size_MB   ||  4097  || 4097   || -- ||
 |-
 | abap/shared_objects_size_MB  ||  82  || 82  || -- ||
+|-
+| rdisp/PG_MAXFS  ||  --  || --  || -- ||
 |}
+
+
 
 
 
