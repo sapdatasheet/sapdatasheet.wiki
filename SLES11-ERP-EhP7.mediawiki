@@ -375,6 +375,8 @@ To avoid ST22 error
 * MEMORY_NO_MORE_PAGING 
 ** http://wiki.scn.sap.com/wiki/display/ABAP/MEMORY_NO_MORE_PAGING
 ** https://scn.sap.com/thread/1523433
+To avoid background job error:
+* http://sap-consalt.ru/vanilla/discussion/383/note-16244-setting-nametab-buffer-sizes/p1
 
 Note
 * The settings bellow need the VM has at least 10GB RAM assigned
@@ -400,6 +402,10 @@ Note
 | rdisp/PG_SHM    ||  16,384 (128MB) ||  16,384 (128MB) || 131072 (1GB) ||
 |-
 | rdisp/PG_MAXFS  ||  32,768 (256MB) || 262,144 (2GB) || 26214400 (200GB) ||
+|-
+| rsdb/ntab/entrycount  || 156305 (156 MB)  || 170785 (170 MB)  ||  ||
+|-
+| rsdb/ntab/ftabsize  ||  156305 (156 MB) || 170785 (170 MB) ||  ||
 |} 
 
 
