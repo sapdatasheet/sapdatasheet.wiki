@@ -406,8 +406,11 @@ Note
 | rsdb/ntab/entrycount  || 156305 (156 MB)  || 170785 (170 MB)  ||  ||
 |-
 | rsdb/ntab/ftabsize  ||  156305 (156 MB) || 170785 (170 MB) ||  ||
+|-
+| zcsa/table_buffer_area ||  800283689  (763 MB) || 874418176 (833 MB) ||  ||
 |} 
 
+ 
 
 == Create another user ==
 
