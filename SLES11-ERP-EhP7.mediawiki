@@ -405,7 +405,7 @@ Note
 |-
 | rsdb/ntab/entrycount  || 156,305  || 170,785   || 683,140 (4 times) ||
 |-
-| rsdb/ntab/ftabsize  ||  156305 (156 MB) || 170785 (170 MB) || 683,140 (4 times) ||
+| rsdb/ntab/ftabsize  ||  156305 (156MB) || 170785 (170MB) || 683,140 (4 times) ||
 |-
 | zcsa/table_buffer_area ||  800283689  (763MB) || 874418176 (833MB) || 1748836352 (1666MB) ||
 |} 
