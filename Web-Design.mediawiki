@@ -33,9 +33,9 @@
    * \hana\schema                  -- ...
  * \download
    * \download\abap-table-comp     -- Download ABAP table component
- * \report                         -- Report
-   * \report\abap-tran             -- Interactive report for transactions
-   * \report\abap-tabl             -- Interactive report for tables
+ * \wul                            -- Where-Used-List
+   * \abap\doma\mandt.html         -- WUL for one Domain
+   * \abap\dtel\bukrs.html         -- WUL for one Data Element
  * \include
    * \include\global.jsp           -- Data sheet - Global variables
    * \include\header.jsp           -- Data sheet - Header
