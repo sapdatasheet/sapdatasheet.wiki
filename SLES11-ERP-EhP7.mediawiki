@@ -324,7 +324,7 @@ sles11sap:db2as1 40>
 {|
 | Parameter         || Old || New || New 2 || New 3 ||
 |-
-| Dialog            ||  10 ||  30 ||    40 ||     8 ||
+| Dialog            ||  10 ||  30 ||    40 ||    10 ||
 |-
 | Reserved DIA WPs  ||   0 ||  -- ||    -- ||    -- ||
 |-
@@ -334,13 +334,13 @@ sles11sap:db2as1 40>
 |-
 | Enqueue           ||   0 ||  -- ||    -- ||    -- ||
 |-
-| Background        ||   3 ||  20 ||    -- ||    10 ||
+| Background        ||   3 ||  20 ||    -- ||    20 ||
 |-
 | Spool             ||   1 ||  -- ||    -- ||     1 ||
 |-
-| Config'able WPs   ||  24 ||  -- ||    -- ||    65 ||
+| Config'able WPs   ||  24 ||  -- ||    -- ||    45 ||
 |-
-| Max. No. WPs      ||  26 ||  -- ||    -- ||    80 ||
+| Max. No. WPs      ||  26 ||  -- ||    -- ||    47 ||
 |}
 
 * [https://help.sap.com/saphelp_nwpi71/helpdata/en/46/c24a5fb8db0e5be10000000a1553f7/content.htm]
