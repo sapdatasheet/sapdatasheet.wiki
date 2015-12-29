@@ -397,7 +397,7 @@ Note
 |-
 | em/initial_size_MB   ||  4097  || 4097   || -- ||
 |-
-| abap/shared_objects_size_MB  ||  82  || 82  || -- ||
+| abap/shared_objects_size_MB  ||  82  || 82  || 2048 (2GB) ||
 |-
 | rdisp/PG_SHM    ||  16,384 (128MB) ||  16,384 (128MB) || 131072 (1GB) ||
 |-
