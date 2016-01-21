@@ -22,12 +22,11 @@ Do not use the following packages
 
 * Reference: [https://help.ubuntu.com/14.04/serverguide/mysql.html]
 
+=== MySQL Installation ===
+
 * <code>sudo apt-get install mysql-server</code>
 * <code>sudo apt-get install mysqltuner</code>
 * <code>mysqltuner</code>
-
-=== MySQL Version ===
-
 * <code>mysql --version</code>
 
 Command log
