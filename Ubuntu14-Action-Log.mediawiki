@@ -2,125 +2,6 @@ Ubuntu Server Guide [https://help.ubuntu.com/14.04/serverguide/index.html]
 
 = Hardware =
 
-Max available:
-* CPU / RAM
-{|
-! CPU 
-! RAM
-|-
-| 1 ||  256M
-|-
-| 1 || 512M
-|-
-| 1 || 768M
-|-
-| 1 || 1G 
-|-
-| 2 || 1G  
-|-
-| 2 || 2G  
-|-
-| 2 || 3G 
-|-
-| 2 || 4G 
-|-
-| 4 || 2G 
-|-
-| 4 || 3G
-|-
-| 4 || 4G
-|-
-| 4 || 8G
-|-
-| 6 || 4G
-|-
-| 6 || 6G
-|-
-| 6 || 8G
-|-
-| 6 || 12G
-|}
-
-* Disk: 
-
-{|
-! Type
-! Size
-! Type
-! Type
-|-
-| SATA || 10 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 20 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 30 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 40 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 50 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 60 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 70 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 80 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 90 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 100 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 110 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 120 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 130 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 140 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 150 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 160 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 170 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 180 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 190 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 200 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 250 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 300 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 350 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 400 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 450 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 500 G || SSD Auto-Tiered || SAS
-|-
-| SATA || 600 G || SSD Auto-Tiered
-|-
-| SATA || 700 G || SSD Auto-Tiered
-|-
-| SATA || 800 G || SSD Auto-Tiered
-|-
-| SATA || 900 G || SSD Auto-Tiered
-|-
-| SATA || 1,000 G || SSD Auto-Tiered
-|-
-| SATA || 1,250 G
-|-
-| SATA || 1,500 G
-|-
-| SATA || 1,750 G
-|-
-| SATA || 2,000 G
-|}
-
-
 = Installation =
 
 == Exclude List ==
@@ -135,10 +16,15 @@ Do not use the following packages
 == Update Packages ==
 
 * <code>sudo apt-get update</code>
+* <code>sudo apt-get upgrade</code>
 
 == MySQL ==
 
 * Reference: [https://help.ubuntu.com/14.04/serverguide/mysql.html]
+
+* <code>sudo apt-get install mysql-server</code>
+* <code>sudo apt-get install mysqltuner</code>
+* <code>mysqltuner</code>
 
 === MySQL Version ===
 
@@ -147,11 +33,14 @@ Do not use the following packages
 Command log
 
 <pre>
-root@Ubuntu14:~# mysql --version
-mysql  Ver 14.14 Distrib 5.5.38, for debian-linux-gnu (x86_64) using readline 6.3                                      </pre>
+# mysql --version
+mysql  Ver 14.14 Distrib 5.5.46, for debian-linux-gnu (x86_64) using readline 6.3
+</pre>
 
 
 === Set password for <code>root</code> ===
+
+If we do not have the password for root user, run the following command
 
 * <code>sudo dpkg-reconfigure mysql-server-5.5</code>
 ** In pop-up window, input the new password
@@ -160,42 +49,18 @@ mysql  Ver 14.14 Distrib 5.5.38, for debian-linux-gnu (x86_64) using readline 6.
 Command log
 
 <pre>
-root@Ubuntu14:~# sudo dpkg-reconfigure mysql-server-5.5
-mysql stop/waiting
-150517 15:04:13 [Warning] Using unique option prefix myisam-recover instead of 
-myisam-recover-options is deprecated and will be removed in a future release. 
-Please use the full name instead.
-150517 15:04:13 [Note] Plugin 'FEDERATED' is disabled.
-...
-150517 15:04:14 [Warning] 'proxies_priv' entry '@ root@df-new-template-1006-064653' 
-ignored in --skip-name-resolve mode.
-150517 15:04:14  InnoDB: Starting shutdown...
-150517 15:04:14  InnoDB: Shutdown completed; log sequence number 1595916
-mysql start/running, process 1952
-root@Ubuntu14:~#
-root@Ubuntu14:~# mysql --user=root --password=password
-Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 37
-Server version: 5.5.38-0ubuntu0.14.04.1 (Ubuntu)
-
-Copyright (c) 2000, 2014, Oracle and/or its affiliates. All rights reserved.
-
-Oracle is a registered trademark of Oracle Corporation and/or its
-affiliates. Other names may be trademarks of their respective
-owners.
-
-Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
-
+# mysql --user=root --password=password
+mysql>
 mysql> select host, user, password from mysql.user;
-+-----------------------------+------------------+----------------+
-| host                        | user             | password       |
-+-----------------------------+------------------+----------------+
-| localhost                   | root             | *6954913C71... |
-| df-new-template-1006-064653 | root             | *6954913C71... |
-| 127.0.0.1                   | root             | *6954913C71... |
-| ::1                         | root             | *6954913C71... |
-| localhost                   | debian-sys-maint | *06D3DD31AB... |
-+-----------------------------+------------------+----------------+
++-----------+------------------+-----------------------+
+| host      | user             | password              |
++-----------+------------------+-----------------------+
+| localhost | root             | *6BB4837EB74329105EE  |
+| xxxxxxxxx | root             | *6BB4837EB74329105EE  |
+| 127.0.0.1 | root             | *6BB4837EB74329105EE  |
+| ::1       | root             | *6BB4837EB74329105EE  |
+| localhost | debian-sys-maint | *CB6EE85251A0C94B571  |
++-----------+------------------+-----------------------+
 5 rows in set (0.00 sec)
 </pre>
 
