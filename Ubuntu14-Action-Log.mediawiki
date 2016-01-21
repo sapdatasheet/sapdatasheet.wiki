@@ -29,8 +29,14 @@ Do not use the following packages
 * <code>mysqltuner</code>
 * <code>mysql --version</code>
 
-Command log
+Disable mysql <code>bind-address</code>
+* Edit file <code>/etc/mysql/my.cnf</code>
+<pre>
+#bind-address		= 127.0.0.1
+</pre>
 
+
+Command log
 <pre>
 # mysql --version
 mysql  Ver 14.14 Distrib 5.5.46, for debian-linux-gnu (x86_64) using readline 6.3
