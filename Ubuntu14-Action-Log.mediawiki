@@ -35,6 +35,8 @@ Disable mysql <code>bind-address</code>
 #bind-address		= 127.0.0.1
 </pre>
 
+Restart MySQL
+* <code>sudo service mysql restart</code>
 
 Command log
 <pre>
