@@ -255,7 +255,8 @@ Zend Engine v2.6.0, Copyright (c) 1998-2015 Zend Technologies
 Installation 
 * <code>sudo apt-get install phpmyadmin</code>
 Configuration
-* Edit the file <code>\etc\phpmyadmin\apache.conf</code>
+* Edit the file <code>\etc\phpmyadmin\apache.conf</code> We do not need to edit this file
+
 Test Result
 * [http://ip-address/phpmyadmin/]
 
