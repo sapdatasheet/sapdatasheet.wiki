@@ -291,7 +291,7 @@ In the remote MySQL Database instance
 
 Before the data uploading process, make sure the table columns created in server side is using collate </code>utf8_bin</code>.
 
-* Use the following script to generate the table column collation change commands
+* Use the following script to generate the table column collation change commands in Production Server
 
 <pre>
 SELECT CONCAT( 
@@ -307,8 +307,12 @@ SELECT CONCAT(
   order by TABLE_NAME, COLUMN_NAME;
 </pre>
 
-* Run the generated SQL commands before triggering the data transfer process
+* The script above should return an empty result set.
+* In case not empty, run the generated SQL commands before triggering the data transfer process
 
+== Create Table Indexes ==
+
+Run the source code file <code>abap_indexes.sql</code>, to generate the indexes.
 
 == Upload Data ==
 
@@ -358,4 +362,3 @@ Check every table, to verify the record count is correct.
 * Upload the www-root to the production server
 
 Done.
-
