@@ -134,13 +134,6 @@ grant select on *.* to 'readuser'@'127.0.0.1' with grant option;
 flush privileges;
 </pre>
 
-<pre>
-Time      Action     Message    Duration / Fetch
-23:55:54  CREATE USER 'readuser'@'localhost' IDENTIFIED BY 'password'        0 row(s) affected    0.094 sec
-23:55:54  grant select on *.* to 'readuser'@'localhost' with grant option    0 row(s) affected    0.078 sec
-23:55:54  flush privileges                                                   0 row(s) affected    0.094 sec
-</pre>
-
 
 == Apache ==
 
