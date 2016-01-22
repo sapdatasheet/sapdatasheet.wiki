@@ -283,6 +283,10 @@ Command History
 # locate mcrypt.ini
 /etc/php5/mods-available/mcrypt.ini
 
+# locate mcrypt.so
+/usr/lib/libmcrypt.so.4
+/usr/lib/libmcrypt.so.4.4.8
+/usr/lib/php5/20121212/mcrypt.so
 </pre>
 
 == Munin ==
@@ -291,78 +295,16 @@ Command History
 
 Installation 
 * <code>sudo apt-get install munin</code>
-* <code>root@Ubuntu14:/var/cache/munin# chmod -R 777 www/</code>
+* <code>/var/cache/munin# chmod -R 777 www/</code>
+
 Configuration
 * Edit the file <code>\etc\munin\apache.conf</code>
+
 Test Result
 * <code>sudo service munin-node restart</code>
 * <code>sudo service apache2 restart</code>
 * [http://ip-address/munin/]
 
-Command History
-<pre>
-root@Ubuntu14:~#
-root@Ubuntu14:~# sudo apt-get install munin
-Reading package lists... Done
-Building dependency tree
-Reading state information... Done
-The following extra packages will be installed:
-  fonts-dejavu fonts-dejavu-extra libdate-manip-perl libdbi1
-  libfile-copy-recursive-perl libio-multiplex-perl libio-socket-inet6-perl
-  liblist-moreutils-perl liblog-log4perl-perl libnet-cidr-perl
-  libnet-server-perl libnet-snmp-perl librrd4 librrds-perl libsocket6-perl
-  liburi-perl munin-common munin-doc munin-node munin-plugins-core
-  munin-plugins-extra rrdtool ttf-dejavu ttf-dejavu-core ttf-dejavu-extra
-Suggested packages:
-  libdbd-csv-perl libxml-dom-perl liblog-dispatch-perl libipc-shareable-perl
-  libio-socket-ssl-perl libnet-ssleay-perl libcrypt-des-perl
-  libdigest-hmac-perl libwww-perl libapache2-mod-fcgid libcgi-fast-perl
-  munin-plugins-java liblwp-useragent-determined-perl libnet-irc-perl
-  smartmontools acpi lm-sensors ruby libdbd-pg-perl libcache-cache-perl
-  libcrypt-ssleay-perl libtext-csv-xs-perl libxml-simple-perl logtail
-  libnet-netmask-perl libnet-telnet-perl libxml-parser-perl conntrack
-The following NEW packages will be installed:
-  fonts-dejavu fonts-dejavu-extra libdate-manip-perl libdbi1
-  libfile-copy-recursive-perl libio-multiplex-perl libio-socket-inet6-perl
-  liblist-moreutils-perl liblog-log4perl-perl libnet-cidr-perl
-  libnet-server-perl libnet-snmp-perl librrd4 librrds-perl libsocket6-perl
-  liburi-perl munin munin-common munin-doc munin-node munin-plugins-core
-  munin-plugins-extra rrdtool ttf-dejavu ttf-dejavu-core ttf-dejavu-extra
-0 upgraded, 26 newly installed, 0 to remove and 177 not upgraded.
-Need to get 4,696 kB of archives.
-After this operation, 25.1 MB of additional disk space will be used.
-Do you want to continue? [Y/n] Y
-Get:1 http://us.archive.ubuntu.com/ubuntu/ trusty/main fonts-dejavu-extra all 2.34-1ubuntu1 [1,736 kB]
-Get:2 http://us.archive.ubuntu.com/ubuntu/ trusty/main fonts-dejavu all 2.34-1ubuntu1 [3,114 B]
-...
-Setting up munin-common (2.0.19-3) ...
-Setting up munin (2.0.19-3) ...
-Adding system user `munin' (UID 107) ...
-Adding new group `munin' (GID 115) ...
-Adding new user `munin' (UID 107) with group `munin' ...
-Not creating home directory `/var/lib/munin'.
-apache2_invoke: Enable configuration munin.conf
- * Reloading web server apache2                                                                                        *
-munin stop/waiting
-Setting up munin-doc (2.0.19-3) ...
-Setting up munin-plugins-core (2.0.19-3) ...
-Setting up munin-node (2.0.19-3) ...
-Initializing plugins..done.
-Restarting munin-node..munin-node start/running, process 7967
-Setting up munin-plugins-extra (2.0.19-3) ...
-Processing triggers for libc-bin (2.19-0ubuntu6.3) ...
-Processing triggers for ureadahead (0.100.0-16) ...
-root@Ubuntu14:~#
-root@Ubuntu14:~# sudo service munin-node restart
-munin-node stop/waiting
-munin-node start/running, process 8246
-root@Ubuntu14:~#
-root@Ubuntu14:~# sudo service apache2 restart
- * Restarting web server apache2                                                                                      AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 166.63.125.80. Set the 'ServerName' directive globally to suppress this message
-root@Ubuntu14:~#
-root@Ubuntu14:/var/cache/munin# chmod -R 777 www/
-root@Ubuntu14:/var/cache/munin# 
-</pre>
 
 == AWStats ==
 
