@@ -199,8 +199,7 @@ Configuration
 
 Application-specific log file information (to override the defaults) are kept at
 ** <code>/etc/logrotate.d/</code>
-* Edit file <code>/etc/logrotate.d/apache2</code>
-* Add the section
+* Edit file <code>/etc/logrotate.d/apache2</code>, for the permission
 <pre>
 create 777 root adm
 </pre>
@@ -216,63 +215,19 @@ Check Apache2 log file Location
 ** [http://www.dev-metal.com/install-setup-php-5-6-ubuntu-14-04-lts/]
 
 === PHP Installation ===
-* <code>php5 -v</code>
 * <code>sudo apt-get install php5 libapache2-mod-php5</code>
 * <code>sudo apt-get install php5-cli</code>
 * <code>sudo apt-get install php5-cgi</code>
 * <code>sudo apt-get install php5-mysql</code>
+* <code>php5 -v</code>
 
 Command History
 <pre>
-root@Ubuntu14:~#
-root@Ubuntu14:~# php5 -v
-PHP 5.5.9-1ubuntu4.4 (cli) (built: Sep  4 2014 06:56:34)
+# php5 -v
+PHP 5.5.9-1ubuntu4.14 (cli) (built: Oct 28 2015 01:34:46)
 Copyright (c) 1997-2014 The PHP Group
 Zend Engine v2.5.0, Copyright (c) 1998-2014 Zend Technologies
     with Zend OPcache v7.0.3, Copyright (c) 1999-2014, by Zend Technologies
-root@Ubuntu14:~#
-root@Ubuntu14:~# sudo apt-get install php5 libapache2-mod-php5
-Reading package lists... Done
-Building dependency tree
-Reading state information... Done
-The following extra packages will be installed:
-  php5-cli php5-common php5-gd php5-mysql php5-readline php5-xmlrpc
-The following packages will be upgraded:
-  libapache2-mod-php5 php5 php5-cli php5-common php5-gd php5-mysql
-  php5-readline php5-xmlrpc
-8 upgraded, 0 newly installed, 0 to remove and 166 not upgraded.
-Need to get 4,952 kB of archives.
-After this operation, 4,096 B of additional disk space will be used.
-Do you want to continue? [Y/n] Y
-Get:1 http://us.archive.ubuntu.com/ubuntu/ trusty-updates/main php5-mysql amd64        5.5.9+dfsg-1ubuntu4.9 [63.2 kB]
-...
-php5_invoke gd: already enabled for apache2 SAPI
-Setting up php5 (5.5.9+dfsg-1ubuntu4.9) ...
-Processing triggers for libapache2-mod-php5 (5.5.9+dfsg-1ubuntu4.9) ...
-root@Ubuntu14:~#
-root@Ubuntu14:~# sudo apt-get install php5-cli
-php5-cli is already the newest version.
-0 upgraded, 0 newly installed, 0 to remove and 166 not upgraded.
-root@Ubuntu14:~#
-root@Ubuntu14:~# sudo apt-get install php5-cgi
-The following NEW packages will be installed:
-  php5-cgi
-0 upgraded, 1 newly installed, 0 to remove and 166 not upgraded.
-Need to get 4,280 kB of archives.
-Setting up php5-cgi (5.5.9+dfsg-1ubuntu4.9) ...
-...
-php5_invoke: Enable module memcache for cgi SAPI
-root@Ubuntu14:~#
-root@Ubuntu14:~# sudo apt-get install php5-mysql
-php5-mysql is already the newest version.
-0 upgraded, 0 newly installed, 0 to remove and 166 not upgraded.
-root@Ubuntu14:~#
-root@Ubuntu14:~# php5 -v
-PHP 5.5.9-1ubuntu4.9 (cli) (built: Apr 17 2015 11:44:57)
-Copyright (c) 1997-2014 The PHP Group
-Zend Engine v2.5.0, Copyright (c) 1998-2014 Zend Technologies
-    with Zend OPcache v7.0.3, Copyright (c) 1999-2014, by Zend Technologies
-root@Ubuntu14:~#
 </pre>
 
 === PHP Upgrade ===
