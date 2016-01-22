@@ -195,7 +195,8 @@ This may be freely redistributed under the terms of the GNU Public License
 
 Configuration
 * Configurations and default options for the logrotate utility are present in
-** <code>/etc/logrotate.conf</code>
+** <code>/etc/logrotate.conf</code> For us, no change in this file needed
+
 Application-specific log file information (to override the defaults) are kept at
 ** <code>/etc/logrotate.d/</code>
 * Edit file <code>/etc/logrotate.d/apache2</code>
