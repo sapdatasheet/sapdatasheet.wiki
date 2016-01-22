@@ -187,6 +187,12 @@ Install
 * <code>sudo apt-get install logrotate</code>
 * <code>logrotate -v</code>
 
+<pre>
+# logrotate -v
+logrotate 3.8.7 - Copyright (C) 1995-2001 Red Hat, Inc.
+This may be freely redistributed under the terms of the GNU Public License
+</pre>
+
 Configuration
 * Configurations and default options for the logrotate utility are present in
 ** <code>/etc/logrotate.conf</code>
