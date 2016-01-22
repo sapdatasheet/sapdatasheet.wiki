@@ -169,30 +169,6 @@ Server built:   Oct 14 2015 14:20:21
 ** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
 ** Open the browser and test your domain
 
-Command History
-<pre>
-root@Ubuntu14:/etc/apache2/sites-enabled# ls
-000-default.conf
-root@Ubuntu14:/etc/apache2/sites-enabled# ls
-www.sapdatasheet.com  www.sapdatasheet.org
-
-root@Ubuntu14:/etc/apache2/sites-enabled# sudo a2ensite www.sapdatasheet.org
-Enabling site www.sapdatasheet.org.
-To activate the new configuration, you need to run:
-  service apache2 reload
-root@Ubuntu14:/etc/apache2/sites-enabled# sudo a2ensite www.sapdatasheet.com
-Enabling site www.sapdatasheet.com.
-To activate the new configuration, you need to run:
-  service apache2 reload
-root@Ubuntu14:/etc/apache2/sites-enabled# sudo service apache2 reload
- * Reloading web server apache2
-root@Ubuntu14:/etc/apache2/sites-enabled# sudo service apache2 restart
- * Restarting web server apache2
-   AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 166.63.125.80. Set the 'ServerName' directive globally to suppress this message
-
-root@Ubuntu14:/etc/apache2/sites-enabled#
-</pre>
-
 === Server Info & Status ===
 
 * Add link in <code>/etc/apache2/mods-enabled</code>
