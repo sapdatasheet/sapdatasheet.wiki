@@ -250,60 +250,40 @@ Zend Engine v2.6.0, Copyright (c) 1998-2015 Zend Technologies
 
 == phpMyAdmin ==
 
-* Reference [https://help.ubuntu.com/14.04/serverguide/phpmyadmin.html]
+Reference [https://help.ubuntu.com/14.04/serverguide/phpmyadmin.html]
 
 Installation 
 * <code>sudo apt-get install phpmyadmin</code>
-Configuration
-* Edit the file <code>\etc\phpmyadmin\apache.conf</code> We do not need to edit this file
+* Configuration file <code>\etc\phpmyadmin\apache.conf</code> We do not need to edit this file
 
 Test Result
 * [http://ip-address/phpmyadmin/]
 
-Open Issue
+=== PHP mcrypt extension ===
+
+Reference [http://askubuntu.com/questions/460837/mcrypt-extension-is-missing-in-14-04-server-for-mysql]
+
+Issue reported by phpmyadmin
 * The mcrypt extension is missing. Please check your PHP configuration.
 
-Command Log:
+Step to fix it:
+* <code>sudo apt-get install php5-mcrypt</code>
+* <code>sudo updatedb </code>
+* <code>locate mcrypt.ini</code>
+* <code>locate mcrypt.so</code>
+* Edit the file <code>mcrypt.ini</code>
 <pre>
-root@Ubuntu14:~# sudo apt-get install phpmyadmin
-Reading package lists... Done
-Building dependency tree
-Reading state information... Done
-The following extra packages will be installed:
-  dbconfig-common javascript-common libjs-codemirror libjs-jquery
-  libjs-jquery-cookie libjs-jquery-event-drag libjs-jquery-metadata
-  libjs-jquery-mousewheel libjs-jquery-tablesorter libjs-jquery-ui
-  libjs-underscore php-gettext
-Suggested packages:
-  libjs-jquery-ui-docs
-The following NEW packages will be installed:
-  dbconfig-common javascript-common libjs-codemirror libjs-jquery
-  libjs-jquery-cookie libjs-jquery-event-drag libjs-jquery-metadata
-  libjs-jquery-mousewheel libjs-jquery-tablesorter libjs-jquery-ui
-  libjs-underscore php-gettext phpmyadmin
-0 upgraded, 13 newly installed, 0 to remove and 177 not upgraded.
-Need to get 5,603 kB of archives.
-After this operation, 28.4 MB of additional disk space will be used.
-Do you want to continue? [Y/n] Y
-Get:1 http://us.archive.ubuntu.com/ubuntu/ trusty/main dbconfig-common all 1.8.47+nmu1 [468 kB]
-Get:2 http://us.archive.ubuntu.com/ubuntu/ trusty/main javascript-common all 11 [6,066 B]
-...
-Creating config file /etc/dbconfig-common/config with new version
-Setting up javascript-common (11) ...
-apache2_invoke: Enable configuration javascript-common
- * Reloading web server apache2                                                                                        *
-Setting up libjs-jquery (1.7.2+dfsg-2ubuntu1) ...
-Setting up libjs-jquery-cookie (8-2) ...
-...
-creating database phpmyadmin: success.
-verifying database phpmyadmin exists: success.
-populating database via sql...  done.
-dbconfig-common: flushing administrative password
-apache2_invoke: Enable configuration phpmyadmin
- * Reloading web server apache2                                                                                        *
-root@Ubuntu14:~#
+extension=/usr/lib/php5/20121212/mcrypt.so
 </pre>
+* <code>php5enmod mcrypt</code>
+* <code>service apache2 restart</code>
 
+Command History
+<pre>
+# locate mcrypt.ini
+/etc/php5/mods-available/mcrypt.ini
+
+</pre>
 
 == Munin ==
 
