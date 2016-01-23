@@ -396,11 +396,5 @@ Check every table, to verify the record count is correct.
 = Deploy or Re-deploy the Web Site Content =
 
 * Run the following commands
-** deploy.cmd
-** bufferfile-clean.cmd
-** bufferfile-generate.cmd
-* Test the XML files in sitemap folder
-** C:\Data\Business\SAPDatasheet\Runtime\www-root\sitemap
+** steps.cmd
 * Upload the www-root to the production server
-
-Done.
