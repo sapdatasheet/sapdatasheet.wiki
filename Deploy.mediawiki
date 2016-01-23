@@ -373,10 +373,18 @@ SELECT * INTO OUTFILE 'E:/MySQL-export/abap/agr_1250.csv'
 ** Past it to SQL window, and run them to get the exported CSV files
 * Zip the files and Upload to Server
 * Import the files via Commands
+
 <pre>
 select CONCAT('mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\\""  --fields-terminated-by=,  abap ', table_name, '.csv') 
   from information_schema.TABLES
   where TABLE_SCHEMA = 'abap'
+  order by TABLE_NAME;
+</pre>
+
+<pre>
+select CONCAT('mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\\""  --fields-terminated-by=,  abap ', table_name, '.csv') 
+  from information_schema.TABLES
+  where TABLE_SCHEMA = 'abapanalytics'
   order by TABLE_NAME;
 </pre>
 
