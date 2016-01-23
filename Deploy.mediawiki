@@ -277,6 +277,9 @@ mysqlimport --local --delete --user=root --password=123456
 = Upload Database to MySQL = 
 == Create Tables ==
 
+Overview
+* Do the same for schema <code>abap</code> & <code>abapanalytics</code>.
+
 In the Local Instance of MySQL Workbench
 * Choose all the tables
 * Choose menu item <code>Send to SQL Editor</code> then choose <code>Create Statement</code>
@@ -307,6 +310,20 @@ SELECT CONCAT(
   order by TABLE_NAME, COLUMN_NAME;
 </pre>
 
+<pre>
+SELECT CONCAT( 
+     'ALTER TABLE `', TABLE_SCHEMA, '`.`', TABLE_NAME,
+     '` CHANGE `', COLUMN_NAME, '` `', COLUMN_NAME, '` ',
+     COLUMN_TYPE, ' CHARACTER SET ', CHARACTER_SET_NAME,
+     ' COLLATE utf8_bin;'
+   )
+  FROM information_schema.COLUMNS
+  where TABLE_SCHEMA   = 'abapanalytics'
+    and COLLATION_NAME = 'utf8_general_ci'
+    and COLUMN_KEY = 'PRI'
+  order by TABLE_NAME, COLUMN_NAME;
+</pre>
+
 * The script above should return an empty result set.
 * In case not empty, run the generated SQL commands before triggering the data transfer process
 
@@ -316,10 +333,13 @@ Run the source code file <code>abap_indexes.sql</code>, to generate the indexes.
 
 == Upload Data ==
 
+Overview
+* Do the same for schema <code>abap</code> & <code>abapanalytics</code>.
+
 * In MysQL Workbench, run the following SQL statement
 <pre>
 select CONCAT(
-  'SELECT * INTO OUTFILE \'E:/MySQL-export/', table_name, 
+  'SELECT * INTO OUTFILE \'E:/MySQL-export/abap/', table_name, 
   '.csv\' FIELDS TERMINATED BY \',\' OPTIONALLY ENCLOSED BY \'"\' LINES TERMINATED BY \'\\n\' FROM abap.', table_name,
   ';'
   )
@@ -327,9 +347,23 @@ from information_schema.TABLES
 where table_schema = 'abap'
 order by TABLE_NAME;
 </pre>
+
+<pre>
+select CONCAT(
+  'SELECT * INTO OUTFILE \'E:/MySQL-export/abapanalytics/', table_name, 
+  '.csv\' FIELDS TERMINATED BY \',\' OPTIONALLY ENCLOSED BY \'"\' LINES TERMINATED BY \'\\n\' 
+  FROM abapanalytics.', table_name,
+  ';'
+  )
+from information_schema.TABLES
+where table_schema = 'abapanalytics'
+order by TABLE_NAME;
+</pre>
+
+
 sample result
 <pre>
-SELECT * INTO OUTFILE 'E:/MySQL-export/agr_1250.csv' 
+SELECT * INTO OUTFILE 'E:/MySQL-export/abap/agr_1250.csv' 
   FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n'
   FROM abap.agr_1250;
 </pre>
