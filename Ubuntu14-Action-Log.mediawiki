@@ -309,10 +309,13 @@ Test Result
 == AWStats ==
 
 * Reference [https://help.ubuntu.com/community/AWStats]
+* Reference [http://linux.koolsolutions.com/2009/10/26/tip-resolving-awstats-permission-denied-error-by-www-data-cron-job/]
 
 Installation
 * <code>sudo apt-get install awstats</code>
+* <code># chmod 755 -R /var/log/apache2/*</code>
 * Storage file located at <code>/var/lib/awstats/</code>
+
 
 Configuration
 * <code>/etc/awstats# cp awstats.conf awstats.www.sapdatasheet.com.conf</code>
@@ -582,67 +585,6 @@ Changes
 |-
 |  innodb_buffer_pool_size  || Not Set, Default 128 M ||  512 M
 |}
-
-
-<pre>
-root@Ubuntu14:~# mysqltuner
-
- >>  MySQLTuner 1.1.1 - Major Hayden <major@mhtx.net>
- >>  Bug reports, feature requests, and downloads at http://mysqltuner.com/
- >>  Run with '--help' for additional options and output filtering
-Please enter your MySQL administrative login: root
-Please enter your MySQL administrative password:
-
--------- General Statistics --------------------------------------------------
-[--] Skipped version check for MySQLTuner script
-[OK] Currently running supported MySQL version 5.5.43-0ubuntu0.14.04.1
-[OK] Operating on 64-bit architecture
-
--------- Storage Engine Statistics -------------------------------------------
-[--] Status: +Archive -BDB -Federated +InnoDB -ISAM -NDBCluster
-[--] Data in MyISAM tables: 120B (Tables: 12)
-[--] Data in PERFORMANCE_SCHEMA tables: 0B (Tables: 17)
-[--] Data in InnoDB tables: 4G (Tables: 59)
-[!!] Total fragmented tables: 50
-
--------- Security Recommendations  -------------------------------------------
-[OK] All database users have passwords assigned
-
--------- Performance Metrics -------------------------------------------------
-[--] Up for: 3d 3h 9m 45s (685 q [0.003 qps], 397 conn, TX: 461K, RX: 59K)
-[--] Reads / Writes: 99% / 1%
-[--] Total buffers: 240.0M global + 2.7M per thread (151 max threads)
-[OK] Maximum possible memory usage: 645.8M (32% of installed RAM)
-[OK] Slow queries: 1% (8/685)
-[OK] Highest usage of available connections: 1% (3/151)
-[OK] Key buffer size / total MyISAM indexes: 8.0M/130.0K
-[!!] Key buffer hit rate: 94.0% (482 cached / 29 reads)
-[!!] Query cache efficiency: 3.0% (8 cached / 263 selects)
-[OK] Query cache prunes per day: 0
-[OK] Sorts requiring temporary tables: 0% (0 temp sorts / 4 sorts)
-[!!] Temporary tables created on disk: 28% (152 on disk / 530 total)
-[OK] Thread cache hit rate: 99% (3 created / 397 connections)
-[OK] Table cache hit rate: 94% (112 open / 119 opened)
-[OK] Open file limit used: 3% (72/2K)
-[OK] Table locks acquired immediately: 100% (724 immediate / 724 locks)
-[!!] Connections aborted: 78%
-[!!] InnoDB data size / buffer pool: 4.6G/128.0M
-
--------- Recommendations -----------------------------------------------------
-General recommendations:
-    Run OPTIMIZE TABLE to defragment tables for better performance
-    Enable the slow query log to troubleshoot bad queries
-    When making adjustments, make tmp_table_size/max_heap_table_size equal
-    Reduce your SELECT DISTINCT queries without LIMIT clauses
-    Your applications are not closing MySQL connections properly
-Variables to adjust:
-    query_cache_limit (> 1M, or use smaller result sets)
-    tmp_table_size (> 16M)
-    max_heap_table_size (> 16M)
-    innodb_buffer_pool_size (>= 4G)
-
-root@Ubuntu14:~#
-</pre>
 
 
 == MySQL Table Index ==
