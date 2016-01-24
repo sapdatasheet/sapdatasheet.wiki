@@ -5,32 +5,66 @@ Ubuntu Server Guide [https://help.ubuntu.com/14.04/serverguide/index.html]
 Reference
 * [http://www.binarytides.com/linux-cpu-information/]
 
-Show Hardware Info
+== Show Hardware Info ==
 * <code>apt-get install hardinfo</code>
 * <code>hardinfo</code>
 
-Show CPU Info
+== Show CPU Info ==
+
 * <code>grep -c processor /proc/cpuinfo</code> show cpu count
 * <code>nproc</code> number of processing units available
 * <code>cat /proc/cpuinfo | grep 'core id'</code>
 * <code>cat /proc/cpuinfo</code> show cpu detailed info
 * <code>lscpu</code>
 
+CPU socket type, vendor name and various flags
 * <code>dmidecode -t 4</code>
 * <code>dmidecode</code>
 
+[https://en.wikipedia.org/wiki/CPUID] information
 * <code>sudo apt-get install cpuid</code>
 * <code>cpuid</code>
 
+[http://www.binarytides.com/inxi-system-information-linux/]
 * <code>sudo apt-get install inxi</code>
-* <code>inxi -C</code>
+* <code>inxi -C</code> CPU
+* <code>inxi -F</code> Full overview information
 * <code>inxi</code>
 
+== Show RAM Info ==
+
+[http://www.cyberciti.biz/faq/check-ram-in-ubuntu/]
+* <code>free -m</code>
+* <code>grep MemTotal /proc/meminfo</code> Total Memory Size
+* <code>cat /proc/meminfo</code>
+
+== Show Disk Info ==
+
+lsblk
+* <code>sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL</code>
+* <code>sudo lsblk</code>
+
+udisk
+* <code>apt-get install udisks</code>
+* <code>udisks -h</code>
+* <code>udisks --show-info /dev/sda1</code>
+
+lshw
+* <code>lshw -class disk -class storage</code>  Command for H.D.D Specs
+
+fdisk
+* <code>fdisk -l</code>
 
 
-Monitor System 
+== Monitor System ==
+
 * <code>apt-get install nmon</code>
 * <code>nmon</code>
+
+
+* <code>apt-get install htop</code>
+* <code>htop</code>
+* <code>top</code>
 
 
 = Installation =
