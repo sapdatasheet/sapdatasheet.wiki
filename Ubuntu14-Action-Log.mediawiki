@@ -2,6 +2,37 @@ Ubuntu Server Guide [https://help.ubuntu.com/14.04/serverguide/index.html]
 
 = Hardware =
 
+Reference
+* [http://www.binarytides.com/linux-cpu-information/]
+
+Show Hardware Info
+* <code>apt-get install hardinfo</code>
+* <code>hardinfo</code>
+
+Show CPU Info
+* <code>grep -c processor /proc/cpuinfo</code> show cpu count
+* <code>nproc</code> number of processing units available
+* <code>cat /proc/cpuinfo | grep 'core id'</code>
+* <code>cat /proc/cpuinfo</code> show cpu detailed info
+* <code>lscpu</code>
+
+* <code>dmidecode -t 4</code>
+* <code>dmidecode</code>
+
+* <code>sudo apt-get install cpuid</code>
+* <code>cpuid</code>
+
+* <code>sudo apt-get install inxi</code>
+* <code>inxi -C</code>
+* <code>inxi</code>
+
+
+
+Monitor System 
+* <code>apt-get install nmon</code>
+* <code>nmon</code>
+
+
 = Installation =
 
 == Exclude List ==
