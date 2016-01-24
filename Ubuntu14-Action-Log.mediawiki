@@ -42,6 +42,7 @@ CPU socket type, vendor name and various flags
 
 lsblk
 * <code>sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL</code>
+* <code>sudo lsblk -l</code>
 * <code>sudo lsblk</code>
 
 udisk
