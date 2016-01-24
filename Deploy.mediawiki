@@ -392,7 +392,7 @@ select CONCAT('mysqlimport --local --delete --user=root --password=123456 --fiel
 </pre>
 
 <pre>
-select CONCAT('mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\\""  --fields-terminated-by=,  abap ', table_name, '.csv') 
+select CONCAT('mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\\""  --fields-terminated-by=,  abapanalytics ', table_name, '.csv') 
   from information_schema.TABLES
   where TABLE_SCHEMA = 'abapanalytics'
   order by TABLE_NAME;
