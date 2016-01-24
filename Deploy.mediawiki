@@ -336,6 +336,7 @@ Run the source code file <code>abap_indexes.sql</code>, to generate the indexes.
 Overview
 * Do the same for schema <code>abap</code> & <code>abapanalytics</code>.
 
+Export from local Database
 * In MysQL Workbench, run the following SQL statement
 <pre>
 select CONCAT(
@@ -360,8 +361,7 @@ where table_schema = 'abapanalytics'
 order by TABLE_NAME;
 </pre>
 
-
-sample result
+* sample result
 <pre>
 SELECT * INTO OUTFILE 'E:/MySQL-export/abap/agr_1250.csv' 
   FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '"' LINES TERMINATED BY '\n'
@@ -371,9 +371,19 @@ SELECT * INTO OUTFILE 'E:/MySQL-export/abap/agr_1250.csv'
 * Choose all result lines of the command above
 ** <code>Right click</code>, choose menu item <code>Copy Row (unquoted)</code>
 ** Past it to SQL window, and run them to get the exported CSV files
-* Zip the files and Upload to Server
-* Import the files via Commands
 
+Zip the files and Upload to Server
+* Use common zip tool to compress all files as a zip file
+** Do not split to volumes, keep everything as one zip file, since Ubuntu unzip tool does not support volumes
+* Upload to the server folder, say <code>/var/tmp</code>
+** Do not upload to <code>/tmp</code>, since the file system may not be big enough
+* Unzip the file
+** <code>unzip filename</code>
+
+Import the files via Commands
+
+* Generate the import script
+** Change the password as the mysql server password
 <pre>
 select CONCAT('mysqlimport --local --delete --user=root --password=123456 --fields-enclosed-by="\\""  --fields-terminated-by=,  abap ', table_name, '.csv') 
   from information_schema.TABLES
@@ -388,6 +398,20 @@ select CONCAT('mysqlimport --local --delete --user=root --password=123456 --fiel
   order by TABLE_NAME;
 </pre>
 
+* <code>Right click</code> the result, choose menu item <code>Copy Row (unquoted)</code>
+* Save everything as a <code>.sh</code> file
+** Add the first line as <code>#!/bin/bash</code>
+** Change the line break as Unix/Linux format (Notepad++: <code>Edit</code> --> <code>EOL Conversion</code>)
+<pre>
+#!/bin/bash
+mysqlimport --local --delete --user=root --password=mysqlrootpw --fields-enclosed-by="\""  --fields-terminated-by=,  abap cus_actt.csv
+mysqlimport --local --delete --user=root --password=mysqlrootpw --fields-enclosed-by="\""  --fields-terminated-by=,  abap cus_atrcou.csv
+...
+</pre>
+
+* Copy the script file to server
+** <code>/var/tmp/ # chmod 777 importscript.sh</code>
+** <code>/var/tmp/ # ./importscript.sh</code>
 
 == Verify Data ==
 
