@@ -40,7 +40,7 @@ CPU socket type, vendor name and various flags
 
 == Show Disk Info ==
 
-lsblk
+lsblk - perfect tool
 * <code>sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL</code>
 * <code>sudo lsblk -l</code>
 * <code>sudo lsblk</code>
@@ -53,15 +53,22 @@ udisk
 lshw
 * <code>lshw -class disk -class storage</code>  Command for H.D.D Specs
 
-fdisk
-* <code>fdisk -l</code>
+others
+* <code>fdisk -l</code> the total hard disk(s) size and partitions on the disk
+* <code>df -h</code> partition and logical volume sizes
+* <code>pvs</code> Physical Volume Show command
+* <code>lvs</code> logical volume information
+* <code>mount</code>
 
 
 == Monitor System ==
 
+[http://www.admin-magazine.com/HPC/Articles/Nmon-All-Purpose-Admin-Tool]
+Presents performance information about the system
 * <code>apt-get install nmon</code>
 * <code>nmon</code>
 
+[http://www.howtogeek.com/howto/ubuntu/using-htop-to-monitor-system-processes-on-linux/]
 
 * <code>apt-get install htop</code>
 * <code>htop</code>
