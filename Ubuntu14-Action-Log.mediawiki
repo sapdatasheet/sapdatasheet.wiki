@@ -389,13 +389,13 @@ Installation
 * <code>chmod 755 -R /var/log/apache2/</code>
 * <code>a2enmod cgi</code> Enable cgi script
 * <code>sudo service apache2 restart</code>
+
+Note.
 * Storage file located at <code>/var/lib/awstats/</code>
 
 
 Configuration
-* <code>/etc/awstats# cp awstats.conf awstats.www.sapdatasheet.com.conf</code>
-* <code>/etc/awstats# cp awstats.conf awstats.www.sapdatasheet.org.conf</code>
-* Edit the file <code>awstats.www.sapdatasheet.com.conf</code> (do the same for <code>.org</code>)
+* Edit the file <code>/etc/awstats.conf</code> (do the same for <code>.org</code>)
 <pre>
 LogFile="/var/log/apache2/access.log"
 SiteDomain="www.sapdatasheet.com"
@@ -411,8 +411,14 @@ Apache Settings
 Alias /awstatsclasses "/usr/share/awstats/lib/"
 Alias /awstats-icon "/usr/share/awstats/icon/"
 Alias /awstatscss "/usr/share/doc/awstats/examples/css"
-ScriptAlias /admin/awstats /usr/lib/cgi-bin/awstats.pl
+ScriptAlias /admin/awstats/ /usr/lib/cgi-bin/
 Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
+
+<Directory /usr/lib/cgi-bin/>
+  Options FollowSymLinks
+  AllowOverride None
+  Require all granted
+</Directory>
 </pre>
 
 Manually update statics 
@@ -521,7 +527,7 @@ $TTL	604800
 @	IN	AAAA  ::1                     ; IPv6 address
 ns	IN	A     166.63.125.80           ; IPv4 address for ns.sapdatasheet.com
 ns1	IN	A     166.63.125.80           ; IPv4 address for ns1.sapdatasheet.com
-ns2	IN	A     166.63.125.80           ; IPv4 address for ns1.sapdatasheet.com
+ns2	IN	A     166.63.125.80           ; IPv4 address for ns2.sapdatasheet.com
 www	IN	A     166.63.125.80           ; IPv4 address for www.sapdatasheet.com
 </pre>
 
