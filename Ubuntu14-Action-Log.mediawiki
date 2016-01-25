@@ -386,7 +386,9 @@ Test Result
 
 Installation
 * <code>sudo apt-get install awstats</code>
-* <code># chmod 755 -R /var/log/apache2/*</code>
+* <code>chmod 755 -R /var/log/apache2/</code>
+* <code>a2enmod cgi</code> Enable cgi script
+* <code>sudo service apache2 restart</code>
 * Storage file located at <code>/var/lib/awstats/</code>
 
 
