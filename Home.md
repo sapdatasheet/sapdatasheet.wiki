@@ -32,6 +32,11 @@ The Best Run SAP run SAP Datasheet
  * 2015.11.05 Add ABAP Type Class / Interface (CLAS/INTF)
  * 2015.11.05 Add ABAP Type T100 Message (MSAG)
  * 2015.11.05 Add ABAP Type Search Help (SHLP)
+ * 2016.01.27 Add Where-Used-List
+ * 2016.01.27 Moved to new Hardware - a dedicated server with 16 GB RAM
+
+* Milestone - 3
+
 
 ## Next Steps
 
