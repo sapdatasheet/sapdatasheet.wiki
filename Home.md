@@ -56,13 +56,13 @@ The Best Online SAP Object Repository
   * Switch
   * BExQuery
  * Where Used List
-  * Domain to Data Element - DDIC
-  * Data Element to DB Table - DDIC
   * DB Table to DB Table - FK, Text Table
   * Authorization Object to TCode and Report
   * DB Table to Report - SELECT / INSERT / DELETE / UPDATE
-  * Called Function Module - CALL FUNCTION
-  * Called class - CALL METHOD
+* WUL Analytics
+  * TCode to DB Table
+  * Report to DB Table
+  * IMG Node to DB Table
  * Offline PDF Document
   * SAP Transaction Code Reference
   * SAP RFC Reference
