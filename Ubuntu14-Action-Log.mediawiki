@@ -207,6 +207,27 @@ grant select on *.* to 'readuser'@'127.0.0.1' with grant option;
 flush privileges;
 </pre>
 
+=== MySQL Settings Turning ===
+
+Tool
+* <code>mysqltuner</code>
+* <code>phpMyAdmin</code> - Status - Advisor
+
+Changes
+{|
+! Parameter name  
+! Installation Default 
+! New Latest Value
+|-
+|  query_cache_limit    ||    1 M ||   30 M
+|-
+|  tmp_table_size       ||   16 M ||   32 M
+|-
+|  max_heap_table_size  ||   16 M ||   32 M
+|-
+|  innodb_buffer_pool_size  || Not Set, Default 128 M ||  512 M
+|}
+
 
 == Apache ==
 
@@ -576,34 +597,6 @@ Test Result
 * <code>ping ns.sapdatasheet.com</code>
 * <code>ping ns1.sapdatasheet.com</code>
 * <code>ping ns2.sapdatasheet.com</code>
-
-
-= Performance Turning =
-== MySQL Settings Turning ==
-
-Tool
-* <code>mysqltuner</code>
-* <code>phpMyAdmin</code> - Status - Advisor
-
-Changes
-{|
-! Parameter name  
-! Installation Default 
-! New Latest Value
-|-
-|  query_cache_limit    ||    1 M ||   30 M
-|-
-|  tmp_table_size       ||   16 M ||   32 M
-|-
-|  max_heap_table_size  ||   16 M ||   32 M
-|-
-|  innodb_buffer_pool_size  || Not Set, Default 128 M ||  512 M
-|}
-
-
-== MySQL Table Index ==
-
-* Create table index based on PHP Source Code
 
 
 = Server Maintenance =
