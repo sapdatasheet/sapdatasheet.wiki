@@ -12,13 +12,13 @@ The Best Online SAP Object Repository
  * 2014.10.25 Cloud server upgrade - RAM from 1GB to 2GB
  * 2015.01.27 Could server upgrade - RAM from 2GB to 3GB, due to heavier load
 
-* Milestone - 0
+* Milestone 0 finished
 
  * 2015.02.01 Database Content Upgrade - from ERP EhP 3 to ERP EhP 7
  * 2015.02.08 Setting up the Google Adsense code - initial
  * 2015.02.13 Google Adsense activated, and get the 1st dollar
 
-* Milestone - 1
+* Milestone 1 finished
 
  * 2015.05.24 Cloud Server Upgrade - OS to Ubuntu LTS 14.04
  * 2015.05.31 Database content Upgrade: add CRM 7.0 EhP3 SR2
@@ -26,7 +26,7 @@ The Best Online SAP Object Repository
  * 2015.05.31 Database content Upgrade: add Solution Manager 7.1 SR1
  * Add I18N Support
 
-* Milestone - 2
+* Milestone 2 finished
 
  * 2015.09.27 Add ABAP Type IMG (CUS0)
  * 2015.11.05 Add ABAP Type Class / Interface (CLAS/INTF)
@@ -35,41 +35,45 @@ The Best Online SAP Object Repository
  * 2016.01.27 Add Where-Used-List
  * 2016.01.27 Moved to new Hardware - a dedicated server with 16 GB RAM
 
-* Milestone - 3
+* Milestone 3 finished
+
+ * 2016.03.16 WIL - Add Where Using List feature
+ * 2016.03.16 WUL - Link to Source Object, Empty Space for small list, Msgnr hint text
+ * 2016.03.16 ABAP CLAS/INTF - Add meta relationship
 
 
 ## Next Steps
 
+ * New UI
+  * Make web site more mobile friendly
  * Add object type
-  * Authorization Object
-  * PFCG Roles
-  * RZ10
-  * Area menu    -       - Part of IMG Node
-  * Menu
- * Add object type 2
   * User Exit
   * BAdI
   * Enhancement Point
   * CMOD, SMOD
   * BTE
+ * Add object type 2
+  * Authorization Object
+  * PFCG Roles
+  * RZ10
+  * Area menu    -       - Part of IMG Node
+  * Menu
   * IDoc
   * Switch
   * BExQuery
  * Where Used List
-  * DB Table to DB Table - FK, Text Table
   * Authorization Object to TCode and Report
   * DB Table to Report - SELECT / INSERT / DELETE / UPDATE
-* WUL Analytics
+ * WUL Analytics
   * TCode to DB Table
   * Report to DB Table
   * IMG Node to DB Table
  * Offline PDF Document
+  * SAP IMG Reference, in different languages, for different nodes
   * SAP Transaction Code Reference
   * SAP RFC Reference
   * SAP BAdI Reference
   * SAP Function Module Reference
   * SAP Database Table Reference
-  * SAP IMG Reference, in different languages
- * Make web site more mobile friendly
  * Analytic web page reports for
   * Transaction Code
