@@ -54,7 +54,7 @@ The Best Online SAP Object Repository
   * BTE
  * Add object type 2
   * Authorization Object
-  * PFCG Roles
+  * PFCG role document - menu, auth 
   * RZ10
   * Area menu    -       - Part of IMG Node
   * Menu
@@ -68,6 +68,9 @@ The Best Online SAP Object Repository
   * TCode to DB Table
   * Report to DB Table
   * IMG Node to DB Table
+ * Other Modules
+  * PI Document Generator
+  * BW Document Generator - Modeling
  * Offline PDF Document
   * SAP IMG Reference, in different languages, for different nodes
   * SAP Transaction Code Reference
@@ -77,3 +80,17 @@ The Best Online SAP Object Repository
   * SAP Database Table Reference
  * Analytic web page reports for
   * Transaction Code
+
+Instance based function
+ * SAP IMG Customizing
+  * Backup the full customizing and generate document
+  * ABAP Customizing Data Export
+ * Source Code Service
+  * Z-Code document - dev / badi / idoc / enhance
+  * ABAP Source Code SVN admin
+  * ABAP Source Code compressed - Compress ABAP source code into one file
+ * Optimization
+  * Automated Technical Settings, eg, ST02, RZ10
+  * SAP System Health Check
+ * Process
+  * Visual SAP Processes, based on master / transaction data
