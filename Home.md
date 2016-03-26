@@ -91,6 +91,8 @@ Instance based function
   * ABAP Source Code compressed - Compress ABAP source code into one file
  * Optimization
   * Automated Technical Settings, eg, ST02, RZ10
-  * SAP System Health Check
+ * SAP System Health Check
+  * After getting the SAP objects, check if the object is health or not.
+  * Free tool, but Sell consultant in man-day
  * Process
   * Visual SAP Processes, based on master / transaction data
