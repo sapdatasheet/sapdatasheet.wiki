@@ -68,6 +68,11 @@ The Best Online SAP Object Repository
   * TCode to DB Table
   * Report to DB Table
   * IMG Node to DB Table
+ * Networking
+  * Tran - Similar Tran with same name pattern
+  * Func - Similar Func with same name pattern
+ * Ranking
+  * Top Used Function Modules
  * Other Modules
   * PI Document Generator
   * BW Document Generator - Modeling
