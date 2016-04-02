@@ -46,13 +46,13 @@ The Best Online SAP Object Repository
 
  * New UI
   * Make web site more mobile friendly
- * Add object type
+ * Add object type for enhancement
   * User Exit
   * BAdI
   * Enhancement Point
   * CMOD, SMOD
   * BTE
- * Add object type 2
+ * Add object type
   * Authorization Object
   * PFCG role document - menu, auth 
   * RZ10
@@ -61,6 +61,7 @@ The Best Online SAP Object Repository
   * IDoc
   * Switch
   * BExQuery
+  * BCSet
  * Where Used List
   * Authorization Object to TCode and Report
   * DB Table to Report - SELECT / INSERT / DELETE / UPDATE
@@ -76,13 +77,14 @@ The Best Online SAP Object Repository
  * Other Modules
   * PI Document Generator
   * BW Document Generator - Modeling
- * Offline PDF Document
+ * PDF Books
   * SAP IMG Reference, in different languages, for different nodes
   * SAP Transaction Code Reference
   * SAP RFC Reference
   * SAP BAdI Reference
   * SAP Function Module Reference
   * SAP Database Table Reference
+  * SAP Terms, in I18N, based on Data Element texts
  * Analytic web page reports for
   * Transaction Code
 
@@ -90,6 +92,7 @@ Instance based function
  * SAP IMG Customizing
   * Backup the full customizing and generate document
   * ABAP Customizing Data Export
+ * Validation and Substitutions in the system
  * Source Code Service
   * Z-Code document - dev / badi / idoc / enhance
   * ABAP Source Code SVN admin
