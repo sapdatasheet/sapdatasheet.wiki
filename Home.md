@@ -40,6 +40,7 @@ The Best Online SAP Object Repository
  * 2016.03.16 WIL - Add Where Using List feature
  * 2016.03.16 WUL - Link to Source Object, Empty Space for small list, Msgnr hint text
  * 2016.03.16 ABAP CLAS/INTF - Add meta relationship
+ * 2016.04.06 ABAP Objects - Add Hierarchy Section
 
 
 ## Next Steps
