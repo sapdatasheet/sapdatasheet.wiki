@@ -593,6 +593,24 @@ Test Result
 * <code>ping ns1.sapdatasheet.com</code>
 * <code>ping ns2.sapdatasheet.com</code>
 
+== FAil2ban ==
+
+Fail2ban is to protect server from logon attempts (usually from China IPs). 
+* https://help.ubuntu.com/community/Fail2ban
+
+Install
+* <code>sudo apt-get install fail2ban</code>
+
+Settings
+* <code>/etc/fail2ban # sudo cp jail.conf jail.local</code>
+* Edit <code>jail.local</code>
+
+Restart service
+* <code>sudo service fail2ban restart</code>
+
+Double check
+* <code>sudo iptables -L</code>
+
 
 = Server Maintenance =
 ==  Useful Commands ==
