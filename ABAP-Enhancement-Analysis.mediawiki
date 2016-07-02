@@ -1,0 +1,12 @@
+* [http://help.sap.com/saphelp_nw70/helpdata/en/eb/3e7cf1940e11d295df0000e82de14a/frameset.htm Calling a Classic BAdI]
+
+* [http://help.sap.com/saphelp_nw70/helpdata/en/0e/4d3e42fc94aa04e10000000a1550b0/content.htm Migrating Classic BAdIs]
+
+* [http://help.sap.com/saphelp_nw70/helpdata/en/91/f1e540f8648431e10000000a1550b0/content.htm Enhancement Spots]
+
+* [https://wiki.scn.sap.com/wiki/display/Snippets/Creation+of+Enhancement+Spot,+BADI+Definition+and+Implementation+in+ECC+6.0 Creation of Enhancement Spot, BADI Definition and Implementation in ECC 6.0]
+
+* [https://wiki.scn.sap.com/wiki/display/ABAP/Ways+to+find+a+userexit Ways to find a userexit]
+
+* [https://scn.sap.com/thread/382805 Example of how to call a BadI from an Abap and use the NEW OO ALV Grid]
+
