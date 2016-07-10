@@ -16,6 +16,3 @@ Operations
 * [SLES11 ERP EhP7](https://github.com/sapdatasheet/sapdatasheet/wiki/SLES11-ERP-EhP7)
 * [SLES11 ERP EhP7 VM Versions](https://github.com/sapdatasheet/sapdatasheet/wiki/SLES11-ERP-EhP7-VM-Versions)
 * [SLES12 CRM SRM SolMan](https://github.com/sapdatasheet/sapdatasheet/wiki/SLES12-CRM7-SRM-EhP3-SR2,-SolMan71-SR1)
-
-Production
-* [Production Action Log](https://github.com/sapdatasheet/sapdatasheet/wiki/Production-Action-Log)
