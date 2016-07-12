@@ -46,6 +46,9 @@ History and Future plans for sapdatasheet.org
 
 ## Next Steps
 
+ * SEO
+  * Title for index pages - add language to avoid duplicate title text
+  * WUL/WIL metadata description - add target entity name to avoid Duplicate meta descriptions
  * New UI
   * Make web site more mobile friendly
  * Add SAP Terms - DTEL Description
