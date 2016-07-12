@@ -48,6 +48,7 @@ History and Future plans for sapdatasheet.org
 
  * New UI
   * Make web site more mobile friendly
+ * Add SAP Terms - DTEL Description
  * Add object type for enhancement
   * User Exit
   * BAdI
