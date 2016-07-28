@@ -262,8 +262,7 @@ Check Apache2 log file Location
 ** [https://help.ubuntu.com/14.04/serverguide/php5.html]
 ** [http://www.dev-metal.com/install-setup-php-5-6-ubuntu-14-04-lts/]
 
-=== PHP Installation ===
-
+PHP Installation
 * <code>sudo apt install php libapache2-mod-php</code>
 * <code>sudo apt install php-cli</code>
 * <code>sudo apt install php-cgi</code>
