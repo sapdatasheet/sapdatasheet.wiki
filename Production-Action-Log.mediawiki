@@ -209,8 +209,7 @@ Server built:   2016-07-14T12:32:26
 ** /etc/apache2/sites-enabled/www.sapdatasheet.com
 ** /etc/apache2/sites-enabled/www.sapdatasheet.org
 * Enable the new Virtual Host
-** <code>sudo a2ensite www.sapdatasheet.org</code>
-** <code>sudo a2ensite www.sapdatasheet.com</code>
+** In <code>sites-enabled</code>, add symbol link to the <code>sites-available</code>
 ** <code>systemctl reload apache2.service</code>
 ** <code>systemctl restart apache2.service</code>
 * Test
