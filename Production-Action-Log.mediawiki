@@ -283,7 +283,7 @@ Zend Engine v3.0.0, Copyright (c) 1998-2016 Zend Technologies
 Reference [https://help.ubuntu.com/14.04/serverguide/phpmyadmin.html]
 
 Installation 
-* <code>sudo apt-get install phpmyadmin</code>
+* <code>sudo apt install phpmyadmin</code>
 * Configuration file <code>\etc\phpmyadmin\apache.conf</code> We do not need to edit this file
 
 Test Result
