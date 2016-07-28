@@ -324,15 +324,16 @@ Command History
 * Reference [https://help.ubuntu.com/14.04/serverguide/munin.html]
 
 Installation 
-* <code>sudo apt-get install munin</code>
+* <code>sudo apt install munin</code>
+* <code></code>
 * <code>/var/cache/munin# chmod -R 777 www/</code>
 
 Configuration
 * Edit the file <code>\etc\munin\apache.conf</code>
 
 Test Result
-* <code>sudo service munin-node restart</code>
-* <code>sudo service apache2 restart</code>
+* <code>sudo systemctl restart munin-node.service</code>
+* <code>sudo systemctl restart apache2.service</code>
 * [http://ip-address/munin/]
 
 
@@ -342,7 +343,7 @@ Test Result
 * Reference [http://linux.koolsolutions.com/2009/10/26/tip-resolving-awstats-permission-denied-error-by-www-data-cron-job/]
 
 Installation
-* <code>sudo apt-get install awstats</code>
+* <code>sudo apt install awstats</code>
 * <code>chmod 755 -R /var/log/apache2/</code>
 * <code>a2enmod cgi</code> Enable cgi script
 * <code>sudo service apache2 restart</code>
@@ -540,14 +541,14 @@ Fail2ban is to protect server from logon attempts (usually from China IPs).
 * https://help.ubuntu.com/community/Fail2ban
 
 Install
-* <code>sudo apt-get install fail2ban</code>
+* <code>sudo apt install fail2ban</code>
 
 Settings
 * <code>/etc/fail2ban # sudo cp jail.conf jail.local</code>
 * Edit <code>jail.local</code>
 
 Restart service
-* <code>sudo service fail2ban restart</code>
+* <code>sudo /etc/init.d/fail2ban restart</code>
 
 Double check
 * <code>sudo iptables -L</code>
