@@ -410,7 +410,7 @@ mysqlimport --local --delete --user=root --password=mysqlrootpw --fields-enclose
 </pre>
 
 * Copy the script file to server
-** <code>/var/tmp/ # chmod 777 importscript.sh</code>
+** <code>/var/tmp/ # chmod +x importscript.sh</code>
 ** <code>/var/tmp/ # ./importscript.sh</code>
 
 == Verify Data ==
