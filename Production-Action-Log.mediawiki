@@ -1,4 +1,4 @@
-Ubuntu Server Guide [https://help.ubuntu.com/14.04/serverguide/index.html]
+Ubuntu Server Guide [https://help.ubuntu.com/lts/serverguide/index.html]
 
 = Hardware =
 
@@ -6,7 +6,7 @@ Reference
 * [http://www.binarytides.com/linux-cpu-information/]
 
 == Show Hardware Info ==
-* <code>apt-get install hardinfo</code>
+* <code>apt install hardinfo</code>
 * <code>hardinfo</code>
 
 == Show CPU Info ==
@@ -22,11 +22,11 @@ CPU socket type, vendor name and various flags
 * <code>dmidecode</code>
 
 [https://en.wikipedia.org/wiki/CPUID] information
-* <code>sudo apt-get install cpuid</code>
+* <code>sudo apt install cpuid</code>
 * <code>cpuid</code>
 
 [http://www.binarytides.com/inxi-system-information-linux/]
-* <code>sudo apt-get install inxi</code>
+* <code>sudo apt install inxi</code>
 * <code>inxi -C</code> CPU
 * <code>inxi -F</code> Full overview information
 * <code>inxi</code>
@@ -45,11 +45,6 @@ lsblk - perfect tool
 * <code>sudo lsblk -l</code>
 * <code>sudo lsblk</code>
 
-udisk
-* <code>apt-get install udisks</code>
-* <code>udisks -h</code>
-* <code>udisks --show-info /dev/sda1</code>
-
 lshw
 * <code>lshw -class disk -class storage</code>  Command for H.D.D Specs
 
@@ -65,12 +60,12 @@ others
 
 [http://www.admin-magazine.com/HPC/Articles/Nmon-All-Purpose-Admin-Tool]
 Presents performance information about the system
-* <code>apt-get install nmon</code>
+* <code>apt install nmon</code>
 * <code>nmon</code>
 
 [http://www.howtogeek.com/howto/ubuntu/using-htop-to-monitor-system-processes-on-linux/]
 
-* <code>apt-get install htop</code>
+* <code>apt install htop</code>
 * <code>htop</code>
 * <code>top</code>
 
@@ -92,9 +87,11 @@ Do not use the following packages
 
 === MySQL Installation ===
 
-* <code>sudo apt-get install mysql-server</code>
-* <code>sudo apt-get install mysqltuner</code>
-* <code>mysqltuner</code>
+* <code>apt install mysql-server</code>
+* <code>apt install mysqltuner</code>
+* <code>
+
+mysqltuner</code>
 * <code>mysql --version</code>
 
 Disable mysql <code>bind-address</code>
