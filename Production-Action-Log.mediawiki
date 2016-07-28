@@ -101,7 +101,7 @@ Disable mysql <code>bind-address</code>
 </pre>
 
 Restart MySQL
-* <code>sudo service mysql restart</code>
+* <code>systemctl restart mysql.service</code>
 
 Command log
 <pre>
@@ -123,17 +123,14 @@ Command log
 <pre>
 # mysql --user=root --password=password
 mysql>
-mysql> select host, user, password from mysql.user;
-+-----------+------------------+-----------------------+
-| host      | user             | password              |
-+-----------+------------------+-----------------------+
-| localhost | root             | *6BB4837EB74329105EE  |
-| xxxxxxxxx | root             | *6BB4837EB74329105EE  |
-| 127.0.0.1 | root             | *6BB4837EB74329105EE  |
-| ::1       | root             | *6BB4837EB74329105EE  |
-| localhost | debian-sys-maint | *CB6EE85251A0C94B571  |
-+-----------+------------------+-----------------------+
-5 rows in set (0.00 sec)
+mysql> select host, user, authentication_string from mysql.user;
++-----------+------------------+-------------------------+
+| host      | user             | authentication_string   |
++-----------+------------------+-------------------------+
+| localhost | root             | *6954913C71F05B130F5382 |
+| localhost | mysql.sys        | *THISISNOTAVALIDPASSWOR |
+| localhost | debian-sys-maint | *561C5BB2F8C6014A182E19 |
++-----------+------------------+-------------------------+
 </pre>
 
 === New Admin <code>mysqladmin</code> ===
@@ -145,49 +142,13 @@ The user <code>root</code> is not allowed connect from remote.
 * <code>mysql> create user 'mysqladmin'@'%' identified by 'password';</code>
 * <code>mysql> grant all privileges on *.* to 'mysqladmin'@'localhost' with grant option;</code>
 * <code>mysql> grant all privileges on *.* to 'mysqladmin'@'%' with grant option;</code>
-* <code>mysql> select host, user, password from mysql.user;</code>
-* <code>sudo service mysql restart</code>
+* <code>mysql> select host, user, authentication_string from mysql.user;</code>
+* <code>systemctl restart mysql.service</code>
 
 If the password is not working, we may reset it
 * <code>set password for 'mysqladmin'@'localhost' = PASSWORD('password');</code>
 * <code>set password for 'mysqladmin'@'%' = PASSWORD('password');</code>
 
-Command Log:
-
-<pre>
-mysql> create user 'mysqladmin'@'localhost' identified by 'password';
-Query OK, 0 rows affected (0.00 sec)
-
-mysql> create user 'mysqladmin'@'%' identified by 'password';
-Query OK, 0 rows affected (0.00 sec)
-
-mysql> grant all privileges on *.* to 'mysqladmin'@'localhost' with grant option;
-Query OK, 0 rows affected (0.00 sec)
-
-mysql> grant all privileges on *.* to 'mysqladmin'@'%' with grant option;
-Query OK, 0 rows affected (0.01 sec)
-
-mysql> select host, user, password from mysql.user;
-+-----------------------------+------------------+----------------+
-| host                        | user             | password       |
-+-----------------------------+------------------+----------------+
-| localhost                   | root             | *6954913C71... |
-| df-new-template-1006-064653 | root             | *6954913C71... |
-| 127.0.0.1                   | root             | *6954913C71... |
-| ::1                         | root             | *6954913C71... |
-| localhost                   | debian-sys-maint | *06D3DD31AB... |
-| localhost                   | mysqladmin       | *48E208168F... |
-| %                           | mysqladmin       | *48E208168F... |
-+-----------------------------+------------------+----------------+
-7 rows in set (0.00 sec)
-
-mysql> exit
-Bye
-root@Ubuntu14:~# sudo service mysql restart
-mysql stop/waiting
-mysql start/running, process 2128
-root@Ubuntu14:~#
-</pre>
 
 === New Read-only User ===
 
@@ -226,16 +187,17 @@ Changes
 * Reference [https://help.ubuntu.com/14.04/serverguide/httpd.html]
 
 === Apache Installation ===
-* <code>sudo apt-get install apache2</code>
+* <code>apt install apache2</code>
 * <code>apache2 -v</code>
 
 <pre>
 # apache2 -v
-Server version: Apache/2.4.7 (Ubuntu)
-Server built:   Oct 14 2015 14:20:21
+Server version: Apache/2.4.18 (Ubuntu)
+Server built:   2016-07-14T12:32:26
 </pre>
 
 === Apache Configuration ===
+
 * Add new Folder for new Site
 ** /var/www/vhosts/www.sapdatasheet.com
 ** /var/www/vhosts/www.sapdatasheet.org
@@ -249,8 +211,8 @@ Server built:   Oct 14 2015 14:20:21
 * Enable the new Virtual Host
 ** <code>sudo a2ensite www.sapdatasheet.org</code>
 ** <code>sudo a2ensite www.sapdatasheet.com</code>
-** <code>sudo service apache2 reload</code>
-** <code>sudo service apache2 restart</code>
+** <code>systemctl reload apache2.service</code>
+** <code>systemctl restart apache2.service</code>
 * Test
 ** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
 ** Open the browser and test your domain
@@ -269,8 +231,8 @@ Server built:   Oct 14 2015 14:20:21
 * Reference [https://www.digitalocean.com/community/tutorials/how-to-manage-log-files-with-logrotate-on-ubuntu-12-10]
 
 Install
-* <code>sudo apt-get update</code>
-* <code>sudo apt-get install logrotate</code>
+* <code>sudo apt update</code>
+* <code>sudo apt install logrotate</code>
 * <code>logrotate -v</code>
 
 <pre>
