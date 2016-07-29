@@ -63,9 +63,94 @@ By filling out the call back request form, you are consenting to a 1&1 agent cal
 
 == Phone Communicate ==
 
+We called [https://www.1and1.com/] at phone number <code>1-877-206-4255</code>.
+* After confirming the support PIN, 1and1 said they will replace the disk. 
+* BTW, they asked the <code>root</code> password in order to do this.
 
-== Lack of Support ==
+Well a short time later, the server is gone, as the following email said.
 
+<pre>
+From: 1&1 Internet Inc. <server247@1and1.com>
+Sent: Wednesday, July 27, 2016 11:38 AM
+Subject: 1&1 Server Monitoring notification: Service not available
+
+Your account number: .......
+Your product number: .......
+
+Dear ......,
+
+The following monitored services of your server for the
+IP address ..... are currently not available:
+
+  Ping
+
+We will inform you as soon as the services become available again.
+
+To configure your 1&1 Server Monitoring, simply log in to your 1&1 Control Panel.
+You can access all configuration options under "1&1 Server Monitoring":
+
+https://admin.1and1.com
+
+Yours sincerely,
+
+Server Team
+1&1 Internet Inc.
+http://1and1.com
+</pre>
+
+
+== Lack of Response ==
+
+There is no email notification no phone call to us on the progress of the HDD replacement.
+
+We emailed 1and1, and there is no response to the email.
+
+<pre>
+To: "server247@1and1.com" <server247@1and1.com>
+Sent: Wednesday, July 27, 2016 2:58 PM
+
+Hello 1and1,
+
+We had a call with your support team this morning around 10:30 PST (July 27, 2016) and we agree to get Hard Drive sda replaced, since sda has physical issues.
+
+We understand the hard disk replacement should take some time. The server was down since 11:38 PST today (more than 3 hours ago), and it is still not go back as of now.
+
+We have several web sites hosted in this dedicated machine, and we have ...... customers to access them on every working day.
+
+Would you please advise when the server could be back ? (in hours or days?)
+
+Thanks a lot
+</pre>
+
+
+== Re-buid the RAID ==
+
+We called the 1and1 support, and they ask us to rebuild the RAID by ourselves, although they have the <code>root</code> password. So not sure why 1and1 need the root password...
+
+1and1 support forward the steps on how to do it:
+* [http://help.1and1.com/servers-c37684/dedicated-server-linux-c37687/rescue-and-recovery-c37690/rebuild-a-software-raid-array-a730894.html]
+
+<pre>
+From: "server247@1and1.com" <server247@1and1.com>
+Sent: Wednesday, July 27, 2016 5:56 PM
+
+Thank you for contacting us.
+
+After looking over your concern, I’ve included some helpful resources that may be of use to you.
+
+Rebuild a Software RAID Array
+http://help.1and1.com/servers-c37684/dedicated-server-linux-c37687/rescue-and-recovery-c37690/rebuild-a-software-raid-array-a730894.html
+
+If you still need further assistance, I would suggest that you contact us by phone at 1-877-206-4255 so that we can help you with a solution much quicker than via e-mail.
+
+Alternatively, we could try to contact you at a time that’s convenient, by submitting a call back request using the link below:
+
+http://help.1and1.com/callback-service
+
+By filling out the call back request form, you are consenting to a 1&1 agent calling you from an automatic telephone dialing system at the number you provide on the form.
+</pre>
+
+We have done the Rebuild RAID steps <code>successfully</code>, well the server cannot reboot after RAID rebuild.
 
 == Re-Image and Re-build Everything ==
 
