@@ -350,7 +350,7 @@ Installation
 * <code>sudo apt install awstats</code>
 * <code>chmod 755 -R /var/log/apache2/</code>
 * <code>a2enmod cgi</code> Enable cgi script
-* <code>sudo service apache2 restart</code>
+* <code>sudo systemctl restart apache2.service</code>
 
 Note.
 * Storage file located at <code>/var/lib/awstats/</code>
@@ -390,7 +390,7 @@ Awstats Logs
 * <code>/var/log/syslog</code>
 
 Test Result
-* <code>sudo service apache2 restart</code>
+* <code>sudo systemctl restart apache2.service</code>
 * [http://ip-address/awstats]
 
 
