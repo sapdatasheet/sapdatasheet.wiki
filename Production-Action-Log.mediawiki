@@ -266,6 +266,7 @@ PHP Installation
 * <code>sudo apt install php-cli</code>
 * <code>sudo apt install php-cgi</code>
 * <code>sudo apt install php-mysql</code>
+* <code>sudo apt install php7.0-zip</code> Needed for XLSX export
 * <code>php -v</code>
 
 Edit config file
