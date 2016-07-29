@@ -424,3 +424,6 @@ Check every table, to verify the record count is correct.
 * Upload the www-root to the production server
 * Unzip the package
 ** <code>unzip -o www-root.zip</code> Overwrite existing files if exist
+
+Change the folder permission
+* <code>chmod -R 755 www.sapdatasheet.org-ssl/</code>
