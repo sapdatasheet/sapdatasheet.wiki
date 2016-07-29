@@ -188,6 +188,7 @@ Changes
 
 === Apache Installation ===
 * <code>apt install apache2</code>
+* <code>a2enmod ssl</code>
 * <code>apache2 -v</code>
 
 <pre>
