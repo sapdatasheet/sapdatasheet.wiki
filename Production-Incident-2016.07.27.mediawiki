@@ -6,7 +6,7 @@ One of these 2 hard drives of the dedicated server was broken, and the vendor ([
 
 Although the server was in software RAID 1, and we re-build the RAID in rescue mode, well the server cannot boot after the RAID re-build.
 
-Finally we restored the server back via re-image it, and the server come back at ~19:00 July 28, 2016. We experienced <code>31.5 hours</code> downtime.
+Finally we restored the server back via re-image it, and the server come back at 20:28 July 28, 2016. We experienced <code>33 hours</code> downtime.
 
 = Details =
 
@@ -188,7 +188,7 @@ We need to rebuild everything, including:
 * Upload Web Site Data --> A big .zip file need 2 hours transfer
 ** Then verify the data
 
-Finally the server is back working.
+Finally the server is back working, at <code>20:28 July 28, 2016</code>
 
 = Lessons Learned =
 
