@@ -357,15 +357,12 @@ Note.
 
 
 Configuration
-* Edit the file <code>/etc/awstats.conf</code> (do the same for <code>.org</code>)
+* Edit the file <code>/etc/awstats/awstats.conf</code>
 <pre>
 LogFile="/var/log/apache2/access.log"
 SiteDomain="www.sapdatasheet.com"
 HostAliases="localhost 127.0.0.1 www.sapdatasheet.com sapdatasheet.com"
 </pre>
-
-Note.
-* For now, edit file <code>/etc/awstats/awstats.conf</code> as the <code>.org</code> file
 
 Apache Settings
 * Edit the file <code>/etc/apache2/sites-available/www.sapdatasheet.com.conf</code> (do the same for <code>.org</code>)
