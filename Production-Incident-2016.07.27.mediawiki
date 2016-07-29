@@ -1,6 +1,6 @@
 This is the log of incident happened on July 27, 2017.
 
-= Brief =
+= The Incident =
 
 One of these 2 hard drives of the dedicated server was broken, and the vendor ([https://www.1and1.com/]) replaced the broken drive on July 27, 2016. Well unfortunately, the server cannot boot after the HDD replacement, since ~11:30 July 27, 2016.
 
@@ -9,6 +9,17 @@ Although the server was in software RAID 1, and we re-build the RAID in rescue m
 Finally we restored the server back via re-image it, and the server come back at ~19:00 July 28, 2016. We experienced <code>31.5 hours</code> downtime.
 
 = Details =
+
+== Report the Issue ==
+
+
+== Phone Communicate ==
+
+
+== Lack of Support ==
+
+
+== Re-Image and Re-build Everything ==
 
 
 = Lessons Learned =
