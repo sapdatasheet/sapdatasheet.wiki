@@ -162,6 +162,7 @@ At <code>23:06 July 27, 2016 PST</code> we called [https://www.1and1.com/] at <c
 
 Well the support lady replied:
 * There is no people from the Server team right now, we will escalate the issue to the server team on the issue.
+** And then, there is no feedback for the whole night
 
 What the f..k? We have server down for almost one day, well there is no support from your side for dedicated server??
 
