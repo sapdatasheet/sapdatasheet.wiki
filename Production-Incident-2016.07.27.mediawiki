@@ -150,11 +150,47 @@ http://help.1and1.com/callback-service
 By filling out the call back request form, you are consenting to a 1&1 agent calling you from an automatic telephone dialing system at the number you provide on the form.
 </pre>
 
-We have done the Rebuild RAID steps <code>successfully</code>, well the server cannot reboot after RAID rebuild.
+The RAID Rebuild take hours. Finally, we have done the Rebuild RAID steps <code>successfully</code>.
 
-== Re-Image and Re-build Everything ==
+Well unfortunately the server cannot reboot after RAID rebuild.
 
+== No Server Support for Night Time ==
+
+At <code>23:06 July 27, 2016 PST</code> we called [https://www.1and1.com/] at <code>+1 877 206 4255</code>, saying
+* The dedicated server cannot reboot after RAID rebuild.
+* We need help 
+
+Well the support lady replied:
+* There is no people from the Server team right now, we will escalate the issue to the server team on the issue.
+
+What the f..k? We have server down for almost one day, well there is no support from your side for dedicated server??
+
+== Re-Image the Server ==
+
+After failing rebooting the server several times, we have to decide to re-image the server. 
+
+Which means all data on the server will be gone!!!
+
+Anyway, we need to help ourselves since there is no body from 1and1 helping us.
+
+== Re-build Everything ==
+
+Now we have got an minimal Ubuntu LTS 16.04 server.
+We need to rebuild everything, including:
+* Install and Config Software
+** MySQL
+** Apache
+** SSL
+** PHP
+** etc.
+* Upload Database Data --> a huge .zip file need 5 hours transfer
+** Then re-build database --> More time needed to import the data to MySQL
+* Upload Web Site Data --> A big .zip file need 2 hours transfer
+** Then verify the data
+
+Finally the server is back working.
 
 = Lessons Learned =
 
-
+* [https://www.1and1.com/] provided limited support on their Dedicated Server
+* We need dual server for high availability
