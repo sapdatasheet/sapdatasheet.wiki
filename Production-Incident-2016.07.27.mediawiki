@@ -10,7 +10,34 @@ Finally we restored the server back via re-image it, and the server come back at
 
 = Details =
 
-== Report the Issue ==
+== Report the Issue - ==
+
+Report the issue via email at <code>July 26, 2016 8:52 PM</code>
+Here is the email (deleted sensitive IDs)
+
+<pre>
+To: Support <server247@1and1.com>
+Sent: Tuesday, July 26, 2016 8:52 PM
+Subject: 1&1 Power Deal Server XL8 - Very slow Disk in the past 1 day
+
+Hello 1and1,
+
+...
+
+In the past day we find the disk write speed is super slow.
+A background job normally running 2 hours now need 11 hours.
+
+For the past 1 day, we find the following info (see attached screen shot)
+
+    SMART values for drive sdb
+        Hardware_ECC_Recovered value is going down very quickly
+        Raw_Read_Error_Rate is keeping high
+    Disk Utilization of sdb (~50%) is much smaller than sda (~95%)
+
+We are not sure if this value indicates sdb or sda may have some electromechanical problems.
+
+Kindly advise.
+</pre>
 
 
 == Phone Communicate ==
