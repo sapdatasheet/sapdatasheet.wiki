@@ -349,6 +349,7 @@ Test Result
 Installation
 * <code>sudo apt install awstats</code>
 * <code>chmod -R 755 /var/log/apache2/</code>
+* <code>/var/lib# chmod -R 775 awstats/</code>
 * <code>a2enmod cgi</code> Enable cgi script
 * <code>sudo systemctl restart apache2.service</code>
 
