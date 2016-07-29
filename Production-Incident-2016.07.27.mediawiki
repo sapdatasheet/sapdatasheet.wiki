@@ -10,9 +10,10 @@ Finally we restored the server back via re-image it, and the server come back at
 
 = Details =
 
-== Report the Issue - ==
+== Report the Issue ==
 
 Report the issue via email at <code>July 26, 2016 8:52 PM</code>
+
 Here is the email (deleted sensitive IDs)
 
 <pre>
@@ -39,6 +40,26 @@ We are not sure if this value indicates sdb or sda may have some electromechanic
 Kindly advise.
 </pre>
 
+We did not get any response in the next morning, saying (deleted Personal Info)
+
+<pre>
+From: "server247@1and1.com" <server247@1and1.com>
+Sent: Wednesday, July 27, 2016 9:15 AM
+
+Thank you for contacting us.
+
+After looking over your concern, I’ve included some helpful resources that may be of use to you.
+
+Thank you for providing the great detail about the drives, since the drives' smart status is showing unrecoverable errors, I'd like to create a ticket to have the drives placed but cannot do this without first confirming your 1&1 Support Pin. If you can provide it and advise if you have an active backup in place, we can issue a service request to replace the drives for you which would take 2-4hours.
+
+If you still need further assistance, I would suggest that you contact us by phone at 1-877-206-4255 so that we can help you with a solution much quicker than via e-mail.
+
+Alternatively, we could try to contact you at a time that’s convenient, by submitting a call back request using the link below:
+
+http://help.1and1.com/callback-service
+
+By filling out the call back request form, you are consenting to a 1&1 agent calling you from an automatic telephone dialing system at the number you provide on the form.
+</pre>
 
 == Phone Communicate ==
 
