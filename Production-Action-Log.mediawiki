@@ -1,154 +1,10 @@
 Ubuntu Server Guide [https://help.ubuntu.com/lts/serverguide/index.html]
 
-= Hardware =
-
-Reference
-* [http://www.binarytides.com/linux-cpu-information/]
-
-== Show Hardware Info ==
-* <code>apt install hardinfo</code>
-* <code>hardinfo</code>
-
-== Show CPU Info ==
-
-* <code>grep -c processor /proc/cpuinfo</code> show cpu count
-* <code>nproc</code> number of processing units available
-* <code>cat /proc/cpuinfo | grep 'core id'</code>
-* <code>cat /proc/cpuinfo</code> show cpu detailed info
-* <code>lscpu</code>
-
-CPU socket type, vendor name and various flags
-* <code>dmidecode -t 4</code>
-* <code>dmidecode</code>
-
-[https://en.wikipedia.org/wiki/CPUID] information
-* <code>sudo apt install cpuid</code>
-* <code>cpuid</code>
-
-[http://www.binarytides.com/inxi-system-information-linux/]
-* <code>sudo apt install inxi</code>
-* <code>inxi -C</code> CPU
-* <code>inxi -F</code> Full overview information
-* <code>inxi</code>
-
-== Show RAM Info ==
-
-[http://www.cyberciti.biz/faq/check-ram-in-ubuntu/]
-* <code>free -m</code>
-* <code>grep MemTotal /proc/meminfo</code> Total Memory Size
-* <code>cat /proc/meminfo</code>
-
-== Show Disk Info ==
-
-lsblk - perfect tool
-* <code>sudo lsblk -o NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL</code>
-* <code>sudo lsblk -l</code>
-* <code>sudo lsblk</code>
-
-lshw
-* <code>lshw -class disk -class storage</code>  Command for H.D.D Specs
-
-others
-* <code>fdisk -l</code> the total hard disk(s) size and partitions on the disk
-* <code>df -h</code> partition and logical volume sizes
-* <code>pvs</code> Physical Volume Show command
-* <code>lvs</code> logical volume information
-* <code>mount</code>
-
-
-== Monitor System ==
-
-[http://www.admin-magazine.com/HPC/Articles/Nmon-All-Purpose-Admin-Tool]
-Presents performance information about the system
-* <code>apt install nmon</code>
-* <code>nmon</code>
-
-[http://www.howtogeek.com/howto/ubuntu/using-htop-to-monitor-system-processes-on-linux/]
-
-* <code>apt install htop</code>
-* <code>htop</code>
-* <code>top</code>
-
-
 = Installation =
-
-== Exclude List ==
-
-Do not use the following packages
-* Zentyal - Not stable, Too big, [https://help.ubuntu.com/14.04/serverguide/zentyal.html]
-* Nagios - Report is not clear, [https://help.ubuntu.com/14.04/serverguide/nagios.html]
-* Cron - Not needed, Lead to server reboot, [https://help.ubuntu.com/community/CronHowto]
-* Squid3 - Security issue, [https://help.ubuntu.com/14.04/serverguide/squid.html]
-* GUI Tools - Not needed
 
 == MySQL ==
 
 * Reference: [https://help.ubuntu.com/14.04/serverguide/mysql.html]
-
-=== MySQL Installation ===
-
-* <code>apt install mysql-server</code>
-* <code>apt install mysqltuner</code>
-* <code>
-
-mysqltuner</code>
-* <code>mysql --version</code>
-
-Disable mysql <code>bind-address</code>
-* Edit file <code>/etc/mysql/my.cnf</code>
-<pre>
-#bind-address		= 127.0.0.1
-</pre>
-
-Restart MySQL
-* <code>systemctl restart mysql.service</code>
-
-Command log
-<pre>
-# mysql --version
-mysql  Ver 14.14 Distrib 5.5.46, for debian-linux-gnu (x86_64) using readline 6.3
-</pre>
-
-
-=== Set password for <code>root</code> ===
-
-If we do not have the password for root user, run the following command
-
-* <code>sudo dpkg-reconfigure mysql-server-5.5</code>
-** In pop-up window, input the new password
-* <code>mysql --user=root --password=password</code>
-
-Command log
-
-<pre>
-# mysql --user=root --password=password
-mysql>
-mysql> select host, user, authentication_string from mysql.user;
-+-----------+------------------+-------------------------+
-| host      | user             | authentication_string   |
-+-----------+------------------+-------------------------+
-| localhost | root             | *6954913C71F05B130F5382 |
-| localhost | mysql.sys        | *THISISNOTAVALIDPASSWOR |
-| localhost | debian-sys-maint | *561C5BB2F8C6014A182E19 |
-+-----------+------------------+-------------------------+
-</pre>
-
-=== New Admin <code>mysqladmin</code> ===
-
-Create another administrator<code>mysqladmin</code>, for security reason. 
-The user <code>root</code> is not allowed connect from remote. 
-
-* <code>mysql> create user 'mysqladmin'@'localhost' identified by 'password';</code>
-* <code>mysql> create user 'mysqladmin'@'%' identified by 'password';</code>
-* <code>mysql> grant all privileges on *.* to 'mysqladmin'@'localhost' with grant option;</code>
-* <code>mysql> grant all privileges on *.* to 'mysqladmin'@'%' with grant option;</code>
-* <code>mysql> select host, user, authentication_string from mysql.user;</code>
-* <code>systemctl restart mysql.service</code>
-
-If the password is not working, we may reset it
-* <code>set password for 'mysqladmin'@'localhost' = PASSWORD('password');</code>
-* <code>set password for 'mysqladmin'@'%' = PASSWORD('password');</code>
-
 
 === New Read-only User ===
 
@@ -160,42 +16,10 @@ grant select on *.* to 'readuser'@'127.0.0.1' with grant option;
 flush privileges;
 </pre>
 
-=== MySQL Settings Turning ===
-
-Tool
-* <code>mysqltuner</code>
-* <code>phpMyAdmin</code> - Status - Advisor
-
-Changes
-{|
-! Parameter name  
-! Installation Default 
-! New Latest Value
-|-
-|  query_cache_limit    ||    1 M ||   30 M
-|-
-|  tmp_table_size       ||   16 M ||   32 M
-|-
-|  max_heap_table_size  ||   16 M ||   32 M
-|-
-|  innodb_buffer_pool_size  || Not Set, Default 128 M ||  512 M
-|}
-
 
 == Apache ==
 
 * Reference [https://help.ubuntu.com/lts/serverguide/httpd.html]
-
-=== Apache Installation ===
-* <code>apt install apache2</code>
-* <code>a2enmod ssl</code>
-* <code>apache2 -v</code>
-
-<pre>
-# apache2 -v
-Server version: Apache/2.4.18 (Ubuntu)
-Server built:   2016-07-14T12:32:26
-</pre>
 
 === Apache Configuration ===
 
