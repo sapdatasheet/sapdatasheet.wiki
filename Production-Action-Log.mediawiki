@@ -37,47 +37,6 @@ Steps
 ** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
 ** Open the browser and test your domain
 
-== phpMyAdmin ==
-
-Reference [https://help.ubuntu.com/lts/serverguide/phpmyadmin.html]
-
-Installation 
-* <code>sudo apt install phpmyadmin</code>
-* Configuration file <code>\etc\phpmyadmin\apache.conf</code> We do not need to edit this file
-
-Test Result
-* [http://ip-address/phpmyadmin/]
-
-=== PHP mcrypt extension ===
-
-Reference [http://askubuntu.com/questions/460837/mcrypt-extension-is-missing-in-14-04-server-for-mysql]
-
-Issue reported by phpmyadmin
-* The mcrypt extension is missing. Please check your PHP configuration.
-
-Step to fix it:
-* <code>sudo apt-get install php5-mcrypt</code>
-* <code>sudo updatedb </code>
-* <code>locate mcrypt.ini</code>
-* <code>locate mcrypt.so</code>
-* Edit the file <code>mcrypt.ini</code>
-<pre>
-extension=/usr/lib/php5/20121212/mcrypt.so
-</pre>
-* <code>php5enmod mcrypt</code>
-* <code>service apache2 restart</code>
-
-Command History
-<pre>
-# locate mcrypt.ini
-/etc/php5/mods-available/mcrypt.ini
-
-# locate mcrypt.so
-/usr/lib/libmcrypt.so.4
-/usr/lib/libmcrypt.so.4.4.8
-/usr/lib/php5/20121212/mcrypt.so
-</pre>
-
 == Munin ==
 
 * Reference [https://help.ubuntu.com/lts/serverguide/munin.html]
