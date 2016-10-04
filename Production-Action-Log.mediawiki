@@ -37,55 +37,14 @@ Steps
 ** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
 ** Open the browser and test your domain
 
-== AWStats ==
+== AWStats Configuration ==
 
-* Reference [https://help.ubuntu.com/community/AWStats]
-* Reference [http://linux.koolsolutions.com/2009/10/26/tip-resolving-awstats-permission-denied-error-by-www-data-cron-job/]
-
-Installation
-* <code>sudo apt install awstats</code>
-* <code>chmod -R 755 /var/log/apache2/</code>
-* <code>/var/lib# chmod -R 775 awstats/</code>
-* <code>a2enmod cgi</code> Enable cgi script
-* <code>sudo systemctl restart apache2.service</code>
-
-Note.
-* Storage file located at <code>/var/lib/awstats/</code>
-
-
-Configuration
-* Edit the file <code>/etc/awstats/awstats.conf</code>
+* Edit the file <code>/etc/awstats/awstats.conf.local</code>
 <pre>
 LogFile="/var/log/apache2/access.log"
-SiteDomain="www.sapdatasheet.com"
-HostAliases="localhost 127.0.0.1 www.sapdatasheet.com sapdatasheet.com"
+SiteDomain="www.sapdatasheet.org"
+HostAliases="localhost 127.0.0.1 www.sapdatasheet.org sapdatasheet.org"
 </pre>
-
-Apache Settings
-* Edit the file <code>/etc/apache2/sites-available/www.sapdatasheet.com.conf</code> (do the same for <code>.org</code>)
-<pre>
-Alias /awstatsclasses "/usr/share/awstats/lib/"
-Alias /awstats-icon "/usr/share/awstats/icon/"
-Alias /awstatscss "/usr/share/doc/awstats/examples/css"
-ScriptAlias /admin/awstats/ /usr/lib/cgi-bin/
-Options +ExecCGI -MultiViews +SymLinksIfOwnerMatch
-
-<Directory /usr/lib/cgi-bin/>
-  Options FollowSymLinks
-  AllowOverride None
-  Require all granted
-</Directory>
-</pre>
-
-Manually update statics 
-* <code>/usr/share/awstats/tools# ./update.sh</code>
-
-Awstats Logs
-* <code>/var/log/syslog</code>
-
-Test Result
-* <code>sudo systemctl restart apache2.service</code>
-* [http://ip-address/awstats]
 
 
 == FAil2ban ==
