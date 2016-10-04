@@ -2,9 +2,7 @@ Ubuntu Server Guide [https://help.ubuntu.com/lts/serverguide/index.html]
 
 = Installation =
 
-== MySQL ==
-
-=== New Read-only User ===
+== MySQL: New Read-only User ==
 
 <pre>
 CREATE USER 'abapread'@'localhost' IDENTIFIED BY 'password';
@@ -15,12 +13,12 @@ flush privileges;
 </pre>
 
 
-== Apache ==
+== Apache Configuration ==
 
-* Reference [https://help.ubuntu.com/lts/serverguide/httpd.html]
+Reference
+* [https://help.ubuntu.com/lts/serverguide/httpd.html]
 
-=== Apache Configuration ===
-
+Steps
 * Add new Folder for new Site
 ** /var/www/vhosts/www.sapdatasheet.com
 ** /var/www/vhosts/www.sapdatasheet.org
