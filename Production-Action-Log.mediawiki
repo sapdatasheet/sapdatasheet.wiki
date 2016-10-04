@@ -37,33 +37,6 @@ Steps
 ** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
 ** Open the browser and test your domain
 
-== PHP ==
-
-* Reference
-** [https://help.ubuntu.com/lts/serverguide/php.html]
-
-PHP Installation
-* <code>sudo apt install php libapache2-mod-php</code>
-* <code>sudo apt install php-cli</code>
-* <code>sudo apt install php-cgi</code>
-* <code>sudo apt install php-mysql</code>
-* <code>sudo apt install php7.0-zip</code> Needed for XLSX export
-* <code>php -v</code>
-
-Edit config file
-* <code>/etc/php/7.0/apache2/php.ini</code>
-
-Command History
-<pre>
-# php -v
-PHP 7.0.8-0ubuntu0.16.04.1 (cli) ( NTS )
-Copyright (c) 1997-2016 The PHP Group
-Zend Engine v3.0.0, Copyright (c) 1998-2016 Zend Technologies
-    with Zend OPcache v7.0.8-0ubuntu0.16.04.1, Copyright (c) 1999-2016, by Zend Technologies
-</pre>
-
-
-
 == phpMyAdmin ==
 
 Reference [https://help.ubuntu.com/lts/serverguide/phpmyadmin.html]
