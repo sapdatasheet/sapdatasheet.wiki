@@ -39,36 +39,6 @@ flush privileges;
 ** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
 ** Open the browser and test your domain
 
-== Log Rotate ==
-
-* Reference [https://www.digitalocean.com/community/tutorials/how-to-manage-log-files-with-logrotate-on-ubuntu-12-10]
-
-Install
-* <code>sudo apt update</code>
-* <code>sudo apt install logrotate</code>
-* <code>logrotate -v</code>
-
-<pre>
-# logrotate -v
-logrotate 3.8.7 - Copyright (C) 1995-2001 Red Hat, Inc.
-This may be freely redistributed under the terms of the GNU Public License
-</pre>
-
-Configuration
-* Configurations and default options for the logrotate utility are present in
-** <code>/etc/logrotate.conf</code> For us, no change in this file needed
-
-Application-specific log file information (to override the defaults) are kept at
-** <code>/etc/logrotate.d/</code>
-* Edit file <code>/etc/logrotate.d/apache2</code>, for the permission
-<pre>
-create 777 root adm
-</pre>
-
-Check Apache2 log file Location
-* Located at <code>/var/log/apache2/</code>
-
-
 == PHP ==
 
 * Reference
