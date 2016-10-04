@@ -37,23 +37,6 @@ Steps
 ** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
 ** Open the browser and test your domain
 
-== Munin ==
-
-* Reference [https://help.ubuntu.com/lts/serverguide/munin.html]
-
-Installation 
-* <code>sudo apt install munin</code>
-* <code>/var/cache/munin# chmod -R 777 www/</code>
-
-Configuration
-* Edit the file <code>\etc\munin\apache.conf</code>
-
-Test Result
-* <code>sudo systemctl restart munin-node.service</code>
-* <code>sudo systemctl restart apache2.service</code>
-* [http://ip-address/munin/]
-
-
 == AWStats ==
 
 * Reference [https://help.ubuntu.com/community/AWStats]
