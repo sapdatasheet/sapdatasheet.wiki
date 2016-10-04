@@ -4,15 +4,13 @@ Ubuntu Server Guide [https://help.ubuntu.com/lts/serverguide/index.html]
 
 == MySQL ==
 
-* Reference: [https://help.ubuntu.com/14.04/serverguide/mysql.html]
-
 === New Read-only User ===
 
 <pre>
-CREATE USER 'readuser'@'localhost' IDENTIFIED BY 'password';
-grant select on *.* to 'readuser'@'localhost' with grant option;
-CREATE USER 'readuser'@'127.0.0.1' IDENTIFIED BY 'password';
-grant select on *.* to 'readuser'@'127.0.0.1' with grant option;
+CREATE USER 'abapread'@'localhost' IDENTIFIED BY 'password';
+grant select on *.* to 'abapread'@'localhost' with grant option;
+CREATE USER 'abapread'@'127.0.0.1' IDENTIFIED BY 'password';
+grant select on *.* to 'abapread'@'127.0.0.1' with grant option;
 flush privileges;
 </pre>
 
@@ -40,15 +38,6 @@ flush privileges;
 * Test
 ** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
 ** Open the browser and test your domain
-
-=== Server Info & Status ===
-
-* Add link in <code>/etc/apache2/mods-enabled</code>
-** <code>info.conf</code>
-** <code>info.load</code>
-* Edit the files in <code>/etc/apache2/mods-available</code>
-** <code>info.conf</code>
-** <code>status.conf</code>
 
 == Log Rotate ==
 
