@@ -20,17 +20,20 @@ Reference
 
 Steps
 * Add new Folder for new Site
-** /var/www/vhosts/www.sapdatasheet.com
-** /var/www/vhosts/www.sapdatasheet.org
+** /var/www/vhosts-sapds/www.sapdatasheet.com
+** /var/www/vhosts-sapds/www.sapdatasheet.org
 * Add Site Available file
-** /etc/apache2/sites-available/www.sapdatasheet.com.conf
-** /etc/apache2/sites-available/www.sapdatasheet.org.conf
+** /etc/apache2/sites-available/www.sapdatasheet.org-nossl.conf
+** /etc/apache2/sites-available/www.sapdatasheet.org-ssl.conf
+** /etc/apache2/sites-available/www.sap-tcodes.org-nossl.conf
+** /etc/apache2/sites-available/www.sap-tcodes.org-ssl.conf
 * Add Site Enabled symbolic links
-** Delete the symbolic link 000-default.conf 
-** /etc/apache2/sites-enabled/www.sapdatasheet.com
-** /etc/apache2/sites-enabled/www.sapdatasheet.org
+** /etc/apache2/sites-enabled/ # <code>ln -s ../sites-available/www.sapdatasheet.com-nossl.conf  www.sapdatasheet.com-nossl.conf</code>
+** /etc/apache2/sites-enabled/ # <code>ln -s ../sites-available/www.sapdatasheet.org-nossl.conf  www.sapdatasheet.org-nossl.conf</code>
+** /etc/apache2/sites-enabled/ # <code>ln -s ../sites-available/www.sapdatasheet.org-ssl.conf  www.sapdatasheet.org-ssl.conf</code>
+** /etc/apache2/sites-enabled/ # <code>ln -s ../sites-available/www.sap-tcodes.org-nossl.conf  www.sap-tcodes.org-nossl.conf</code>
+** /etc/apache2/sites-enabled/ # <code>ln -s ../sites-available/www.sap-tcodes.org-ssl.conf  www.sap-tcodes.org-ssl.conf</code>
 * Enable the new Virtual Host
-** In <code>sites-enabled</code>, add symbol link to the <code>sites-available</code>
 ** <code>systemctl reload apache2.service</code>
 ** <code>systemctl restart apache2.service</code>
 * Test
