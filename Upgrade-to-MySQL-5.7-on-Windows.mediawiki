@@ -1,0 +1,11 @@
+Download the MySQL zip file
+* mysql-5.7.16-winx64.zip
+
+Restore the <code>my.ini</code> file
+* Edit the file <code>C:\App\mysql-5.7.16-winx64\my.ini</code>
+
+Initialize the Data Dir
+* <code>C:\App\mysql-5.7.16-winx64\</code> <code>bin\mysqld --initialize</code>
+
+Start MySQL without root password
+
