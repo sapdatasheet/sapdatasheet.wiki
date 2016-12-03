@@ -1,3 +1,5 @@
+== Prepare MySQL ==
+
 Download the MySQL zip file
 * mysql-5.7.16-winx64.zip
 
@@ -7,5 +9,14 @@ Restore the <code>my.ini</code> file
 Initialize the Data Dir
 * <code>C:\App\mysql-5.7.16-winx64\</code> <code>bin\mysqld --initialize</code>
 
-Start MySQL without root password
+Start MySQL without <code>root</code> password
+* Start command line as <code>administrator</code>
+* <code>C:\App\mysql-5.7.16-winx64\</code> <code>bin\mysqld --console --skip-grant-tables</code>
+* <code>UPDATE mysql.user SET authorization_string=PASSWORD('password') WHERE User='root';</code>
+
+Start MySQL
+* Start command line as <code>administrator</code>
+* <code>C:\App\mysql-5.7.16-winx64\</code> <code>bin\mysqld --console</code>
+
+== Import Data ==
 
