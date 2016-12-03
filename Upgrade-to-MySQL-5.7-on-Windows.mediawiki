@@ -17,6 +17,12 @@ Start MySQL without <code>root</code> password
 Start MySQL
 * Start command line as <code>administrator</code>
 * <code>C:\App\mysql-5.7.16-winx64\</code> <code>bin\mysqld --console</code>
+* <code>Ctrl + C</code> to stop
+
+Run MySQL as Windows Service
+* Start command line as <code>administrator</code>
+* <code>C:\App\mysql-5.7.16-winx64\</code> <code>bin\mysqld --install</code>
+* Start and Stop the MySQL service
 
 == Import Data ==
 
