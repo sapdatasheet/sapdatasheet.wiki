@@ -11,7 +11,6 @@ Development
 * [Where Used List](https://github.com/sapdatasheet/sapdatasheet/wiki/Where-Used-List)
 
 Operations
-* [WAMP Installation Guide](https://github.com/sapdatasheet/sapdatasheet/wiki/WAMP-Installation-Guide)
 * [Deploy](https://github.com/sapdatasheet/sapdatasheet/wiki/Deploy)
 * [SLES11 ERP EhP7](https://github.com/sapdatasheet/sapdatasheet/wiki/SLES11-ERP-EhP7)
 * [SLES11 ERP EhP7 VM Versions](https://github.com/sapdatasheet/sapdatasheet/wiki/SLES11-ERP-EhP7-VM-Versions)
