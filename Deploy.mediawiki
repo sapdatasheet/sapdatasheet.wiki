@@ -435,6 +435,20 @@ mysql> CREATE SCHEMA `abap` DEFAULT CHARACTER SET utf8 COLLATE utf8_bin;
 gzip -c -d abap.sql.gz | mysql -u root -p abap
 </pre>
 
+Do the same for <code>abapanalytics</code>
+<pre>
+mysqldump -u root -h localhost -p abapanalytics | gzip > abapanalytics.sql.gz
+gzip -k -d abapanalytics.sql.gz
+
+mysql -u root -p
+mysql> CREATE SCHEMA `abapanalytics` DEFAULT CHARACTER SET utf8 COLLATE utf8_bin;
+
+gzip -c -d abapanalytics.sql.gz | mysql -u root -p abapanalytics
+</pre>
+
+
+
+
 
 = Deploy or Re-deploy the Web Site Content =
 
