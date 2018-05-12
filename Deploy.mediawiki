@@ -417,6 +417,17 @@ mysqlimport --local --delete --user=root --password=mysqlrootpw --fields-enclose
 
 Check every table, to verify the record count is correct.
 
+= MySQL Export and Import schema =
+
+* [https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html]
+* [https://www.digitalocean.com/community/tutorials/how-to-import-and-export-databases-in-mysql-or-mariadb]
+* [https://stackoverflow.com/questions/9887637/mysqldump-compression?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa]
+
+<pre>
+mysqldump -u root -h localhost -p abap | gzip > abap.sql.gz
+</pre>
+
+
 = Deploy or Re-deploy the Web Site Content =
 
 * Run the following commands
