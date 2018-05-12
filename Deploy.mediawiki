@@ -421,10 +421,13 @@ Check every table, to verify the record count is correct.
 
 * [https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html]
 * [https://www.digitalocean.com/community/tutorials/how-to-import-and-export-databases-in-mysql-or-mariadb]
-* [https://stackoverflow.com/questions/9887637/mysqldump-compression?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa]
+* [https://stackoverflow.com/questions/9887637/mysqldump-compression]
+* [https://stackoverflow.com/questions/11267309/importing-zipped-files-in-mysql-using-command-line]
 
 <pre>
 mysqldump -u root -h localhost -p abap | gzip > abap.sql.gz
+gzip -k -d abap.sql.gz
+gzip -c -d abap.sql.gz | mysql -u username -p new_database (? to be verified)
 </pre>
 
 
