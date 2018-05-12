@@ -424,10 +424,15 @@ Check every table, to verify the record count is correct.
 * [https://stackoverflow.com/questions/9887637/mysqldump-compression]
 * [https://stackoverflow.com/questions/11267309/importing-zipped-files-in-mysql-using-command-line]
 
+Export and Import an schema named <code>abap</code>
 <pre>
 mysqldump -u root -h localhost -p abap | gzip > abap.sql.gz
 gzip -k -d abap.sql.gz
-gzip -c -d abap.sql.gz | mysql -u username -p new_database (? to be verified)
+
+mysql -u root -p
+mysql> CREATE SCHEMA `abap` DEFAULT CHARACTER SET utf8 COLLATE utf8_bin;
+
+gzip -c -d abap.sql.gz | mysql -u root -p abap
 </pre>
 
 
