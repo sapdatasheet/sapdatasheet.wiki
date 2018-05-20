@@ -20,24 +20,18 @@ Reference
 
 Steps
 * Add new Folder for new Site
-** /var/www/vhosts-sapds/www.sapdatasheet.com
-** /var/www/vhosts-sapds/www.sapdatasheet.org
+** /var/www/vhosts-sapds/org.sapdatasheet.www
+** /var/www/vhosts-sapds/org.sap-tcodes.www
 * Add Site Available file
-** /etc/apache2/sites-available/www.sapdatasheet.org-nossl.conf
-** /etc/apache2/sites-available/www.sapdatasheet.org-ssl.conf
-** /etc/apache2/sites-available/www.sap-tcodes.org-nossl.conf
-** /etc/apache2/sites-available/www.sap-tcodes.org-ssl.conf
+** /etc/apache2/sites-available/org.sapdatasheet.www.conf
+** /etc/apache2/sites-available/org.sap-tcodes.www.conf
 * Add Site Enabled symbolic links
-** /etc/apache2/sites-enabled/ # <code>ln -s ../sites-available/www.sapdatasheet.com-nossl.conf  www.sapdatasheet.com-nossl.conf</code>
-** /etc/apache2/sites-enabled/ # <code>ln -s ../sites-available/www.sapdatasheet.org-nossl.conf  www.sapdatasheet.org-nossl.conf</code>
-** /etc/apache2/sites-enabled/ # <code>ln -s ../sites-available/www.sapdatasheet.org-ssl.conf  www.sapdatasheet.org-ssl.conf</code>
-** /etc/apache2/sites-enabled/ # <code>ln -s ../sites-available/www.sap-tcodes.org-nossl.conf  www.sap-tcodes.org-nossl.conf</code>
-** /etc/apache2/sites-enabled/ # <code>ln -s ../sites-available/www.sap-tcodes.org-ssl.conf  www.sap-tcodes.org-ssl.conf</code>
+** <code>a2ensite org.sapdatasheet.www</code>
+** <code>a2ensite org.sap-tcodes.www.conf</code>
 * Enable the new Virtual Host
-** <code>systemctl reload apache2.service</code>
-** <code>systemctl restart apache2.service</code>
+** <code>systemctl reload apache2</code>
 * Test
-** Change the local <code>C:\Windows\System32\drivers\etc\hosts</code> file if the DNS is not ready
+** Change the local <code>/etc/hosts</code> file if the DNS is not ready
 ** Open the browser and test your domain
 
 == AWStats Configuration ==
@@ -48,7 +42,6 @@ LogFile="/var/log/apache2/access.log"
 SiteDomain="www.sapdatasheet.org"
 HostAliases="localhost 127.0.0.1 www.sapdatasheet.org sapdatasheet.org"
 </pre>
-
 
 
 = Server Maintenance =
