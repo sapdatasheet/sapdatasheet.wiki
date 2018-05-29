@@ -424,6 +424,9 @@ Check every table, to verify the record count is correct.
 * [https://stackoverflow.com/questions/9887637/mysqldump-compression]
 * [https://stackoverflow.com/questions/11267309/importing-zipped-files-in-mysql-using-command-line]
 
+Note
+* The <code>mysqldump</code> did not support <code>FUNCTION</code>
+
 Export and Import an schema named <code>abap</code>
 <pre>
 mysqldump -u root -h localhost -p abap | gzip > abap.sql.gz
