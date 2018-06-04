@@ -27,7 +27,8 @@ Steps
 ** /etc/apache2/sites-available/org.sap-tcodes.www.conf
 * Add Site Enabled symbolic links
 ** <code>a2ensite org.sapdatasheet.www</code>
-** <code>a2ensite org.sap-tcodes.www.conf</code>
+** <code>a2ensite org.sap-tcodes.www</code>
+** <code>a2ensite org.sap-tables.www</code>
 * Enable the new Virtual Host
 ** <code>systemctl reload apache2</code>
 * Test
