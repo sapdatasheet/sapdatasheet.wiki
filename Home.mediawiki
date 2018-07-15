@@ -1,8 +1,3 @@
-The Best Online SAP Object Repository
-
-* [http://www.sapdatasheet.org]
-
-The Best Online SAP Object Analytic
-
-* [http://www.sapdatasheet.net]
-
+* [https://www.sapdatasheet.org] - The Best Online SAP Object Repository
+* [https://www.SAP-TCodes.org] - The Best Online SAP Transaction Code Analytics
+* [https://www.SAP-Tables.org] - The Best Online document for SAP ABAP Tables
