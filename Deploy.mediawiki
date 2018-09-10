@@ -450,9 +450,6 @@ gzip -c -d abapanalytics.sql.gz | mysql -u root -p abapanalytics
 </pre>
 
 
-
-
-
 = Deploy or Re-deploy the Web Site Content =
 
 * Run the following commands
@@ -463,3 +460,16 @@ gzip -c -d abapanalytics.sql.gz | mysql -u root -p abapanalytics
 
 Change the folder permission
 * <code>chmod -R 755 www.sapdatasheet.org-ssl/</code>
+
+
+= ERD Tool =
+
+Used by [www.sap-tables.org].
+
+<pre>
+git clone git://github.com/BurntSushi/erd
+cd erd
+cabal configure
+cabal build
+# binary is now at ./dist/build/erd/erd
+</pre>
