@@ -467,9 +467,15 @@ Change the folder permission
 Used by [www.sap-tables.org].
 
 <pre>
+# cabal command
+sudo apt install cabal-install
+
+# install erd
 git clone git://github.com/BurntSushi/erd
 cd erd
 cabal configure
 cabal build
 # binary is now at ./dist/build/erd/erd
+
+
 </pre>
